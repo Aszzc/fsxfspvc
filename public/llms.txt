@@ -1,24 +1,24 @@
 # 佛山市三水湘发顺塑料有限公司
 
 官网：https://xfspvc.com/
-英文站：https://xfspvc.com/en/
+英文站：https://xfspvc.com/
 
 佛山市三水湘发顺塑料有限公司位于广东省佛山市三水区，网站介绍 PVC 电线电缆料的产品类别、制造流程和询价方式。材料性能、适用标准、起订量、试样周期和检测文件，应按具体配方与订单确认。
 
 ## 产品与采购
 
-- 产品目录：https://xfspvc.com/products/
-- 制造与试样流程：https://xfspvc.com/manufacturing/
+- 产品目录：https://xfspvc.com/zh-cn/products/
+- 制造与试样流程：https://xfspvc.com/zh-cn/manufacturing/
 - 选型知识：https://xfspvc.com/knowledge/
-- 采购文章：https://xfspvc.com/updates/
+- 采购文章：https://xfspvc.com/zh-cn/updates/
 - 在线询价：https://xfspvc.com/tools/inquiry/
 
 产品类别包括 PVC 绝缘料、护套料、电子线料、插头料及其他可沟通的改性方向。类别名称不是认证声明。请先提供用途、目标标准、颜色、硬度、加工条件、预计用量和现用样品，再确认产品技术单与测试要求。
 
 ## 企业与联系
 
-- 关于我们：https://xfspvc.com/about/
-- 联系方式：https://xfspvc.com/contact/
+- 关于我们：https://xfspvc.com/zh-cn/about/
+- 联系方式：https://xfspvc.com/zh-cn/contact/
 - 邮箱：17751261024@163.com
 - 电话：+86 134 5085 3338
 - 微信：L13450853338

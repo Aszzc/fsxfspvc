@@ -9,283 +9,275 @@ const phoneNumber = '13450853338';
 const products = [
   {
     id: 'insulation-70',
-    name: '70℃ 绝缘料',
-    category: 'PVC 绝缘',
-    icon: '⚡',
-    summary: '常规电线导体绝缘层用 PVC 料，性能稳定，配方成熟，是最常用的 PVC 绝缘料品类。',
+    name: '70℃ Insulation Compound',
+    category: 'PVC Insulation',
+    summary: 'Standard PVC compound for wire conductor insulation. Stable performance with mature formulation — most common PVC insulation grade.',
     useCases: [
-      'BV / BVR / BVV 等建筑用电线绝缘层',
-      '常规电源线内部导体包覆',
-      '电气设备内部配线绝缘',
+      'BV / BVR / BVV building wire insulation',
+      'Internal conductor covering for standard power cords',
+      'Electrical equipment internal wiring insulation',
     ],
     suitableCustomers: [
-      '电线电缆生产厂家（自用绝缘）',
-      '电子线材厂',
-      '电气设备厂（自配线）',
+      'Wire & cable manufacturers',
+      'Electronic wire factories',
+      'Electrical equipment makers (in-house wiring)',
     ],
     concerns: [
-      '是否需要通过特定阻燃等级',
-      '导体粘附力是否要满足特定标准',
-      '颜色与色差稳定性',
-      '气味要求（低气味场景）',
+      'Specific flame retardant grade required',
+      'Conductor adhesion per specific standard',
+      'Color and color-shift stability',
+      'Odor requirement (low-odor scenarios)',
     ],
     inquiryNeeds: [
-      '电线规格（导体截面积、绝缘厚度）',
-      '执行标准（GB/T 8815、UL 等）',
-      '阻燃等级要求',
-      '颜色、预计月用量',
+      'Wire spec (conductor cross-section, insulation thickness)',
+      'Applicable standard (GB/T 8815, UL, etc.)',
+      'Flame retardant grade',
+      'Color, estimated monthly volume',
     ],
   },
   {
     id: 'sheath',
-    name: '护套料',
-    category: 'PVC 护套',
-    icon: '◈',
-    summary: '电线电缆外护套用 PVC 料，机械性能好，耐磨耐候，是线缆成品最外层的常用材料。',
+    name: 'Sheath Compound',
+    category: 'PVC Sheath',
+    summary: 'PVC compound for cable outer sheath. Good mechanical properties, abrasion and weather resistant — the common choice for the outermost cable layer.',
     useCases: [
-      'RVV / RVVP / YJV 等线缆外护套',
-      '电源插头线外被',
-      '机械设备配线外护套',
+      'RVV / RVVP / YJV cable outer sheath',
+      'Power plug cord outer jacket',
+      'Mechanical equipment cable jacket',
     ],
     suitableCustomers: [
-      '电线电缆成品厂',
-      '电源线生产厂家',
-      '设备线束加工厂',
+      'Wire & cable finished product factories',
+      'Power cord manufacturers',
+      'Equipment wire harness processors',
     ],
     concerns: [
-      '耐磨与耐刮性能',
-      '耐油 / 耐化学介质性能',
-      '户外使用时的耐候要求',
-      '成品印字附着力',
+      'Abrasion and scratch resistance',
+      'Oil / chemical resistance',
+      'Weather requirements for outdoor use',
+      'Print adhesion on finished product',
     ],
     inquiryNeeds: [
-      '线缆成品规格、外护套厚度',
-      '使用环境（室内 / 户外 / 耐油等）',
-      '阻燃等级要求',
-      '颜色、表面效果（亮面 / 雾面）',
+      'Finished cable spec, sheath thickness',
+      'Usage environment (indoor / outdoor / oil-resistant, etc.)',
+      'Flame retardant grade',
+      'Color, surface finish (glossy / matte)',
     ],
   },
   {
     id: 'electronic',
-    name: '电子料',
-    category: '电子线材',
-    icon: '◇',
-    summary: '小线径电子连接线、USB 线、信号线、DC 线等专用 PVC 料，加工窗口宽，气味低。',
+    name: 'Electronic Wire Compound',
+    category: 'Electronic Wire',
+    summary: 'PVC compound for small-gauge electronic cables, USB, signal, DC wires. Wide processing window and low odor.',
     useCases: [
-      'USB 数据线外被',
-      'DC 电源线 / 信号线',
-      '耳机线 / 音视频线',
-      '小家电内部配线',
+      'USB data cable jacket',
+      'DC power / signal cables',
+      'Earphone / AV cables',
+      'Small appliance internal wiring',
     ],
     suitableCustomers: [
-      '电子线材厂',
-      '小家电线束厂',
-      '3C 配件厂家',
+      'Electronic wire manufacturers',
+      'Small appliance wire harness makers',
+      '3C accessory makers',
     ],
     concerns: [
-      '气味（出口 / 出口欧美产品）',
-      '高速挤出下的稳定性',
-      '颜色批次一致性',
-      'ROHS / REACH 符合性',
+      'Odor (export to EU/US markets)',
+      'Stability under high-speed extrusion',
+      'Color batch consistency',
+      'ROHS / REACH compliance',
     ],
     inquiryNeeds: [
-      '线材规格、成品结构',
-      '是否出口、目标市场（影响环保标准）',
-      '挤出速度要求',
-      '预计月用量',
+      'Wire spec and structure',
+      'Export market (affects environmental standards)',
+      'Required extrusion speed',
+      'Estimated monthly volume',
     ],
   },
   {
     id: 'plug',
-    name: '插头料',
-    category: '电源插头 / 插座',
-    icon: '◆',
-    summary: '电源插头、插座、接线盒等外壳用硬质 PVC 料，强度高、阻燃、易注塑成型。',
+    name: 'Plug Compound',
+    category: 'Power Plug / Socket',
+    summary: 'Rigid PVC compound for power plug, socket and junction box housings. High strength, flame retardant, easy injection molding.',
     useCases: [
-      '电源插头外壳',
-      '墙壁插座壳体',
-      '接线盒 / 配电附件',
+      'Power plug housing',
+      'Wall socket shell',
+      'Junction box / wiring accessories',
     ],
     suitableCustomers: [
-      '电源插头厂',
-      '开关插座厂',
-      '电气附件厂',
+      'Power plug factories',
+      'Switch / socket makers',
+      'Electrical accessory factories',
     ],
     concerns: [
-      '阻燃等级与认证',
-      '成型外观（无流痕、无气泡）',
-      '尺寸稳定性',
-      '抗冲击性能',
+      'Flame retardant grade and certification',
+      'Appearance (no flow marks, no bubbles)',
+      'Dimensional stability',
+      'Impact resistance',
     ],
     inquiryNeeds: [
-      '成品结构、模具信息',
-      '阻燃等级要求',
-      '外观要求（颜色、光泽）',
-      '预计月用量',
+      'Finished structure, mold info',
+      'Flame retardant grade',
+      'Appearance requirements (color, gloss)',
+      'Estimated monthly volume',
     ],
   },
   {
     id: 'heat-resistant-105',
-    name: '105℃ 耐高温料',
-    category: '耐高温 PVC',
-    icon: '▲',
-    summary: '面向 105℃ 目标等级应用的 PVC 改性料，适用标准与老化测试条件需针对产品确认。',
+    name: '105℃ Heat-resistant Compound',
+    category: 'Heat-resistant PVC',
+    summary: 'PVC compound category for applications targeting a 105℃ rating. Confirm the end-product standard and aging test conditions.',
     useCases: [
-      '家电内部布线（电热水器、烤箱等）',
-      '变压器引出线',
-      '电机引接线',
-      '灯具内部配线',
+      'Appliance internal wiring (water heater, oven, etc.)',
+      'Transformer lead wires',
+      'Motor lead wires',
+      'Lamp internal wiring',
     ],
     suitableCustomers: [
-      '家电制造厂',
-      '变压器厂',
-      '电机厂',
-      '灯具厂',
+      'Home appliance manufacturers',
+      'Transformer factories',
+      'Motor factories',
+      'Lamp factories',
     ],
     concerns: [
-      '耐温等级与老化测试标准',
-      '是否需要出口认证（UL / VDE 等）',
-      '耐温与阻燃的平衡',
-      '长期高温下的颜色稳定性',
+      'Temperature rating and aging test standard',
+      'Export certification (UL / VDE, etc.)',
+      'Balance between temp resistance and flame retardancy',
+      'Color stability under long-term heat',
     ],
     inquiryNeeds: [
-      '实际工作温度与持续时间',
-      '目标认证（UL / VDE / 国标）',
-      '阻燃等级要求',
-      '预计月用量',
+      'Actual working temperature and duration',
+      'Target certification (UL / VDE / GB)',
+      'Flame retardant grade',
+      'Estimated monthly volume',
     ],
   },
   {
     id: 'cold-resistant',
-    name: '-40℃ 耐寒料',
-    category: '耐寒 PVC',
-    icon: '❄',
-    summary: '耐 -40℃ 低温的 PVC 改性料，常用于北方户外布线、农机线缆、寒冷地区工程布线。',
+    name: '-40℃ Cold-resistant Compound',
+    category: 'Cold-resistant PVC',
+    summary: 'PVC modified for -40℃ low temperature. Common in northern outdoor wiring, agricultural machinery cables, cold-region engineering.',
     useCases: [
-      '北方户外电线电缆',
-      '农机线缆',
-      '冷库、制冷设备配线',
-      '冬季施工用电线',
+      'Northern outdoor wire & cable',
+      'Agricultural machinery cables',
+      'Cold storage / refrigeration equipment wiring',
+      'Winter construction site cables',
     ],
     suitableCustomers: [
-      '工程线缆厂',
-      '农机线束厂',
-      '冷链设备厂',
+      'Engineering cable factories',
+      'Agricultural machinery wire harness makers',
+      'Cold chain equipment makers',
     ],
     concerns: [
-      '实际使用最低温度',
-      '低温冲击测试要求',
-      '是否户外使用（耐候 + 耐寒）',
-      '长期低温后的弹性恢复',
+      'Actual minimum use temperature',
+      'Low-temp impact test standard',
+      'Outdoor use (weather + cold resistance)',
+      'Elastic recovery after prolonged cold',
     ],
     inquiryNeeds: [
-      '使用地区、最低温度',
-      '低温测试标准',
-      '是否需要同时阻燃',
-      '预计月用量',
+      'Use region, minimum temperature',
+      'Low-temp test standard',
+      'Flame retardancy required?',
+      'Estimated monthly volume',
     ],
   },
   {
     id: 'transparent',
-    name: '高透明料',
-    category: '透明 PVC',
-    icon: '○',
-    summary: '高透光率 PVC 料，常用于透明电源线、装饰灯带线、可视化布线场景。',
+    name: 'High-transparent Compound',
+    category: 'Transparent PVC',
+    summary: 'High light transmittance PVC for transparent power cords, LED strip cables, visible wiring applications.',
     useCases: [
-      '透明电源线外被',
-      'LED 灯带外被',
-      '装饰布线',
-      '可视化仪表配线',
+      'Transparent power cord jacket',
+      'LED strip jacket',
+      'Decorative wiring',
+      'Visual instrument wiring',
     ],
     suitableCustomers: [
-      'LED 灯带厂',
-      '装饰灯具厂',
-      '透明电源线厂',
+      'LED strip factories',
+      'Decorative lamp makers',
+      'Transparent power cord makers',
     ],
     concerns: [
-      '透光率与雾度的平衡',
-      '抗黄变性能（特别是户外 / 高温使用）',
-      '表面光洁度',
-      '塑化晶点控制',
+      'Balance of transmittance and haze',
+      'Anti-yellowing (especially outdoor / high temp)',
+      'Surface smoothness',
+      'Gel particle control',
     ],
     inquiryNeeds: [
-      '使用场景（室内 / 户外）',
-      '透光率要求',
-      '软硬度偏好',
-      '预计月用量',
+      'Usage scenario (indoor / outdoor)',
+      'Transmittance requirement',
+      'Hardness preference',
+      'Estimated monthly volume',
     ],
   },
   {
     id: 'frosted',
-    name: '雾面料',
-    category: '雾面 / 哑光 PVC',
-    icon: '◯',
-    summary: '表面呈哑光雾面效果的 PVC 料，常用于高端电源线、装饰类线材、对外观有要求的成品。',
+    name: 'Frosted / Matte Compound',
+    category: 'Matte PVC',
+    summary: 'PVC compound with matte frosted surface finish — used for premium power cords, decorative wires, finish-critical products.',
     useCases: [
-      '高端电源线外被',
-      '装饰线材',
-      '对外观触感有要求的成品',
+      'Premium power cord outer jacket',
+      'Decorative wires',
+      'Products with appearance / touch requirements',
     ],
     suitableCustomers: [
-      '高端电源线厂',
-      '装饰灯具厂',
-      '消费电子配件厂',
+      'Premium power cord factories',
+      'Decorative lamp makers',
+      'Consumer electronics accessory makers',
     ],
     concerns: [
-      '雾面均匀性',
-      '耐刮擦性能',
-      '雾面与颜色的搭配',
-      '挤出稳定性',
+      'Matte uniformity',
+      'Scratch resistance',
+      'Matte finish & color combination',
+      'Extrusion stability',
     ],
     inquiryNeeds: [
-      '成品外观要求（参考样品）',
-      '目标颜色',
-      '挤出工艺参数',
-      '预计月用量',
+      'Finished appearance requirement (reference sample)',
+      'Target color',
+      'Extrusion process parameters',
+      'Estimated monthly volume',
     ],
   },
   {
     id: 'modified',
-    name: '改性橡塑料',
-    category: '改性 PVC',
-    icon: '⬡',
-    summary: '根据客户要求调整硬度、阻燃、耐温、耐寒等性能的 PVC 改性配方料。',
+    name: 'Modified Compound',
+    category: 'Modified PVC',
+    summary: 'PVC modified for custom hardness, flame retardancy, temperature and cold resistance per client requirements.',
     useCases: [
-      '客户特殊性能需求',
-      '替代部分橡胶或特种塑料',
-      '特殊工业场景',
+      'Customer special performance needs',
+      'Replacing some rubber or specialty plastics',
+      'Special industrial scenarios',
     ],
     suitableCustomers: [
-      '有特殊性能需求的厂家',
-      '进口替代客户',
-      '新项目研发阶段客户',
+      'Customers with special performance needs',
+      'Import substitution clients',
+      'New project development customers',
     ],
     concerns: [
-      '明确的关键性能指标',
-      '客户来样或图纸',
-      '目标成本区间',
-      '起订量与供货周期',
+      'Clear key performance specs',
+      'Customer sample or drawing',
+      'Target cost range',
+      'MOQ and supply cycle',
     ],
     inquiryNeeds: [
-      '客户来样 / 性能指标单',
-      '目标使用场景',
-      '预计月用量',
-      '接受的开发周期',
+      'Customer sample / performance spec sheet',
+      'Target usage scenario',
+      'Estimated monthly volume',
+      'Acceptable development cycle',
     ],
   },
 ];
 ---
 <BaseLayout
-  title="PVC 电线电缆料产品目录"
-  description="PVC 电线电缆料详细规格型产品目录：70℃ 绝缘料、护套料、电子料、插头料、105℃ 耐高温料、-40℃ 耐寒料、高透明料、雾面料、改性橡塑料。每类产品的用途、适合客户、加工方式、典型规格、询价要点。"
+  title="PVC Wire & Cable Compound Products"
+  description="PVC wire and cable compound categories, applications and inquiry points. Product-specific performance, methods and standards are confirmed through a technical sheet and sample trial."
+  locale="en"
   breadcrumbs={[
-    { name: '首页', href: '/' },
-    { name: '产品目录', href: '/products/' },
+    { name: 'Home', href: '/' },
+    { name: 'Products', href: '/products/' },
   ]}
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: '湘发顺 PVC 电线电缆料产品目录',
+    name: 'Xiangfa Shun PVC Wire & Cable Compound Catalog',
     itemListElement: products.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -295,68 +287,45 @@ const products = [
         category: p.category,
         description: p.summary,
         url: `https://xfspvc.com/products/#${p.id}`,
-        brand: { '@type': 'Brand', name: '湘发顺 (Xiangfa Shun)' },
-        manufacturer: { '@type': 'Organization', name: '佛山市三水湘发顺塑料有限公司' },
+        brand: { '@type': 'Brand', name: 'Xiangfa Shun' },
+        manufacturer: { '@type': 'Organization', name: 'Foshan Sanshui Xiangfa Shun Plastic Co., Ltd.' },
       },
     })),
   }}
 >
-  <!-- 页头 -->
   <section class="page-header">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">首页</a>
+        <a href="/">Home</a>
         <span class="breadcrumb-sep">/</span>
-        <span>产品目录</span>
+        <span>Products</span>
       </nav>
       <div class="section-eyebrow page-eyebrow">CATALOG · 9 CATEGORIES</div>
-      <h1>PVC 电线电缆料 · 产品目录</h1>
+      <h1>PVC Wire & Cable Compound Catalog</h1>
       <p class="page-header-sub">
-        以下是产品用途与询价要点。具体规格、测试方法和性能以双方确认的技术单为准。
+        Explore common application categories. Product-specific values, methods and standards are confirmed through a technical sheet and sample trial.
       </p>
     </div>
   </section>
 
-  <!-- 目录导航 -->
   <section class="section-tight">
     <div class="container">
       <div class="cat-nav">
-        <span class="cat-nav-title">快速跳转：</span>
+        <span class="cat-nav-title">Quick Jump:</span>
         {products.map((p) => (
-          <a href={`#${p.id}`} class="cat-nav-link">{p.icon} {p.name}</a>
+          <a href={`#${p.id}`} class="cat-nav-link">{p.name}</a>
         ))}
       </div>
     </div>
   </section>
 
   <div class="container">
-    <ProductPhotoGallery locale="zh" />
+    <ProductPhotoGallery locale="en" />
   </div>
 
-  <!-- 产品列表 -->
   <section class="section">
     <div class="container">
-      <div class="catalog-layout">
-        <aside class="catalog-sidebar" aria-label="产品目录">
-          <div class="catalog-sidebar-inner">
-            <div class="catalog-sidebar-title">产品目录</div>
-            <nav class="catalog-toc">
-              {products.map((p, i) => (
-                <a href={`#${p.id}`} class={i === 0 ? 'is-active' : ''} data-toc-link={p.id}>
-                  <span class="toc-no">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="toc-text">
-                    <strong>{p.name}</strong>
-                    <small>{p.category}</small>
-                  </span>
-                </a>
-              ))}
-            </nav>
-            <a href="/tools/inquiry/" class="catalog-sidebar-cta">提交询盘</a>
-          </div>
-        </aside>
-
-        <div class="catalog-content">
-      {products.map((p, i) => (
+      {products.map((p) => (
         <ProductDetail
           id={p.id}
           name={p.name}
@@ -366,64 +335,26 @@ const products = [
           suitableCustomers={p.suitableCustomers}
           concerns={p.concerns}
           inquiryNeeds={p.inquiryNeeds}
-          index={i}
+          locale="en"
         />
       ))}
 
-      <!-- 询价入口 -->
-        </div>
-      </div>
-
       <div class="cta-box catalog-cta">
         <div class="catalog-cta-text">
-          <h3>没有找到完全匹配的产品？</h3>
-          <p>可以按客户要求开发配方、做小批量试样。请直接电话或微信沟通。</p>
+          <h3>No perfect match?</h3>
+          <p>Send your target application, standard, processing conditions and expected volume. We will confirm the available formulation and trial options.</p>
         </div>
         <div class="catalog-cta-actions">
-          <a href={`tel:${phoneNumber}`} class="btn btn-phone btn-lg">📞 {phoneNumber}</a>
-          <a href="/contact/" class="btn btn-outline">查看联系方式</a>
+          <a href="mailto:17751261024@163.com" class="btn btn-phone btn-lg">Email inquiry</a>
+          <a href="/contact/" class="btn btn-outline">View Contact</a>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
-<script>
-  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
-  const sections = tocLinks
-    .map((link) => {
-      const id = link.dataset.tocLink;
-      const section = id ? document.getElementById(id) : null;
-      return section ? { id, section } : null;
-    })
-    .filter(Boolean) as Array<{ id: string; section: HTMLElement }>;
-
-  const setActive = (id: string) => {
-    tocLinks.forEach((link) => {
-      link.classList.toggle('is-active', link.dataset.tocLink === id);
-    });
-  };
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible?.target?.id) setActive(visible.target.id);
-    },
-    {
-      rootMargin: '-24% 0px -58% 0px',
-      threshold: [0.08, 0.18, 0.32, 0.5],
-    }
-  );
-
-  sections.forEach(({ section }) => observer.observe(section));
-</script>
-
 <style>
-  .page-eyebrow {
-    margin-bottom: var(--sp-3);
-  }
+  .page-eyebrow { margin-bottom: var(--sp-3); }
 
   .cat-nav {
     display: flex;
@@ -466,113 +397,6 @@ const products = [
     transform: translateY(-1px);
   }
 
-  .catalog-layout {
-    display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: var(--sp-6);
-    align-items: start;
-  }
-
-  .catalog-sidebar,
-  .catalog-sidebar-inner,
-  .catalog-content { min-width: 0; }
-
-  .catalog-sidebar {
-    position: sticky;
-    top: 112px;
-  }
-
-  .catalog-sidebar-inner {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .catalog-sidebar-title {
-    padding: var(--sp-4) var(--sp-4) var(--sp-3);
-    color: var(--color-primary-dark);
-    font-size: var(--fs-sm);
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .catalog-toc {
-    display: grid;
-    max-height: calc(100vh - 240px);
-    overflow: auto;
-  }
-
-  .catalog-toc a {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: var(--sp-3);
-    padding: 13px var(--sp-4);
-    color: var(--color-text);
-    border-bottom: 1px solid var(--color-border);
-    text-decoration: none;
-    transition: background 0.18s var(--ease-out), color 0.18s var(--ease-out);
-  }
-
-  .catalog-toc a:hover,
-  .catalog-toc a.is-active {
-    background: var(--color-primary-soft);
-    color: var(--color-primary-dark);
-  }
-
-  .catalog-toc a.is-active {
-    box-shadow: inset 4px 0 0 var(--color-accent);
-  }
-
-  .toc-no {
-    color: var(--color-accent);
-    font-size: var(--fs-xs);
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    padding-top: 2px;
-  }
-
-  .toc-text {
-    display: grid;
-    gap: 2px;
-    min-width: 0;
-  }
-
-  .toc-text strong,
-  .toc-text small {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .toc-text strong {
-    color: inherit;
-    font-size: var(--fs-sm);
-    line-height: 1.35;
-  }
-
-  .toc-text small {
-    color: var(--color-text-muted);
-    font-size: 12px;
-    line-height: 1.35;
-  }
-
-  .catalog-sidebar-cta {
-    display: block;
-    margin: var(--sp-4);
-    padding: 12px 16px;
-    background: var(--color-accent);
-    color: #fff;
-    font-weight: 900;
-    text-align: center;
-    text-decoration: none;
-  }
-
-  .catalog-sidebar-cta:hover {
-    background: var(--color-accent-dark);
-    color: #fff;
-  }
-
   .catalog-cta {
     display: grid;
     grid-template-columns: 1.5fr auto;
@@ -581,13 +405,13 @@ const products = [
     padding: var(--sp-7);
   }
 
-  .catalog-cta-text h3 {
+  .catalog-cta h3 {
     color: #fff;
     margin-bottom: var(--sp-2);
     font-size: var(--fs-xl);
   }
 
-  .catalog-cta-text p {
+  .catalog-cta p {
     color: rgba(255, 255, 255, 0.85);
     margin: 0;
     font-size: var(--fs-md);
@@ -599,49 +423,7 @@ const products = [
     flex-wrap: wrap;
   }
 
-  @media (max-width: 980px) {
-    .catalog-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .catalog-sidebar {
-      top: 96px;
-      z-index: 20;
-    }
-
-    .catalog-sidebar-title,
-    .catalog-sidebar-cta {
-      display: none;
-    }
-
-    .catalog-toc {
-      display: flex;
-      max-height: none;
-      width: 100%;
-      min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .catalog-toc::-webkit-scrollbar {
-      display: none;
-    }
-
-    .catalog-toc a {
-      min-width: 190px;
-      border-bottom: 0;
-      border-right: 1px solid var(--color-border);
-    }
-
-    .catalog-toc a.is-active {
-      box-shadow: inset 0 -4px 0 var(--color-accent);
-    }
-  }
-
   @media (max-width: 720px) {
-    .catalog-sidebar { top: 136px; }
-    .catalog-content .product-detail { scroll-margin-top: 148px; }
-
     .cat-nav {
       flex-wrap: nowrap;
       overflow-x: auto;

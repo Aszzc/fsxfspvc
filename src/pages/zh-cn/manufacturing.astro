@@ -1,0 +1,422 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import EvidenceGallery from '../../components/EvidenceGallery.astro';
+
+const phoneNumber = '13450853338';
+
+const flow = [
+  {
+    step: '01',
+    title: '配方沟通',
+    desc: '客户提供使用场景、性能要求（耐温、阻燃、硬度、颜色等），技术人员与客户对接技术细节，给出初步配方建议。',
+  },
+  {
+    step: '02',
+    title: '小样试样',
+    desc: '按配方先做小批量试样，寄样给客户做挤出、注塑验证。客户反馈后再做配方微调。',
+  },
+  {
+    step: '03',
+    title: '原料混合',
+    desc: '按确认配方投料，高速混合机按工艺顺序加入 PVC 树脂、增塑剂、稳定剂、阻燃剂、填充剂等。',
+  },
+  {
+    step: '04',
+    title: '挤出造粒',
+    desc: '按配方和产品要求设定工艺并造粒，设备与参数以实际生产安排为准。',
+  },
+  {
+    step: '05',
+    title: '冷却筛分',
+    desc: '按产品工艺完成冷却、切粒与筛分，并检查颗粒外观和粒型。',
+  },
+  {
+    step: '06',
+    title: '包装交付',
+    desc: '按 25kg / 袋或客户指定规格包装，附批次标识，可按客户要求做托盘打包。',
+  },
+  {
+    step: '07',
+    title: '批次稳定',
+    desc: '留样、检验和批次记录范围按产品及订单要求确认，便于后续核对。',
+  },
+];
+
+const capabilities = [
+  {
+    icon: '⚙',
+    title: 'PVC 配方开发',
+    desc: '常规 PVC、改性 PVC、阻燃 PVC、耐温 PVC、耐寒 PVC 等均可按客户要求调整。',
+  },
+  {
+    icon: '⊟',
+    title: '原料自主采购',
+    desc: '根据具体配方和订单确认 PVC 树脂及所需助剂，原料安排以订单为准。',
+  },
+  {
+    icon: '◐',
+    title: '混料工序',
+    desc: '按配方及工艺要求混合原料；设备配置可在看厂时确认。',
+  },
+  {
+    icon: '⊕',
+    title: '挤出造粒',
+    desc: '按产品和订单安排挤出造粒；设备型号、产能与交期需逐单确认。',
+  },
+  {
+    icon: '◈',
+    title: '切粒与筛分',
+    desc: '按产品要求完成切粒与筛分，颗粒验收条件逐单确认。',
+  },
+  {
+    icon: '⊞',
+    title: '包装与仓储',
+    desc: '包装规格、标签与发货方式可在下单前确认。',
+  },
+];
+
+const qualityItems = [
+  '询样前明确适用标准、测试方法与目标值',
+  '根据产品和订单确认生产记录范围',
+  '根据约定项目检查成品与颗粒外观',
+  '留样与批次记录按订单约定执行',
+  '客户反馈跟进，配方持续优化',
+];
+
+const howToLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'PVC 电线电缆料定制生产流程',
+  description: '从客户需求沟通到成品交付的完整 7 道工序',
+  step: flow.map((f, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: f.title,
+    text: f.desc,
+  })),
+};
+---
+<BaseLayout
+  title="制造能力"
+  description="佛山市三水湘发顺塑料有限公司制造能力：PVC 配方沟通、原料混合、挤出造粒、冷却筛分、包装交付、批次稳定的全流程。从配方开发到稳定供货，批次文件按订单确认。"
+  breadcrumbs={[
+    { name: '首页', href: '/zh-cn/' },
+    { name: '制造能力', href: '/zh-cn/manufacturing/' },
+  ]}
+  jsonLd={howToLd}
+>
+  <!-- 页头 -->
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/zh-cn/">首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>制造能力</span>
+      </nav>
+      <div class="section-eyebrow page-eyebrow">MANUFACTURING · 7 PROCESS STEPS</div>
+      <h1>制造能力</h1>
+      <p class="page-header-sub">
+        了解从需求沟通、试样到生产交付的主要环节。
+      </p>
+    </div>
+  </section>
+
+  <!-- 工艺流程 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle
+        eyebrow="PROCESS"
+        title="七道工艺流程"
+        subtitle="从客户需求到成品交付的完整链路"
+      />
+
+      <div class="flow-grid">
+        {flow.map((item, i) => (
+          <article class="flow-card" style={`--flow-i:${i}`}>
+            <div class="flow-step">{item.step}</div>
+            <h3 class="flow-title">{item.title}</h3>
+            <p>{item.desc}</p>
+            {i < flow.length - 1 && <span class="flow-arrow" aria-hidden="true">→</span>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <EvidenceGallery area="factory" />
+  <section class="section"><div class="container">
+    <SectionTitle eyebrow="采购流程" title="从试样到批量订单" subtitle="先确认用途和验收条件，再沟通试样与交付" />
+    <div class="grid grid-3">
+      <article class="capability-card"><h3>提供需求</h3><p>说明线材用途、目标标准、设备、颜色和预计用量。</p></article>
+      <article class="capability-card"><h3>样品验证</h3><p>确认试样数量和检查项目，记录上机结果与调整意见。</p></article>
+      <article class="capability-card"><h3>确认订单</h3><p>在报价中明确规格、包装、批次文件、交期与付款条款。</p></article>
+    </div>
+  </div></section>
+  <!-- 制造能力 -->
+  <section class="section section-alt">
+    <div class="container">
+      <SectionTitle
+        eyebrow="CAPABILITIES"
+        title="设备与工序"
+        subtitle="具体设备与生产安排可在询价或看厂时确认"
+      />
+
+      <div class="grid grid-3">
+        {capabilities.map((c) => (
+          <div class="capability-card">
+            <div class="capability-icon" aria-hidden="true">{c.icon}</div>
+            <h3 class="capability-title">{c.title}</h3>
+            <p class="capability-desc">{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <EvidenceGallery area="quality" />
+  <!-- 品质保障 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle
+        eyebrow="QUALITY"
+        title="批次稳定与可追溯"
+        subtitle="检验项目、批次记录和留样安排请按产品及订单确认"
+      />
+
+      <div class="quality-block">
+        <ul class="quality-list">
+          {qualityItems.map((q) => (
+            <li>
+              <span class="quality-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>{q}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="quality-cta">
+          <h3>欢迎来厂看产线、看样品</h3>
+          <p>提前电话预约，方便安排接待</p>
+          <a href={`tel:${phoneNumber}`} class="btn btn-phone btn-lg">📞 预约看厂 {phoneNumber}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-eyebrow {
+    margin-bottom: var(--sp-3);
+  }
+
+  /* 流程 */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-4);
+    position: relative;
+  }
+
+  .flow-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    position: relative;
+    transition: all 0.28s var(--ease-out);
+  }
+
+  .flow-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  .flow-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--sp-3);
+    letter-spacing: 0.05em;
+  }
+
+  .flow-title {
+    font-size: var(--fs-md);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--sp-2);
+  }
+
+  .flow-card p {
+    font-size: var(--fs-sm);
+    color: var(--color-text-soft);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .flow-arrow {
+    position: absolute;
+    right: -22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-accent);
+    font-size: 18px;
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  /* 设备能力 */
+  .capability-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-6);
+    transition: all 0.28s var(--ease-out);
+    height: 100%;
+  }
+
+  .capability-card:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+
+  .capability-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, var(--color-primary-soft) 0%, #d3e2d8 100%);
+    color: var(--color-primary);
+    border-radius: var(--radius-md);
+    font-size: 24px;
+    margin-bottom: var(--sp-4);
+  }
+
+  .capability-title {
+    font-size: var(--fs-md);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--sp-3);
+  }
+
+  .capability-desc {
+    font-size: var(--fs-sm);
+    color: var(--color-text-soft);
+    margin: 0;
+    line-height: 1.75;
+  }
+
+  /* 品质保障 */
+  .quality-block {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--sp-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-7);
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .quality-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .quality-list li {
+    display: flex;
+    gap: var(--sp-3);
+    padding: var(--sp-4) 0;
+    border-bottom: 1px dashed var(--color-border);
+    color: var(--color-text-soft);
+    font-size: var(--fs-base);
+    align-items: center;
+  }
+
+  .quality-list li:last-child {
+    border-bottom: none;
+  }
+
+  .quality-check {
+    width: 28px;
+    height: 28px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .quality-check svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .quality-cta {
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+    color: #fff;
+    padding: var(--sp-6);
+    border-radius: var(--radius-md);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quality-cta::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(227, 99, 42, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .quality-cta h3 {
+    color: #fff;
+    margin-bottom: var(--sp-2);
+    font-size: var(--fs-lg);
+  }
+
+  .quality-cta p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-sm);
+  }
+
+  @media (max-width: 1100px) {
+    .flow-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .flow-card:nth-child(2) .flow-arrow,
+    .flow-card:nth-child(4) .flow-arrow,
+    .flow-card:nth-child(6) .flow-arrow {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .flow-grid,
+    .quality-block {
+      grid-template-columns: 1fr;
+    }
+
+    .flow-arrow {
+      display: none !important;
+    }
+  }
+</style>

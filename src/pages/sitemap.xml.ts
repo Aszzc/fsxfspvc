@@ -13,15 +13,18 @@ const pages = [
 const articles = dailyUpdates.map((item) => ({
   zh: `/updates/${item.slug}/`, en: `/en/updates/${item.slug}/`, published: item.date,
 }));
+const route = (path: string, lang: 'zh' | 'en') => lang === 'zh' ? '/zh-cn' + path : path.replace(/^\/en(?=\/)/, '');
 const escapeXml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function renderUrl(path: string, zh: string, en: string, lastmod?: string) {
+  path = path === zh ? route(zh, 'zh') : route(en, 'en');
+  zh = route(zh, 'zh'); en = route(en, 'en');
   return `  <url>
     <loc>${escapeXml(site + path)}</loc>
     ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
     <xhtml:link rel="alternate" hreflang="zh-CN" href="${escapeXml(site + zh)}" />
     <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(site + en)}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(site + zh)}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(site + en)}" />
   </url>`;
 }
 

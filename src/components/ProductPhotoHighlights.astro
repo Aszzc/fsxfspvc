@@ -18,7 +18,7 @@ const items = [
         <h2 id="product-highlights-title">{isEn ? 'From compound pellets to finished forms' : '从胶粒到下游制品'}</h2>
         <p>{isEn ? 'Explore our PVC pellets and application samples.' : '探索 PVC 胶粒与应用制品样品。'}</p>
       </div>
-      <a class="highlights-link" href={isEn ? '/en/products/' : '/products/'}>{isEn ? 'See all products and samples' : '查看产品目录与全部样品'} <span aria-hidden="true">→</span></a>
+      <a class="highlights-link" href={isEn ? '/products/' : '/zh-cn/products/'}>{isEn ? 'See all products and samples' : '查看产品目录与全部样品'} <span aria-hidden="true">→</span></a>
     </div>
     <div class="highlights-grid">
       {items.map(([file, zh, en]) => (

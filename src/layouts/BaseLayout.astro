@@ -35,18 +35,9 @@ const fullTitle = title.includes(siteName) || title.includes('Xiangfa Shun')
   ? title
   : `${title} | ${brandShort}`;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).href;
-const isEnPage = Astro.url.pathname.startsWith('/en/');
-const isNotFoundPage = Astro.url.pathname === '/404.html' || Astro.url.pathname === '/en/404/';
-const enHref = isNotFoundPage
-  ? new URL('/en/404/', siteUrl).href
-  : isEnPage
-  ? new URL(Astro.url.pathname, siteUrl).href
-  : new URL('/en' + (Astro.url.pathname === '/' ? '/' : Astro.url.pathname), siteUrl).href;
-const zhHref = isNotFoundPage
-  ? new URL('/404.html', siteUrl).href
-  : isEnPage
-  ? new URL(Astro.url.pathname.replace(/^\/en/, '') || '/', siteUrl).href
-  : new URL(Astro.url.pathname, siteUrl).href;
+const path = Astro.url.pathname;
+const enHref = new URL(path.startsWith('/zh-cn/') ? path.replace(/^\/zh-cn/, '') : path, siteUrl).href;
+const zhHref = new URL(path.startsWith('/zh-cn/') ? path : '/zh-cn' + path, siteUrl).href;
 
 const orgLd = {
   '@context': 'https://schema.org',
@@ -97,7 +88,7 @@ const allJsonLd = [orgLd, ...(breadcrumbLd ? [breadcrumbLd] : []), ...jsonLdArra
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="zh-CN" href={zhHref} />
     <link rel="alternate" hreflang="en" href={enHref} />
-    <link rel="alternate" hreflang="x-default" href={zhHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -112,7 +103,7 @@ const allJsonLd = [orgLd, ...(breadcrumbLd ? [breadcrumbLd] : []), ...jsonLdArra
     <meta name="format-detection" content="telephone=yes" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class={Astro.url.pathname === '/' || Astro.url.pathname === '/en/' ? 'home-page' : undefined}>
+  <body class={Astro.url.pathname === '/' || Astro.url.pathname === '/zh-cn/' ? 'home-page' : undefined}>
     <a class="skip-link" href="#main">{isEn ? 'Skip to main content' : '跳转到主要内容'}</a>
     <Header locale={locale} brandShort={brandShort} />
     <main id="main">

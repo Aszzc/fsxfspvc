@@ -10,27 +10,10 @@ const isEn = locale === 'en';
 const phoneNumber = '13450853338';
 
 const navItems = isEn
-  ? [
-      { href: '/en/', label: 'Home' },
-      { href: '/en/products/', label: 'Products' },
-      { href: '/en/manufacturing/', label: 'Manufacturing' },
-      { href: '/en/about/', label: 'About' },
-      { href: '/en/jobs/', label: 'Jobs' },
-      { href: '/en/contact/', label: 'Contact' },
-    ]
-  : [
-      { href: '/', label: '首页' },
-      { href: '/products/', label: '产品目录' },
-      { href: '/manufacturing/', label: '制造能力' },
-      { href: '/about/', label: '关于我们' },
-      { href: '/jobs/', label: '招聘' },
-      { href: '/contact/', label: '联系我们' },
-    ];
-
+  ? [['/', 'Home'], ['/products/', 'Products'], ['/manufacturing/', 'Manufacturing'], ['/about/', 'About'], ['/jobs/', 'Jobs'], ['/contact/', 'Contact']].map(([href, label]) => ({ href, label }))
+  : [['/zh-cn/', '首页'], ['/zh-cn/products/', '产品目录'], ['/zh-cn/manufacturing/', '制造能力'], ['/zh-cn/about/', '关于我们'], ['/zh-cn/jobs/', '招聘'], ['/zh-cn/contact/', '联系我们']].map(([href, label]) => ({ href, label }));
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const altPath = currentPath.startsWith('/en')
-  ? (currentPath === '/en' ? '/' : currentPath === '/en/404' ? '/404.html' : currentPath.replace(/^\/en/, '') || '/')
-  : (currentPath === '/' ? '/en/' : currentPath === '/404.html' ? '/en/404/' : '/en' + currentPath);
+const altPath = currentPath === '/404' || currentPath === '/404.html' ? (isEn ? '/zh-cn/' : '/') : isEn ? '/zh-cn' + (currentPath === '/' ? '/' : currentPath) : currentPath.replace(/^\/zh-cn/, '') || '/';
 const altLabel = isEn ? '中文' : 'EN';
 ---
 
@@ -43,7 +26,7 @@ const altLabel = isEn ? '中文' : 'EN';
   </div>
   <div class="header-main">
     <div class="container header-main-inner">
-      <a class="brand" href={isEn ? '/en/' : '/'} aria-label={isEn ? 'Xiangfa Shun Home' : '湘发顺塑料首页'}>
+      <a class="brand" href={isEn ? '/' : '/zh-cn/'} aria-label={isEn ? 'Xiangfa Shun Home' : '湘发顺塑料首页'}>
         <span class="brand-name">{isEn ? 'Xiangfa Shun' : brandShort}</span>
         <span class="brand-sub">{isEn ? 'PVC Wire & Cable Compound' : 'PVC 电线电缆料 · 改性配方'}</span>
       </a>
@@ -56,7 +39,7 @@ const altLabel = isEn ? '中文' : 'EN';
       </nav>
       <div class="header-actions">
         <a class="lang-switch" href={altPath}>{altLabel}</a>
-        <a class="btn btn-phone" href={isEn ? '/en/tools/inquiry/' : '/tools/inquiry/'}>{isEn ? 'Get Quote' : '立即询价'}</a>
+        <a class="btn btn-phone" href={isEn ? '/tools/inquiry/' : '/zh-cn/tools/inquiry/'}>{isEn ? 'Get Quote' : '立即询价'}</a>
         <details class="mobile-menu">
           <summary aria-label={isEn ? 'Menu' : '菜单'}><span aria-hidden="true" class="menu-icon"><span></span><span></span><span></span></span></summary>
           <nav class="mobile-menu-panel" aria-label={isEn ? 'Mobile navigation' : '手机导航'}>

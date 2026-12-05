@@ -1,0 +1,424 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import { siteConfig } from '../../config/site';
+
+const phoneNumber = '13450853338';
+
+const contactMethods = [
+  {
+    icon: 'phone',
+    title: '电话 / 短信',
+    primary: phoneNumber,
+    href: `tel:${phoneNumber}`,
+    desc: '工作时间内直接拨打电话，技术问题、采购问题都可以直接沟通。',
+  },
+  {
+    icon: 'email',
+    title: '邮箱',
+    primary: siteConfig.email,
+    href: `mailto:${siteConfig.email}`,
+    desc: '可发送线材用途、技术要求和样品资料。',
+  },
+  { icon: 'phone', title: 'WhatsApp', primary: '+86 177 5126 1024', href: `https://wa.me/${siteConfig.whatsapp.replace('+', '')}`, desc: '可通过 WhatsApp 发送文字、照片和产品需求。' },
+];
+
+const inquiryList = [
+  '公司名称 / 联系人 / 联系方式',
+  '使用场景（如：建筑电线、电源线外被、电子线、户外布线…）',
+  '电线规格（导体截面积、绝缘厚度、外被厚度）',
+  '关键性能要求（耐温 / 阻燃 / 耐寒 / 硬度 / 颜色 / 透明度）',
+  '执行标准（GB / UL / VDE / 其他）',
+  '预计月用量 / 年用量',
+  '加工方式（挤出速度、模具规格）',
+  '其他特殊要求（气味、抗黄变、ROHS / REACH 等）',
+];
+
+const svgIcons: Record<string, string> = {
+  email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="m3 7 9 7 9-7"></path></svg>`,
+  phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`,
+};
+---
+<BaseLayout
+  title="联系我们"
+  description="佛山市三水湘发顺塑料有限公司联系方式：电话 13450853338，微信 L13450853338，邮箱 17751261024@163.com。位于广东佛山三水，可电话、微信或邮件沟通。询价需提供使用场景、性能要求、规格用量等信息。"
+  breadcrumbs={[
+    { name: '首页', href: '/zh-cn/' },
+    { name: '联系我们', href: '/zh-cn/contact/' },
+  ]}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: '联系佛山市三水湘发顺塑料有限公司',
+    description: '佛山 PVC 电线电缆料厂家联系方式',
+    mainEntity: {
+      '@type': 'LocalBusiness',
+      name: '佛山市三水湘发顺塑料有限公司',
+      telephone: '+86-13450853338',
+      url: 'https://xfspvc.com/',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Yuxi 工业园 A 栋 1 楼',
+    addressRegion: '广东省',
+        addressLocality: '佛山市三水区',
+        addressCountry: 'CN',
+      },
+    },
+  }}
+>
+  <!-- 页头 -->
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/zh-cn/">首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>联系我们</span>
+      </nav>
+      <div class="section-eyebrow page-eyebrow">CONTACT</div>
+      <h1>联系我们</h1>
+      <p class="page-header-sub">
+        可通过电话、微信、WhatsApp 或邮件与我们联系。
+      </p>
+    </div>
+  </section>
+
+  <!-- 主要联系方式 -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        {contactMethods.map((m) => (
+          <a href={m.href} class="contact-card">
+            <div class="contact-icon" set:html={svgIcons[m.icon]} />
+            <h3 class="contact-title">{m.title}</h3>
+            <div class="contact-primary">{m.primary}</div>
+            <p class="contact-desc">{m.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 二维码 + 地址 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="qr-block">
+        <div class="qr-card">
+          <div class="email-mark" aria-hidden="true">@</div>
+          <h3>发邮件说明需求</h3>
+          <p>请提供用途、目标标准、预计用量及样品信息。</p>
+          <a class="btn btn-phone" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+          <p class="email-note">邮件软件打开后，需由您确认发送。</p>
+        </div>
+
+        <div class="info-card">
+          <h3>工厂地址 / 业务时间</h3>
+          <ul class="info-list">
+            <li>
+              <strong>工厂地址</strong>
+              <span>{siteConfig.addressZh}</span>
+            </li>
+            <li>
+              <strong>业务时间</strong>
+              <span>周一至周六 · 8:00 - 18:00</span>
+            </li>
+            <li>
+              <strong>邮箱</strong>
+              <span><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></span>
+            </li>
+            <li>
+              <strong>电话</strong>
+              <span><a href={`tel:${phoneNumber}`}>{phoneNumber}</a></span>
+            </li>
+            <li><strong>微信</strong><span>{siteConfig.wechat}</span></li>
+            <li><strong>WhatsApp</strong><span><a href={`https://wa.me/${siteConfig.whatsapp.replace('+', '')}`}>+86 177 5126 1024</a></span></li>
+            <li>
+              <strong>来厂看货</strong>
+              <span>请提前电话预约，方便安排接待</span>
+            </li>
+          </ul>
+          <div class="info-cta">
+            <a href={`tel:${phoneNumber}`} class="btn btn-phone btn-lg">📞 立即联系</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 询价清单 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle
+        eyebrow="INQUIRY"
+        title="询价前请提供"
+        subtitle="信息越完整，沟通越高效，寄样和报价更准确"
+      />
+
+      <div class="inquiry-list-box">
+        <ol class="inquiry-checklist">
+          {inquiryList.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ol>
+
+        <div class="inquiry-tip">
+          <h4>
+            <span class="tip-icon">💡</span>
+            温馨提示
+          </h4>
+          <ul>
+            <li>如果有现成的电线样品，可以拍照片或寄样品给我们，更方便判断配方。</li>
+            <li>如果有执行标准的文件（GB / UL / VDE 等），可以一起发过来。</li>
+            <li>颜色要求尽量提供色板或 Pantone 色号，避免颜色描述偏差。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-eyebrow {
+    margin-bottom: var(--sp-3);
+  }
+
+  /* 联系方式卡片 */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-6);
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.28s var(--ease-out);
+  }
+
+  .contact-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    color: inherit;
+    transform: translateY(-4px);
+  }
+
+  .contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--color-primary-soft) 0%, #d3e2d8 100%);
+    color: var(--color-primary);
+    border-radius: 50%;
+    margin: 0 auto var(--sp-4);
+  }
+
+  .contact-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .contact-card:hover .contact-icon {
+    background: var(--color-accent);
+    color: #fff;
+    transform: rotate(-6deg);
+  }
+
+  .contact-title {
+    font-size: var(--fs-md);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--sp-2);
+  }
+
+  .contact-primary {
+    font-size: var(--fs-md);
+    color: var(--color-accent);
+    font-weight: 700;
+    margin-bottom: var(--sp-3);
+    font-feature-settings: 'tnum';
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-desc {
+    font-size: var(--fs-sm);
+    color: var(--color-text-soft);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  /* 二维码区 */
+  .qr-block {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--sp-6);
+    align-items: stretch;
+  }
+
+  .qr-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-6);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .qr-card h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--sp-2);
+    font-size: var(--fs-md);
+  }
+
+  .qr-card p {
+    color: var(--color-text-soft);
+    font-size: var(--fs-sm);
+    margin: 0;
+  }
+
+  .info-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-7);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .info-card h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--sp-5);
+    padding-bottom: var(--sp-3);
+    border-bottom: 2px solid var(--color-accent);
+    font-size: var(--fs-lg);
+  }
+
+  .info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--sp-5);
+  }
+
+  .info-list li {
+    display: flex;
+    padding: var(--sp-4) 0;
+    border-bottom: 1px dashed var(--color-border);
+    font-size: var(--fs-sm);
+    color: var(--color-text-soft);
+    align-items: flex-start;
+  }
+
+  .info-list li:last-child {
+    border-bottom: none;
+  }
+
+  .info-list li > span { min-width: 0; overflow-wrap: anywhere; }
+
+  .info-list strong {
+    width: 130px;
+    color: var(--color-text);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .info-list a {
+    color: var(--color-accent);
+    font-weight: 700;
+    font-feature-settings: 'tnum';
+  }
+
+  .info-cta {
+    text-align: center;
+  }
+
+  /* 询价清单 */
+  .inquiry-list-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-7);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .inquiry-checklist {
+    columns: 2;
+    column-gap: var(--sp-6);
+    margin: 0 0 var(--sp-5);
+    padding-left: 1.5em;
+    counter-reset: inquiry;
+  }
+
+  .inquiry-checklist li {
+    margin-bottom: var(--sp-3);
+    color: var(--color-text-soft);
+    line-height: 1.7;
+    break-inside: avoid;
+  }
+
+  .inquiry-tip {
+    background: var(--color-accent-soft);
+    border-left: 4px solid var(--color-accent);
+    padding: var(--sp-5);
+    border-radius: var(--radius-sm);
+    margin-top: var(--sp-4);
+  }
+
+  .inquiry-tip h4 {
+    color: var(--color-accent-dark);
+    margin-bottom: var(--sp-3);
+    font-size: var(--fs-base);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tip-icon {
+    font-size: 18px;
+  }
+
+  .inquiry-tip ul {
+    margin: 0;
+    color: var(--color-text-soft);
+    font-size: var(--fs-sm);
+    padding-left: 1.5em;
+  }
+
+  .inquiry-tip li {
+    margin-bottom: 6px;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 1000px) {
+    .contact-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .contact-grid,
+    .qr-block {
+      grid-template-columns: 1fr;
+    }
+
+    .inquiry-checklist {
+      columns: 1;
+    }
+
+    .info-list strong {
+      width: 110px;
+    }
+  }
+  .email-mark { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: var(--color-primary-soft); color: var(--color-primary); font-size: 48px; font-weight: 800; margin-bottom: var(--sp-4); }
+  .qr-card .btn { margin-top: var(--sp-4); overflow-wrap: anywhere; }
+  .qr-card .email-note { margin-top: var(--sp-3); font-size: var(--fs-sm); }
+</style>

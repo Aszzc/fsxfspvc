@@ -11,32 +11,32 @@ const year = new Date().getFullYear();
 
 const products = isEn
   ? [
-      ['70°C Insulation', '/en/products/#insulation-70'],
-      ['Sheath Compound', '/en/products/#sheath'],
-      ['Electronic Wire Compound', '/en/products/#electronic'],
-      ['Plug Compound', '/en/products/#plug'],
+      ['70°C Insulation', '/products/#insulation-70'],
+      ['Sheath Compound', '/products/#sheath'],
+      ['Electronic Wire Compound', '/products/#electronic'],
+      ['Plug Compound', '/products/#plug'],
     ]
   : [
-      ['70°C 绝缘料', '/products/#insulation-70'],
-      ['PVC 护套料', '/products/#sheath'],
-      ['电子线料', '/products/#electronic'],
-      ['插头注塑料', '/products/#plug'],
+      ['70°C 绝缘料', '/zh-cn/products/#insulation-70'],
+      ['PVC 护套料', '/zh-cn/products/#sheath'],
+      ['电子线料', '/zh-cn/products/#electronic'],
+      ['插头注塑料', '/zh-cn/products/#plug'],
     ];
 
 const pages = isEn
   ? [
-      ['Manufacturing', '/en/manufacturing/'],
-      ['About', '/en/about/'],
-      ['Jobs', '/en/jobs/'],
-      ['Knowledge', '/en/knowledge/'],
-      ['Contact', '/en/contact/'],
+      ['Manufacturing', '/manufacturing/'],
+      ['About', '/about/'],
+      ['Jobs', '/jobs/'],
+      ['Knowledge', '/knowledge/'],
+      ['Contact', '/contact/'],
     ]
   : [
-      ['制造能力', '/manufacturing/'],
-      ['关于我们', '/about/'],
-      ['招聘', '/jobs/'],
-      ['行业知识', '/knowledge/'],
-      ['联系我们', '/contact/'],
+      ['制造能力', '/zh-cn/manufacturing/'],
+      ['关于我们', '/zh-cn/about/'],
+      ['招聘', '/zh-cn/jobs/'],
+      ['行业知识', '/zh-cn/knowledge/'],
+      ['联系我们', '/zh-cn/contact/'],
     ];
 ---
 
@@ -80,9 +80,9 @@ const pages = isEn
       </section>
     </div>
     <nav class="footer-quick" aria-label={isEn ? 'Footer navigation' : '页脚导航'}>
-      <a href={isEn ? '/en/products/' : '/products/'}>{isEn ? 'Products' : '产品目录'}</a>
-      <a href={isEn ? '/en/about/' : '/about/'}>{isEn ? 'About' : '关于我们'}</a>
-      <a href={isEn ? '/en/contact/' : '/contact/'}>{isEn ? 'Contact' : '联系我们'}</a>
+      <a href={isEn ? '/products/' : '/zh-cn/products/'}>{isEn ? 'Products' : '产品目录'}</a>
+      <a href={isEn ? '/about/' : '/zh-cn/about/'}>{isEn ? 'About' : '关于我们'}</a>
+      <a href={isEn ? '/contact/' : '/zh-cn/contact/'}>{isEn ? 'Contact' : '联系我们'}</a>
     </nav>
     <div class="footer-bottom">
       <span>© {year} {isEn ? 'Foshan Sanshui Xiangfa Shun Plastic Co., Ltd.' : '佛山市三水湘发顺塑料有限公司'}</span>

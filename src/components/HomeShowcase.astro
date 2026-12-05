@@ -2,7 +2,7 @@
 interface Props { locale?: 'zh' | 'en' }
 const { locale = 'zh' } = Astro.props;
 const en = locale === 'en';
-const prefix = en ? '/en' : '';
+const prefix = en ? '' : '/zh-cn';
 const products = [
   { slug: 'insulation-70', image: 'pellets-white.jpg', zh: 'PVC 绝缘料', en: 'PVC insulation compound', descZh: '用于电线导体绝缘层，按用途和目标标准选择。', descEn: 'For wire insulation, selected to suit the application and target standard.' },
   { slug: 'sheath', image: 'pellets-amber.jpg', zh: 'PVC 护套料', en: 'PVC sheath compound', descZh: '面向电源线、控制线等线缆外护套。', descEn: 'For outer jackets on power cords, control cables and more.' },

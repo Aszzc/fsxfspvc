@@ -6,89 +6,37 @@ import EvidenceGallery from '../components/EvidenceGallery.astro';
 const phoneNumber = '13450853338';
 
 const flow = [
-  {
-    step: '01',
-    title: '配方沟通',
-    desc: '客户提供使用场景、性能要求（耐温、阻燃、硬度、颜色等），技术人员与客户对接技术细节，给出初步配方建议。',
-  },
-  {
-    step: '02',
-    title: '小样试样',
-    desc: '按配方先做小批量试样，寄样给客户做挤出、注塑验证。客户反馈后再做配方微调。',
-  },
-  {
-    step: '03',
-    title: '原料混合',
-    desc: '按确认配方投料，高速混合机按工艺顺序加入 PVC 树脂、增塑剂、稳定剂、阻燃剂、填充剂等。',
-  },
-  {
-    step: '04',
-    title: '挤出造粒',
-    desc: '按配方和产品要求设定工艺并造粒，设备与参数以实际生产安排为准。',
-  },
-  {
-    step: '05',
-    title: '冷却筛分',
-    desc: '按产品工艺完成冷却、切粒与筛分，并检查颗粒外观和粒型。',
-  },
-  {
-    step: '06',
-    title: '包装交付',
-    desc: '按 25kg / 袋或客户指定规格包装，附批次标识，可按客户要求做托盘打包。',
-  },
-  {
-    step: '07',
-    title: '批次稳定',
-    desc: '留样、检验和批次记录范围按产品及订单要求确认，便于后续核对。',
-  },
+  { step: '01', title: 'Formulation', desc: 'Customer provides usage scenario and performance specs. Engineers confirm details and propose initial formula.' },
+  { step: '02', title: 'Sample Trial', desc: 'Agree on trial scope and timing. The buyer checks performance on its own extrusion or molding equipment.' },
+  { step: '03', title: 'Raw Material Mixing', desc: 'Prepare and mix the materials required by the agreed formulation.' },
+  { step: '04', title: 'Extrusion & Pelletizing', desc: 'Set the process for the formulation and produce pellets for the agreed product.' },
+  { step: '05', title: 'Cooling & Screening', desc: 'Cool, cut and inspect pellets according to the production plan.' },
+  { step: '06', title: 'Packaging & Delivery', desc: 'Confirm bag size, identification and shipping arrangements before the order.' },
+  { step: '07', title: 'Order Records', desc: 'Agree on inspection, retained samples and batch documents for the specific order.' },
 ];
 
 const capabilities = [
-  {
-    icon: '⚙',
-    title: 'PVC 配方开发',
-    desc: '常规 PVC、改性 PVC、阻燃 PVC、耐温 PVC、耐寒 PVC 等均可按客户要求调整。',
-  },
-  {
-    icon: '⊟',
-    title: '原料自主采购',
-    desc: '根据具体配方和订单确认 PVC 树脂及所需助剂，原料安排以订单为准。',
-  },
-  {
-    icon: '◐',
-    title: '混料工序',
-    desc: '按配方及工艺要求混合原料；设备配置可在看厂时确认。',
-  },
-  {
-    icon: '⊕',
-    title: '挤出造粒',
-    desc: '按产品和订单安排挤出造粒；设备型号、产能与交期需逐单确认。',
-  },
-  {
-    icon: '◈',
-    title: '切粒与筛分',
-    desc: '按产品要求完成切粒与筛分，颗粒验收条件逐单确认。',
-  },
-  {
-    icon: '⊞',
-    title: '包装与仓储',
-    desc: '包装规格、标签与发货方式可在下单前确认。',
-  },
+  { icon: '⚙', title: 'PVC Formulation R&D', desc: 'Standard PVC, modified PVC, flame-retardant, heat-resistant, cold-resistant — all customizable.' },
+  { icon: '⊟', title: 'Raw Material Sourcing', desc: 'Confirm the required PVC resin and additives for each formulation and order.' },
+  { icon: '◐', title: 'Mixing Process', desc: 'Materials are mixed according to the agreed process. Equipment details can be discussed during a factory visit.' },
+  { icon: '⊕', title: 'Extrusion & Pelletizing', desc: 'Confirm equipment suitability, capacity and timing for the requested product before ordering.' },
+  { icon: '◈', title: 'Cutting & Screening', desc: 'Pellet appearance and size requirements are confirmed for each product.' },
+  { icon: '⊞', title: 'Packaging & Warehousing', desc: 'Confirm bag size, labeling and shipment preparation with your quotation.' },
 ];
 
 const qualityItems = [
-  '询样前明确适用标准、测试方法与目标值',
-  '根据产品和订单确认生产记录范围',
-  '根据约定项目检查成品与颗粒外观',
-  '留样与批次记录按订单约定执行',
-  '客户反馈跟进，配方持续优化',
+  'Specify the applicable standard and test methods before sampling',
+  'Agree on acceptance values and documentation for each product',
+  'Review pellet appearance and processing feedback during trials',
+  'Confirm any batch records or retained samples in the purchase terms',
+  'Discuss changes before repeat orders',
 ];
 
 const howToLd = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'PVC 电线电缆料定制生产流程',
-  description: '从客户需求沟通到成品交付的完整 7 道工序',
+  name: 'Custom PVC Wire & Cable Compound Production Flow',
+  description: 'Full 7-step process from requirement to delivery',
   step: flow.map((f, i) => ({
     '@type': 'HowToStep',
     position: i + 1,
@@ -98,39 +46,33 @@ const howToLd = {
 };
 ---
 <BaseLayout
-  title="制造能力"
-  description="佛山市三水湘发顺塑料有限公司制造能力：PVC 配方沟通、原料混合、挤出造粒、冷却筛分、包装交付、批次稳定的全流程。从配方开发到稳定供货，批次文件按订单确认。"
+  title="Manufacturing Capability"
+  description="Explore the PVC compound inquiry, sampling, production and delivery workflow. Equipment, testing and batch documentation are confirmed for each product and order."
+  locale="en"
   breadcrumbs={[
-    { name: '首页', href: '/' },
-    { name: '制造能力', href: '/manufacturing/' },
+    { name: 'Home', href: '/' },
+    { name: 'Manufacturing', href: '/manufacturing/' },
   ]}
   jsonLd={howToLd}
 >
-  <!-- 页头 -->
   <section class="page-header">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">首页</a>
+        <a href="/">Home</a>
         <span class="breadcrumb-sep">/</span>
-        <span>制造能力</span>
+        <span>Manufacturing</span>
       </nav>
       <div class="section-eyebrow page-eyebrow">MANUFACTURING · 7 PROCESS STEPS</div>
-      <h1>制造能力</h1>
+      <h1>Manufacturing Capability</h1>
       <p class="page-header-sub">
-        了解从需求沟通、试样到生产交付的主要环节。
+        From application review to sampling and delivery, confirm each step for your product and order.
       </p>
     </div>
   </section>
 
-  <!-- 工艺流程 -->
   <section class="section">
     <div class="container">
-      <SectionTitle
-        eyebrow="PROCESS"
-        title="七道工艺流程"
-        subtitle="从客户需求到成品交付的完整链路"
-      />
-
+      <SectionTitle eyebrow="PROCESS" title="Seven Production Steps" subtitle="Full chain from customer requirements to finished goods delivery" />
       <div class="flow-grid">
         {flow.map((item, i) => (
           <article class="flow-card" style={`--flow-i:${i}`}>
@@ -144,24 +86,20 @@ const howToLd = {
     </div>
   </section>
 
-  <EvidenceGallery area="factory" />
-  <section class="section"><div class="container">
-    <SectionTitle eyebrow="采购流程" title="从试样到批量订单" subtitle="先确认用途和验收条件，再沟通试样与交付" />
-    <div class="grid grid-3">
-      <article class="capability-card"><h3>提供需求</h3><p>说明线材用途、目标标准、设备、颜色和预计用量。</p></article>
-      <article class="capability-card"><h3>样品验证</h3><p>确认试样数量和检查项目，记录上机结果与调整意见。</p></article>
-      <article class="capability-card"><h3>确认订单</h3><p>在报价中明确规格、包装、批次文件、交期与付款条款。</p></article>
-    </div>
-  </div></section>
-  <!-- 制造能力 -->
   <section class="section section-alt">
     <div class="container">
-      <SectionTitle
-        eyebrow="CAPABILITIES"
-        title="设备与工序"
-        subtitle="具体设备与生产安排可在询价或看厂时确认"
-      />
-
+      <SectionTitle eyebrow="BUYER GUIDE" title="From trial to repeat order" subtitle="Confirm the product and acceptance criteria before committing to volume" />
+      <div class="grid grid-3">
+        <article class="capability-card"><h3>1. Share requirements</h3><p>Send the cable application, target standard, processing equipment, color and expected monthly volume.</p></article>
+        <article class="capability-card"><h3>2. Validate a sample</h3><p>Agree on trial quantity and checks. Record extrusion or molding results and any changes needed.</p></article>
+        <article class="capability-card"><h3>3. Confirm an order</h3><p>Approve the specification, packaging, batch documents, lead time and payment terms in the quotation.</p></article>
+      </div>
+    </div>
+  </section>
+  <EvidenceGallery area="factory" locale="en" />
+  <section class="section section-alt">
+    <div class="container">
+      <SectionTitle eyebrow="CAPABILITIES" title="Equipment & Process" subtitle="Ask for current equipment details and arrange a site visit when evaluating supply" />
       <div class="grid grid-3">
         {capabilities.map((c) => (
           <div class="capability-card">
@@ -174,16 +112,21 @@ const howToLd = {
     </div>
   </section>
 
-  <EvidenceGallery area="quality" />
-  <!-- 品质保障 -->
   <section class="section">
     <div class="container">
-      <SectionTitle
-        eyebrow="QUALITY"
-        title="批次稳定与可追溯"
-        subtitle="检验项目、批次记录和留样安排请按产品及订单确认"
-      />
-
+      <EvidenceGallery area="quality" locale="en" />
+  <section class="section">
+    <div class="container">
+      <SectionTitle eyebrow="INTERNATIONAL INQUIRY" title="Packaging and export details to discuss" subtitle="Share your destination and required documents early so availability can be checked" />
+      <div class="grid grid-3">
+        <article class="capability-card"><h3>Packaging</h3><p>State preferred bag weight, pallet needs, label language and any storage requirements.</p></article>
+        <article class="capability-card"><h3>Shipment</h3><p>Provide destination, desired shipment date and delivery terms for a tailored quotation.</p></article>
+        <article class="capability-card"><h3>Documents</h3><p>List the technical sheet, test reports or customs documents you require. Availability and scope are confirmed before order.</p></article>
+      </div>
+      <p style="margin-top:var(--sp-5)"><a class="btn btn-phone" href="mailto:17751261024@163.com">Email procurement requirements</a></p>
+    </div>
+  </section>
+      <SectionTitle eyebrow="QUALITY" title="Quality & Order Records" subtitle="Agree on testing, acceptance conditions and documentation before ordering" />
       <div class="quality-block">
         <ul class="quality-list">
           {qualityItems.map((q) => (
@@ -196,9 +139,9 @@ const howToLd = {
           ))}
         </ul>
         <div class="quality-cta">
-          <h3>欢迎来厂看产线、看样品</h3>
-          <p>提前电话预约，方便安排接待</p>
-          <a href={`tel:${phoneNumber}`} class="btn btn-phone btn-lg">📞 预约看厂 {phoneNumber}</a>
+          <h3>Welcome to visit our factory</h3>
+          <p>Please call ahead to schedule a visit</p>
+          <a href={`tel:${phoneNumber}`} class="btn btn-phone btn-lg">📞 Schedule Visit {phoneNumber}</a>
         </div>
       </div>
     </div>
@@ -206,11 +149,8 @@ const howToLd = {
 </BaseLayout>
 
 <style>
-  .page-eyebrow {
-    margin-bottom: var(--sp-3);
-  }
+  .page-eyebrow { margin-bottom: var(--sp-3); }
 
-  /* 流程 */
   .flow-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -248,18 +188,8 @@ const howToLd = {
     letter-spacing: 0.05em;
   }
 
-  .flow-title {
-    font-size: var(--fs-md);
-    color: var(--color-primary-dark);
-    margin-bottom: var(--sp-2);
-  }
-
-  .flow-card p {
-    font-size: var(--fs-sm);
-    color: var(--color-text-soft);
-    margin: 0;
-    line-height: 1.7;
-  }
+  .flow-title { font-size: var(--fs-md); color: var(--color-primary-dark); margin-bottom: var(--sp-2); }
+  .flow-card p { font-size: var(--fs-sm); color: var(--color-text-soft); margin: 0; line-height: 1.7; }
 
   .flow-arrow {
     position: absolute;
@@ -272,7 +202,6 @@ const howToLd = {
     z-index: 1;
   }
 
-  /* 设备能力 */
   .capability-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -301,20 +230,9 @@ const howToLd = {
     margin-bottom: var(--sp-4);
   }
 
-  .capability-title {
-    font-size: var(--fs-md);
-    color: var(--color-primary-dark);
-    margin-bottom: var(--sp-3);
-  }
+  .capability-title { font-size: var(--fs-md); color: var(--color-primary-dark); margin-bottom: var(--sp-3); }
+  .capability-desc { font-size: var(--fs-sm); color: var(--color-text-soft); margin: 0; line-height: 1.75; }
 
-  .capability-desc {
-    font-size: var(--fs-sm);
-    color: var(--color-text-soft);
-    margin: 0;
-    line-height: 1.75;
-  }
-
-  /* 品质保障 */
   .quality-block {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
@@ -327,25 +245,9 @@ const howToLd = {
     box-shadow: var(--shadow-sm);
   }
 
-  .quality-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .quality-list li {
-    display: flex;
-    gap: var(--sp-3);
-    padding: var(--sp-4) 0;
-    border-bottom: 1px dashed var(--color-border);
-    color: var(--color-text-soft);
-    font-size: var(--fs-base);
-    align-items: center;
-  }
-
-  .quality-list li:last-child {
-    border-bottom: none;
-  }
+  .quality-list { list-style: none; padding: 0; margin: 0; }
+  .quality-list li { display: flex; gap: var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px dashed var(--color-border); color: var(--color-text-soft); font-size: var(--fs-base); align-items: center; }
+  .quality-list li:last-child { border-bottom: none; }
 
   .quality-check {
     width: 28px;
@@ -359,10 +261,7 @@ const howToLd = {
     flex-shrink: 0;
   }
 
-  .quality-check svg {
-    width: 16px;
-    height: 16px;
-  }
+  .quality-check svg { width: 16px; height: 16px; }
 
   .quality-cta {
     background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
@@ -385,38 +284,18 @@ const howToLd = {
     border-radius: 50%;
   }
 
-  .quality-cta h3 {
-    color: #fff;
-    margin-bottom: var(--sp-2);
-    font-size: var(--fs-lg);
-  }
-
-  .quality-cta p {
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: var(--sp-4);
-    font-size: var(--fs-sm);
-  }
+  .quality-cta h3 { color: #fff; margin-bottom: var(--sp-2); font-size: var(--fs-lg); }
+  .quality-cta p { color: rgba(255, 255, 255, 0.8); margin-bottom: var(--sp-4); font-size: var(--fs-sm); }
 
   @media (max-width: 1100px) {
-    .flow-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
+    .flow-grid { grid-template-columns: repeat(2, 1fr); }
     .flow-card:nth-child(2) .flow-arrow,
     .flow-card:nth-child(4) .flow-arrow,
-    .flow-card:nth-child(6) .flow-arrow {
-      display: none;
-    }
+    .flow-card:nth-child(6) .flow-arrow { display: none; }
   }
 
   @media (max-width: 720px) {
-    .flow-grid,
-    .quality-block {
-      grid-template-columns: 1fr;
-    }
-
-    .flow-arrow {
-      display: none !important;
-    }
+    .flow-grid, .quality-block { grid-template-columns: 1fr; }
+    .flow-arrow { display: none !important; }
   }
 </style>

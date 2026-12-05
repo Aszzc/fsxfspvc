@@ -3,38 +3,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="招聘"
-  description="佛山市三水湘发顺塑料有限公司招聘信息。当前招聘要求暂未发布。"
+  locale="en"
+  title="Jobs"
+  description="Recruitment information for Foshan Sanshui Xiangfa Shun Plastic Co., Ltd. Job requirements have not been published yet."
   breadcrumbs={[
-    { name: '首页', href: '/' },
-    { name: '招聘', href: '/jobs/' },
+    { name: 'Home', href: '/' },
+    { name: 'Jobs', href: '/jobs/' },
   ]}
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: '招聘',
-    description: '佛山市三水湘发顺塑料有限公司招聘信息',
+    name: 'Jobs',
+    description: 'Recruitment information for Foshan Sanshui Xiangfa Shun Plastic Co., Ltd.',
   }}
 >
   <section class="page-header">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">首页</a>
+        <a href="/">Home</a>
         <span class="breadcrumb-sep">/</span>
-        <span>招聘</span>
+        <span>Jobs</span>
       </nav>
       <div class="section-eyebrow page-eyebrow">JOBS</div>
-      <h1>招聘</h1>
-      <p class="page-header-sub">招聘要求暂未发布。</p>
+      <h1>Jobs</h1>
+      <p class="page-header-sub">Job requirements have not been published yet.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="empty-state">
-        <h2>招聘要求</h2>
-        <p>招聘要求暂未发布。如需了解招聘信息，请与我们联系。</p>
-        <a class="btn btn-outline" href="/contact/">联系我们</a>
+        <h2>Job Requirements</h2>
+        <p>Job requirements have not been published yet. Please contact us for recruitment enquiries.</p>
+        <a class="btn btn-outline" href="/contact/">Contact us</a>
       </div>
     </div>
   </section>

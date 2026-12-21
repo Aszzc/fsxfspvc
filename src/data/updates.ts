@@ -18,6 +18,55 @@ export interface DailyUpdate {
 }
 
 export const dailyUpdates: DailyUpdate[] = [
+{
+  "slug": "flexible-pvc-hose-compound-selection",
+  "date": "2026-12-21",
+  "category": "材料选型",
+  "title": "软质 PVC 软管与波纹管用颗粒：试料前应确认哪些参数？",
+  "summary": "区分全塑波纹管、普通软管和钢丝增强软管，按结构、壁厚、硬度、加工与试验要求选择软质PVC颗粒。",
+  "tags": [
+    "软质PVC颗粒",
+    "PVC软管",
+    "PVC波纹管",
+    "挤出试料"
+  ],
+  "body": [
+    "先确定制品结构。普通软管依靠管壁形成柔韧性，全塑波纹管还受波纹几何影响，钢丝增强软管则由金属螺旋与PVC管壁共同决定成品抗挤瘪表现。确认颗粒用于管壁、增强筋还是包覆层，不应将不同结构的用料直接混为一谈。",
+    "提供内外径、壁厚、颜色、目标硬度和现用样品。透明料还应确认透光、雾度、颜色及表面缺陷的验收方法。试料时记录设备、模具、加工温度、速度，在相同工况下对照现用料，核查尺寸、外观和加工稳定性。",
+    "耐温、耐候、弯曲回弹及压力等应按成品用途确定。压力与抗挤瘪性能受厚度、增强结构及工艺影响，颗粒数据不能替代成品测试；食品、饮水、医疗等用途须另行核实适用标准和配方证明。",
+    "湘发顺可根据应用、样品与加工条件讨论改性软质及透明 PVC 颗粒的试料方向。"
+  ],
+  "inquiryTips": [
+    "制品结构及颗粒所在部位",
+    "内外径、壁厚、颜色、目标硬度及外观验收要求",
+    "现用样品、挤出设备及工艺",
+    "成品试验要求、试料数量及月需求量"
+  ],
+  "en": {
+    "category": "Material Selection",
+    "title": "How to select flexible PVC compound pellets for hoses and corrugated tubing",
+    "summary": "Compare plain flexible hoses, all-plastic corrugated tubing and steel-wire-reinforced hoses, then specify wall thickness, hardness, appearance and trial requirements.",
+    "tags": [
+      "flexible PVC compound pellets",
+      "PVC hose extrusion",
+      "corrugated PVC tubing",
+      "material trial"
+    ],
+    "body": [
+      "Start with the finished product construction. A plain flexible hose depends on its wall, while all-plastic corrugated tubing also depends on corrugation geometry. A steel-wire-reinforced hose relies on the spiral and PVC wall together. Identify whether the compound is for the wall, reinforcement rib or coating layer; do not assume the same formulation fits every construction.",
+      "Share the inner and outer diameter, wall thickness, color, target hardness and a current material sample. For clear hoses, define how clarity, haze, tint and visible defects will be accepted. During a trial, record equipment, die, processing temperature and speed. Compare the candidate with the current compound on the same line under agreed conditions.",
+      "Specify finished-product performance tests according to service conditions, such as flexibility, temperature resistance, weathering or pressure. Pressure resistance and collapse behavior depend on hose construction and processing; compound data does not replace finished-hose testing. Food, drinking-water, medical and regulated applications require separately verified requirements and formulation evidence.",
+      "Xiangfa Shun can discuss modified flexible and transparent PVC compound options based on your application, samples and processing conditions."
+    ],
+    "inquiryTips": [
+      "Hose construction and location of the compound",
+      "Inner and outer diameter, wall thickness, color, hardness and appearance requirements",
+      "Current material sample, extrusion equipment and process",
+      "Finished-product test requirements, trial quantity and estimated monthly demand"
+    ]
+  }
+},
+
   {
     slug: 'pvc-compound-inquiry-checklist',
     date: '2026-07-25',

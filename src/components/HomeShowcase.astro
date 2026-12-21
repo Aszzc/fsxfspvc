@@ -4,37 +4,45 @@ const { locale = 'zh' } = Astro.props;
 const en = locale === 'en';
 const prefix = en ? '' : '/zh-cn';
 const products = [
-  { slug: 'insulation-70', image: 'pellets-white.jpg', zh: 'PVC 绝缘料', en: 'PVC insulation compound', descZh: '用于电线导体绝缘层，按用途和目标标准选择。', descEn: 'For wire insulation, selected to suit the application and target standard.' },
-  { slug: 'sheath', image: 'pellets-amber.jpg', zh: 'PVC 护套料', en: 'PVC sheath compound', descZh: '面向电源线、控制线等线缆外护套。', descEn: 'For outer jackets on power cords, control cables and more.' },
-  { slug: 'electronic', image: 'pellets-blue.jpg', zh: '电子线料', en: 'Electronic wire compound', descZh: '面向电子连接线与小规格线材加工。', descEn: 'For electronic leads and small-gauge wire processing.' },
-  { slug: 'plug', image: 'pellets-red.jpg', zh: '插头注塑料', en: 'Plug molding compound', descZh: '用于电源插头、线尾护套等注塑成型。', descEn: 'For injection molded plugs and strain reliefs.' },
+  { slug: 'transparent', image: 'pellets-amber.jpg', zh: '透明金黄料', en: 'Transparent golden-yellow PVC compound', descZh: '面向透明线材及透明软制品，按颜色、硬度及外观选料。', descEn: 'For transparent wires and flexible products; discuss tint, hardness and finish.' },
+  { slug: 'modified', image: 'corrugated-tube-gray.jpg', zh: '波纹管用改性 PVC 料', en: 'PVC compound for corrugated tubing', descZh: '面向全塑 PVC 波纹管及异型挤出制品，按结构和加工需求匹配。', descEn: 'For all-plastic PVC corrugated tubing and custom extrusion applications.' },
+  { slug: 'sheath', image: 'pellets-white.jpg', zh: '白色外皮料', en: 'White PVC cable sheath compound', descZh: '面向电源线、控制线等线缆外护套。', descEn: 'For outer jackets on power cords, control cables and more.' },
+  { slug: 'electronic', image: 'pellets-red.jpg', zh: '红色电子料', en: 'Red electronic wire compound', descZh: '面向电子连接线与小规格线材加工。', descEn: 'For electronic leads and small-gauge wire processing.' },
+  { slug: 'plug', image: 'pellets-black.jpg', zh: '黑色插头料', en: 'Black PVC plug molding compound', descZh: '用于电源插头、线尾护套等注塑成型。', descEn: 'For injection molded plugs and strain reliefs.' },
+  { slug: 'transparent', image: 'pellets-clear.jpg', zh: '高透明 PVC 料', en: 'High-clarity PVC compound', descZh: '用于透明线材及其他透明软制品。', descEn: 'For transparent wire and other flexible products.' },
+  { slug: 'insulation-70', image: 'flat-wire-white.jpg', zh: 'PVC 绝缘料', en: 'PVC insulation compound', descZh: '用于电线导体绝缘层，按用途和目标标准选择。', descEn: 'For wire insulation, selected to suit the application and target standard.' },
   { slug: 'heat-resistant-105', image: 'pellets-brown.jpg', zh: '105℃ 耐高温料', en: '105°C heat-resistant compound', descZh: '面向耐温要求较高的绝缘与护套应用。', descEn: 'For insulation and sheathing with elevated temperature requirements.' },
   { slug: 'cold-resistant', image: 'pellets-green.jpg', zh: '耐寒 PVC 料', en: 'Cold-resistant PVC compound', descZh: '面向低温使用环境的线缆材料。', descEn: 'Cable compounds for low-temperature applications.' },
-  { slug: 'transparent', image: 'pellets-clear.jpg', zh: '透明 PVC 料', en: 'Transparent PVC compound', descZh: '用于透明线材及其他透明软制品。', descEn: 'For transparent wire and other flexible products.' },
-  { slug: 'modified', image: 'pellets-yellow.jpg', zh: '改性 PVC 定制料', en: 'Custom modified PVC compound', descZh: '按用途与加工需求沟通配方及试样。', descEn: 'Discuss formulations and samples for your application and process.' },
 ];
 const applications = [
-  { image: 'flat-wire-white.jpg', zh: '电线电缆', en: 'Wire & cable', descZh: '绝缘与护套材料', descEn: 'Insulation and sheathing', slug: 'insulation-70' },
+  { image: 'corrugated-tube-gray.jpg', zh: 'PVC 波纹管', en: 'PVC corrugated tubing', descZh: '全塑波纹管与改性挤出材料', descEn: 'All-plastic corrugated tubing and modified extrusion materials', slug: 'modified' },
+  { image: 'pellets-clear.jpg', zh: '透明软制品', en: 'Transparent flexible products', descZh: '透明材料及金黄色配方选择', descEn: 'Clear and golden-yellow transparent formulations', slug: 'transparent' },
+  { image: 'flat-wire-white.jpg', zh: '电线电缆', en: 'Wire & cable', descZh: '绝缘与护套材料', descEn: 'Insulation and sheathing', slug: 'sheath' },
   { image: 'appliance-cable.jpg', zh: '家电与电子线材', en: 'Appliance & electronic wire', descZh: '内部配线与连接线', descEn: 'Internal and connecting wire', slug: 'electronic' },
   { image: 'plug-cord.jpg', zh: '电源线与插头', en: 'Power cords & plugs', descZh: '线缆护套与注塑包胶', descEn: 'Cable jackets and molded ends', slug: 'plug' },
-  { image: 'corrugated-tube-gray.jpg', zh: '软管与异型材', en: 'Corrugated Tubing & Profiles', descZh: '挤出制品与定制应用', descEn: 'Extruded and custom applications', slug: 'modified' },
 ];
 ---
-<section class="home-hero">
-  <img src="/images/factory-pelletizing-workshop.jpg" alt={en ? 'Pelletizing equipment in the factory workshop' : '工厂车间造粒设备'} fetchpriority="high" />
-  <div class="hero-overlay"></div>
+<section class="home-hero hero-materials">
+  <div class="hero-tech-grid" aria-hidden="true"></div>
   <div class="container hero-content">
-    <p class="eyebrow">XIANGFA SHUN · PVC COMPOUNDS</p>
-    <h1>{en ? 'PVC compounds for the products you make' : <>从一颗胶粒，<br class="hero-break" />到可靠的线缆应用</>}</h1>
-    <p class="hero-lead">{en ? 'Explore PVC compounds for wire insulation, cable sheathing, electronic wire and plug molding. Discuss your application and processing needs with our Foshan team.' : '专注 PVC 电线电缆料，提供绝缘料、护套料、电子线料及插头料，结合应用与加工需求沟通选料和试样。'}</p>
-    <div class="hero-actions"><a class="btn btn-phone btn-lg" href="#products">{en ? 'Explore products' : '探索产品'} <span aria-hidden="true">↗</span></a><a class="hero-link" href="#applications">{en ? 'Explore applications' : '了解行业应用'} <span aria-hidden="true">↓</span></a></div>
+    <div class="hero-message">
+      <p class="eyebrow">XIANGFA SHUN · PVC COMPOUNDS</p>
+      <h1>{en ? <>Factory-direct PVC<br class="hero-break" /> compounds</> : <>工厂直供<br class="hero-break" /> PVC 改性胶粒</>}</h1>
+      <p class="hero-lead">{en ? 'Specializing in transparent PVC compounds and modified materials for corrugated tubing. Cable sheath, electronic wire and plug compounds are also available.' : '专注透明 PVC 料与波纹管用改性料，同时供应电线电缆外皮料、电子线料和插头料。'}</p>
+      <div class="hero-compliance"><span>{en ? 'Formulations for environmental requirements' : '环保配方 · 满足环保要求'}</span><div class="compliance-tags"><strong>RoHS 2.0</strong><strong>REACH</strong><strong>{en ? '21 phthalates' : '邻苯21P'}</strong></div></div>
+      <div class="hero-actions"><a class="btn btn-phone btn-lg" href={`${prefix}/tools/inquiry/`}>{en ? 'Request a quote' : '立即询价'} <span aria-hidden="true">↗</span></a><a class="hero-link" href="#products">{en ? 'Explore products' : '查看产品'} <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="hero-product-pair" aria-label={en ? 'Featured PVC products' : '重点推广产品'}>
+      <a class="hero-product hero-clear" href={`${prefix}/products/transparent/`}><img src="/images/products/pellets-clear.jpg" alt={en ? 'Transparent PVC compound pellets' : '透明 PVC 胶粒实拍'} fetchpriority="high" /><span>{en ? 'TRANSPARENT PVC' : '透明 PVC 料'} <b aria-hidden="true">↗</b></span></a>
+      <a class="hero-product hero-corrugated" href={`${prefix}/products/modified/`}><img src="/images/products/corrugated-tube-gray.jpg" alt={en ? 'Corrugated tubing application sample' : '波纹管制品实拍'} loading="eager" /><span>{en ? 'CORRUGATED TUBING' : '波纹管用改性料'} <b aria-hidden="true">↗</b></span></a>
+    </div>
   </div>
 </section>
 <section class="home-section products" id="products">
   <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">OUR PRODUCTS / 01</p><h2>{en ? 'Find the right compound' : '以应用为起点，选择合适的材料'}</h2><p>{en ? 'From insulation to molding, explore our core PVC compound range.' : '从线缆绝缘到插头成型，探索湘发顺的 PVC 材料系列。'}</p></div><div class="product-heading-actions"><a class="text-link" href={`${prefix}/products/`}>{en ? 'All products' : '查看全部产品'} <span aria-hidden="true">↗</span></a></div></div>
+    <div class="section-heading"><div><p class="eyebrow">OUR PRODUCTS / 01</p><h2>{en ? 'Find the right compound' : '以应用为起点，选择合适的材料'}</h2><p>{en ? 'Transparent compounds and corrugated tubing materials are our current focus. Explore the full PVC range.' : '重点推广透明料及波纹管用改性料，探索完整的 PVC 材料系列。'}</p></div><div class="product-heading-actions"><a class="text-link" href={`${prefix}/products/`}>{en ? 'All products' : '查看全部产品'} <span aria-hidden="true">↗</span></a></div></div>
     <div class="carousel-wrap">
-    <div class="product-grid" id="product-carousel" aria-label={en ? 'Product categories' : '产品分类'}>{products.map((p, i) => <a class="product-tile" href={`${prefix}/products/${p.slug}/`}><div class="product-image"><img src={`/images/products/${p.image}`} alt={en ? 'PVC pellet sample' : 'PVC 胶粒样品'} loading="lazy" /><span>0{i + 1}</span></div><div class="product-info"><div><small>PVC COMPOUND</small><h3>{en ? p.en : p.zh}</h3><p>{en ? p.descEn : p.descZh}</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>)}</div>
+    <div class="product-grid" id="product-carousel" aria-label={en ? 'Product categories' : '产品分类'}>{products.map((p, i) => <a class="product-tile" href={`${prefix}/products/${p.slug}/`}><div class="product-image"><img src={`/images/products/${p.image}`} alt={en ? p.en + ' sample' : p.zh + '样品'} loading="lazy" /><span>0{i + 1}</span></div><div class="product-info"><div><small>PVC COMPOUND</small><h3>{en ? p.en : p.zh}</h3><p>{en ? p.descEn : p.descZh}</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>)}</div>
     <div class="carousel-controls" hidden><button type="button" class="carousel-prev" aria-label={en ? 'Previous product' : '查看上一个产品'} aria-controls="product-carousel">←</button><button type="button" class="carousel-next" aria-label={en ? 'Next product' : '查看下一个产品'} aria-controls="product-carousel">→</button></div>
     </div>
   </div>
@@ -187,6 +195,29 @@ const applications = [
 @media (max-width: 380px) { .about-copy h2 { font-size: 29px; } }
 
 @media (max-width: 980px) { .home-cta { padding: 36px 0; } }
+
+/* Factory-direct banner: blue industrial grid, genuine product photos, editable copy. */
+:global(html[lang="en"]) .hero-materials, :global(html[lang="en"]) .hero-materials h1, :global(html[lang="en"]) .hero-materials p, :global(html[lang="en"]) .hero-materials a { font-family: Arial, Helvetica, sans-serif; }
+.hero-materials { min-height: 535px; background: linear-gradient(118deg,#0a2d55 0%,#174f89 62%,#2785b7 100%); isolation:isolate; }
+.hero-materials .hero-tech-grid { position:absolute; inset:0; background:linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.08) 1px,transparent 1px); background-size:32px 32px; mask-image:linear-gradient(90deg,transparent,#000); pointer-events:none; }
+.hero-materials .hero-content { position:relative; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:clamp(28px,5vw,72px); padding-top:58px; padding-bottom:58px; }
+.hero-materials .hero-message { min-width:0; }
+.hero-materials .hero-message h1 { font-size:clamp(40px,5.1vw,65px); line-height:1.08; max-width:720px; margin:0 0 20px; font-weight:800; letter-spacing:-.025em; }
+.hero-materials .hero-lead { color:#eff9ff; font-size:clamp(16px,1.45vw,19px); line-height:1.65; max-width:640px; }
+.hero-materials .hero-message .eyebrow { color:#a8dbfa; margin-bottom:18px; }
+.hero-compliance { margin-top:25px; display:flex; flex-direction:column; gap:9px; align-items:flex-start; }
+.hero-compliance>span { color:#e5f6ff; font-size:13px; font-weight:650; }
+.compliance-tags { display:flex; flex-wrap:wrap; gap:9px; }
+.compliance-tags strong { padding:9px 13px; background:rgba(255,255,255,.13); border:1px solid rgba(224,245,255,.56); border-radius:4px; color:white; font-size:15px; font-weight:750; }
+.hero-product-pair { display:grid; gap:18px; min-width:0; padding:4px; }
+.hero-product { display:grid; grid-template-columns:1.1fr .9fr; align-items:stretch; min-height:167px; border:1px solid rgba(255,255,255,.62); background:#f4f9fc; border-radius:12px; overflow:hidden; color:#123c62; box-shadow:0 10px 24px rgba(5,30,54,.18); text-decoration:none; }
+.hero-product img { object-fit:cover; width:100%; height:100%; min-height:167px; max-height:215px; display:block; }
+.hero-product span { display:flex; flex-direction:column; justify-content:center; padding:15px; font-weight:780; font-size:clamp(17px,1.5vw,22px); line-height:1.32; }
+.hero-product b { color:#1876a1; margin-top:10px; font-size:22px; }
+.hero-product:hover { border-color:white; color:#075b92; }
+.hero-materials .hero-actions { margin-top:27px; }
+@media(max-width:850px){.hero-materials .hero-content{grid-template-columns:1fr;gap:26px;padding-top:46px;padding-bottom:38px}.hero-product-pair{grid-template-columns:1fr 1fr;gap:12px;padding:0}.hero-product{grid-template-columns:1fr;min-height:0}.hero-product img{aspect-ratio:16/9;height:auto;min-height:0;max-height:150px}.hero-product span{font-size:15px;padding:12px;display:flex;flex-direction:row;justify-content:space-between;gap:8px;align-items:center}.hero-product b{margin:0}.hero-materials .hero-message h1{font-size:clamp(34px,8vw,52px)}}
+@media(max-width:420px){.hero-materials .hero-content{padding-top:38px;padding-bottom:27px;gap:22px}.hero-materials .hero-message h1{font-size:36px}.hero-materials .hero-lead{font-size:15px}.compliance-tags strong{font-size:13px;padding:7px 10px}.hero-product span{font-size:12px;padding:9px}.hero-product b{font-size:16px}.hero-product img{max-height:115px}}
 </style>
 
 

@@ -5,7 +5,7 @@ export const siteConfig = {
   whatsapp: '+8617751261024',
   wechat: 'L13450853338',
   contactName: 'Richard',
-  email: '17751261024@163.com',
+  email: 'aszzc@dotmail.com',
   addressZh: '广东省佛山市三水区 Yuxi 工业园 A 栋 1 楼',
   addressEn: '1st Floor, Building A, Yuxi Industrial Park, Sanshui District, Foshan, Guangdong, China',
   businessHoursZh: '周一至周六 8:00–18:00',

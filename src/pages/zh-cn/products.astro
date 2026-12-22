@@ -285,21 +285,19 @@ const products = [
   ]}
   jsonLd={{
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
+    '@type': 'CollectionPage',
     name: '湘发顺 PVC 改性料与电线电缆料产品目录',
-    itemListElement: products.map((p, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'Product',
+    url: 'https://xfspvc.com/zh-cn/products/',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: products.length,
+      itemListElement: products.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
         name: p.name,
-        category: p.category,
-        description: p.summary,
-        url: `https://xfspvc.com/zh-cn/products/#${p.id}`,
-        brand: { '@type': 'Brand', name: '湘发顺 (Xiangfa Shun)' },
-        manufacturer: { '@type': 'Organization', name: '佛山市三水湘发顺塑料有限公司' },
-      },
-    })),
+        url: `https://xfspvc.com/zh-cn/products/${p.id}/`,
+      })),
+    },
   }}
 >
   <!-- 页头 -->

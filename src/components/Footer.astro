@@ -11,12 +11,16 @@ const year = new Date().getFullYear();
 
 const products = isEn
   ? [
+      ['Transparent Flexible PVC', '/products/transparent/'],
+      ['Corrugated Tubing Compound', '/products/modified/'],
       ['70°C Insulation', '/products/#insulation-70'],
       ['Sheath Compound', '/products/#sheath'],
       ['Electronic Wire Compound', '/products/#electronic'],
       ['Plug Compound', '/products/#plug'],
     ]
   : [
+      ['透明柔性 PVC 料', '/zh-cn/products/transparent/'],
+      ['波纹管用改性 PVC 料', '/zh-cn/products/modified/'],
       ['70°C 绝缘料', '/zh-cn/products/#insulation-70'],
       ['PVC 护套料', '/zh-cn/products/#sheath'],
       ['电子线料', '/zh-cn/products/#electronic'],
@@ -44,7 +48,7 @@ const pages = isEn
   <div class="footer-cta">
     <div class="container footer-cta-inner">
       <div>
-        <h2>{isEn ? 'Need PVC compound samples or quotation?' : '需要 PVC 线缆料试样或报价？'}</h2>
+        <h2>{isEn ? 'Need PVC compound samples or quotation?' : '需要 PVC 料试样或报价？'}</h2>
         <p>{isEn ? 'Talk directly with the factory team.' : '直接联系工厂，沟通用途、指标、颜色和预计用量。'}</p>
       </div>
       <a class="btn btn-phone btn-lg" href={isEn ? `mailto:${siteConfig.email}` : `tel:${phoneNumber}`}>{isEn ? `Email ${siteConfig.email}` : phoneNumber}</a>

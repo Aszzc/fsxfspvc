@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import ProductDetail from '../../components/ProductDetail.astro';
 import ProductPhotoGallery from '../../components/ProductPhotoGallery.astro';
+import CatalogFocus from '../../components/CatalogFocus.astro';
 
 const phoneNumber = '13450853338';
 
@@ -276,8 +277,8 @@ const products = [
 ];
 ---
 <BaseLayout
-  title="PVC 电线电缆料产品目录"
-  description="PVC 电线电缆料详细规格型产品目录：70℃ 绝缘料、护套料、电子料、插头料、105℃ 耐高温料、-40℃ 耐寒料、高透明料、雾面料、改性橡塑料。每类产品的用途、适合客户、加工方式、典型规格、询价要点。"
+  title="PVC 改性料与电线电缆料产品目录"
+  description="透明柔性PVC料、波纹管用改性PVC料及电线电缆料产品目录。按制品用途匹配配方，了解应用、选型与采购需求。"
   breadcrumbs={[
     { name: '首页', href: '/zh-cn/' },
     { name: '产品目录', href: '/zh-cn/products/' },
@@ -285,7 +286,7 @@ const products = [
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: '湘发顺 PVC 电线电缆料产品目录',
+    name: '湘发顺 PVC 改性料与电线电缆料产品目录',
     itemListElement: products.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -302,27 +303,29 @@ const products = [
   }}
 >
   <!-- 页头 -->
-  <section class="page-header">
+  <section class="page-header catalog-heading">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/zh-cn/">首页</a>
         <span class="breadcrumb-sep">/</span>
         <span>产品目录</span>
       </nav>
-      <div class="section-eyebrow page-eyebrow">CATALOG · 9 CATEGORIES</div>
-      <h1>PVC 电线电缆料 · 产品目录</h1>
+      <div class="section-eyebrow page-eyebrow">产品目录 · 9 类</div>
+      <h1>PVC 改性料与电线电缆料</h1>
       <p class="page-header-sub">
-        以下是产品用途与询价要点。具体规格、测试方法和性能以双方确认的技术单为准。
+        先按成品用途选料。透明线材、透明柔性挤出制品、全塑 PVC 波纹管按样品与加工要求匹配配方；常规线缆料可在下方浏览。
       </p>
     </div>
   </section>
+
+  <CatalogFocus locale="zh" />
 
   <!-- 目录导航 -->
   <section class="section-tight">
     <div class="container">
       <div class="cat-nav">
         <span class="cat-nav-title">快速跳转：</span>
-        {products.map((p) => (
+        {[...products].sort((a,b)=>(["transparent","modified"].includes(a.id)?0:1)-(["transparent","modified"].includes(b.id)?0:1)).map((p) => (
           <a href={`#${p.id}`} class="cat-nav-link">{p.icon} {p.name}</a>
         ))}
       </div>
@@ -421,6 +424,8 @@ const products = [
 </script>
 
 <style>
+  .catalog-heading {padding-top:34px;padding-bottom:30px;}
+  @media(max-width:720px){.catalog-heading{padding-top:20px;padding-bottom:20px}.catalog-heading h1{font-size:30px}.catalog-heading .page-header-sub{font-size:15px;line-height:1.55}}
   .page-eyebrow {
     margin-bottom: var(--sp-3);
   }

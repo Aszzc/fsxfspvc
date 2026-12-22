@@ -1,0 +1,25 @@
+---
+interface Props { locale: 'en'|'zh' }
+const {locale}=Astro.props;
+const en=locale==='en';
+const prefix=en?'':'/zh-cn';
+const focus=[
+ {slug:'transparent',image:'pellets-clear.jpg',label:en?'Clear PVC pellet sample':'透明 PVC 颗粒实样',title:en?'Transparent Flexible PVC Compound':'透明柔性 PVC 料',desc:en?'For clear wire and flexible extrusion. Share a reference sample, wall thickness, target hardness and clear or golden tint.':'适用于透明线材及柔性挤出制品，可结合样件、壁厚、目标硬度及无色或金黄透明要求选料。'},
+ {slug:'modified',image:'corrugated-tube-gray.jpg',label:en?'Corrugated tubing application sample':'波纹管应用样件',title:en?'PVC Compound for Corrugated Tubing':'波纹管用改性 PVC 料',desc:en?'For flexible all-PVC corrugated tubing. Share tube dimensions, recovery needs or a finished reference.':'面向全塑 PVC 柔性波纹管，结合管径、壁厚、回弹要求或现用成品匹配配方。'}
+];
+---
+<section class="catalog-focus" aria-label={en?'Featured PVC compounds':'重点产品'}>
+ <div class="container">
+  <div class="focus-heading"><span>{en?'FEATURED APPLICATIONS':'重点应用'}</span><h2>{en?'Choose by finished product':'按成品用途选料'}</h2></div>
+  <div class="focus-grid">
+   {focus.map(p=><article class="focus-card">
+    <figure><img src={'/images/products/'+p.image} alt={p.label} width="360" height="300" decoding="async"/><figcaption>{p.label}</figcaption></figure>
+    <div class="focus-copy"><h3>{p.title}</h3><p>{p.desc}</p>
+    <div class="focus-actions"><a class="btn btn-primary" href={prefix+'/products/'+p.slug+'/'}>{en?'View compound':'查看用料'}</a><a class="focus-inquiry" href={prefix+'/tools/inquiry/?product='+p.slug}>{en?'Specify requirements →':'填写需求 →'}</a></div></div>
+   </article>)}
+  </div>
+ </div>
+</section>
+<style>
+.catalog-focus{padding:20px 0 30px;background:#fff}.focus-heading{display:flex;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}.focus-heading>span{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--color-primary)}.focus-heading h2{font-size:24px;line-height:1.25;margin:0;color:var(--color-primary-dark)}.focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.focus-card{min-width:0;display:grid;grid-template-columns:38% minmax(0,1fr);gap:18px;align-items:center;border:1px solid var(--color-border);border-radius:9px;overflow:hidden;background:#f8faf8;padding:14px}.focus-card figure{margin:0;min-width:0;background:#fff;border-radius:6px;overflow:hidden;border:1px solid var(--color-border)}.focus-card img{width:100%;height:auto;aspect-ratio:1.15;object-fit:contain;display:block}.focus-card figcaption{padding:6px 8px;font-size:12px;line-height:1.35;color:var(--color-text-muted);text-align:center}.focus-copy h3{color:var(--color-primary-dark);font-size:21px;margin:0 0 9px;line-height:1.3}.focus-copy p{font-size:14px;line-height:1.6;color:var(--color-text-soft);margin:0 0 14px}.focus-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.focus-actions .btn{font-size:13px;padding:9px 12px;white-space:normal}.focus-inquiry{font-weight:700;font-size:13px;color:var(--color-primary)}@media(max-width:960px){.focus-grid{grid-template-columns:1fr}.focus-card{grid-template-columns:28% minmax(0,1fr)}}@media(max-width:480px){.catalog-focus{padding-top:12px}.focus-heading{gap:6px;margin-bottom:12px}.focus-heading h2{font-size:20px}.focus-card{grid-template-columns:31% minmax(0,1fr);gap:12px;padding:10px;align-items:start}.focus-copy h3{font-size:17px}.focus-copy p{font-size:13px;line-height:1.5;margin-bottom:9px}.focus-card figcaption{font-size:10px;padding:5px}.focus-actions{gap:8px}.focus-actions .btn{font-size:12px;padding:7px 10px}.focus-inquiry{font-size:12px}}
+</style>

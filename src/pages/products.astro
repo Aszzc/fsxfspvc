@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ProductDetail from '../components/ProductDetail.astro';
 import ProductPhotoGallery from '../components/ProductPhotoGallery.astro';
+import CatalogFocus from '../components/CatalogFocus.astro';
 
 const phoneNumber = '13450853338';
 
@@ -267,8 +268,8 @@ const products = [
 ];
 ---
 <BaseLayout
-  title="PVC Wire & Cable Compound Products"
-  description="PVC wire and cable compound categories, applications and inquiry points. Product-specific performance, methods and standards are confirmed through a technical sheet and sample trial."
+  title="PVC Compounds for Flexible Extrusion and Cable Applications"
+  description="Transparent flexible PVC compound, PVC compound for corrugated tubing, and cable compounds. Browse applications and specify your material requirements."
   locale="en"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -277,7 +278,7 @@ const products = [
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Xiangfa Shun PVC Wire & Cable Compound Catalog',
+    name: 'Xiangfa Shun PVC Compound Catalog',
     itemListElement: products.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -293,7 +294,7 @@ const products = [
     })),
   }}
 >
-  <section class="page-header">
+  <section class="page-header catalog-heading">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
@@ -301,18 +302,20 @@ const products = [
         <span>Products</span>
       </nav>
       <div class="section-eyebrow page-eyebrow">CATALOG · 9 CATEGORIES</div>
-      <h1>PVC Wire & Cable Compound Catalog</h1>
+      <h1>Flexible PVC &amp; Cable Compounds</h1>
       <p class="page-header-sub">
-        Explore common application categories. Product-specific values, methods and standards are confirmed through a technical sheet and sample trial.
+        Transparent flexible PVC, all-PVC corrugated tubing compounds and standard cable grades. Choose by application.
       </p>
     </div>
   </section>
+
+  <CatalogFocus locale="en" />
 
   <section class="section-tight">
     <div class="container">
       <div class="cat-nav">
         <span class="cat-nav-title">Quick Jump:</span>
-        {products.map((p) => (
+        {[...products].sort((a,b)=>(["transparent","modified"].includes(a.id)?0:1)-(["transparent","modified"].includes(b.id)?0:1)).map((p) => (
           <a href={`#${p.id}`} class="cat-nav-link">{p.name}</a>
         ))}
       </div>
@@ -354,6 +357,8 @@ const products = [
 </BaseLayout>
 
 <style>
+  .catalog-heading {padding-top:34px;padding-bottom:30px;}
+  @media(max-width:720px){.catalog-heading{padding-top:20px;padding-bottom:20px}.catalog-heading h1{font-size:30px}.catalog-heading .page-header-sub{font-size:15px;line-height:1.55}}
   .page-eyebrow { margin-bottom: var(--sp-3); }
 
   .cat-nav {

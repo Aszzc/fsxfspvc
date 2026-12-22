@@ -1,4 +1,5 @@
 ---
+import ContactFocus from "../components/ContactFocus.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import { siteConfig } from '../config/site';
@@ -70,6 +71,8 @@ const svgIcons: Record<string, string> = {
     </div>
   </section>
 
+  <ContactFocus locale="en" />
+
   <section class="section">
     <div class="container">
       <div class="contact-grid">
@@ -88,14 +91,6 @@ const svgIcons: Record<string, string> = {
   <section class="section section-alt">
     <div class="container">
       <div class="qr-block">
-        <div class="qr-card">
-          <div class="email-mark" aria-hidden="true">@</div>
-          <h3>Email your requirements</h3>
-          <p>Send the product application, target standard, expected volume and sample details.</p>
-          <a class="btn btn-phone" href={`mailto:${siteConfig.email}`}>Email {siteConfig.email}</a>
-          <p class="email-note">Your email app opens; review and send your message there.</p>
-        </div>
-
         <div class="info-card">
           <h3>Factory Address / Business Hours</h3>
           <ul class="info-list">
@@ -117,7 +112,7 @@ const svgIcons: Record<string, string> = {
 
   <section class="section">
     <div class="container">
-      <SectionTitle eyebrow="INQUIRY" title="Information Needed Before Inquiry" subtitle="The more complete the info, the more efficient communication and accurate quote" />
+      <SectionTitle eyebrow="INQUIRY" title="Additional information for wire and cable" subtitle="The more complete the info, the more efficient communication and accurate quote" />
 
       <div class="inquiry-list-box">
         <ol class="inquiry-checklist">
@@ -143,7 +138,7 @@ const svgIcons: Record<string, string> = {
 <style>
   .page-eyebrow { margin-bottom: var(--sp-3); }
 
-  .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-4); }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--sp-4); }
 
   .contact-card {
     display: flex;
@@ -151,7 +146,7 @@ const svgIcons: Record<string, string> = {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    padding: var(--sp-6);
+    padding: var(--sp-4);
     text-align: center;
     text-decoration: none;
     color: inherit;
@@ -254,4 +249,18 @@ const svgIcons: Record<string, string> = {
   .email-mark { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: var(--color-primary-soft); color: var(--color-primary); font-size: 48px; font-weight: 800; margin-bottom: var(--sp-4); }
   .qr-card .btn { margin-top: var(--sp-4); overflow-wrap: anywhere; }
   .qr-card .email-note { margin-top: var(--sp-3); font-size: var(--fs-sm); }
+  .qr-block{grid-template-columns:1fr;gap:0}
+  .info-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .info-list li{padding:12px 0;min-width:0}
+  .info-card{padding:24px}
+  .info-list li:last-child{border-bottom:1px dashed var(--color-border)}
+  @media(max-width:720px){
+    .contact-grid{gap:10px}
+    .contact-card{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px 12px;text-align:left;align-items:start;padding:14px}
+    .contact-icon{grid-row:1 / span 3;width:42px;height:42px;margin:0}
+    .contact-title,.contact-primary,.contact-desc{grid-column:2;margin:0}
+    .contact-desc{font-size:13px}
+    .info-list{display:block}
+    .info-card,.inquiry-list-box{padding:18px}
+  }
 </style>

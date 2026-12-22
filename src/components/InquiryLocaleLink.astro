@@ -1,0 +1,28 @@
+<script>
+  // Only the selected public product slug is retained across languages.
+  // Keep contact and requirement text out of navigation URLs.
+  const form = document.querySelector<HTMLFormElement>('#inquiry-form');
+  const select = form?.querySelector<HTMLSelectElement>('select[name="product"]');
+  const allowedPaths = new Set(['/tools/inquiry', '/zh-cn/tools/inquiry']);
+  const normalize = (path: string) => path.replace(/\/+$/, '');
+  function updateLanguageLink() {
+    if (!select || !allowedPaths.has(normalize(location.pathname))) return;
+    const option = select.selectedOptions[0];
+    const product = option?.dataset.slug ?? '';
+    const valid = /^[a-z0-9-]+$/.test(product) &&
+      Array.from(select.options).some(item => item.dataset.slug === product);
+    const alternatePath = normalize(location.pathname) === '/tools/inquiry'
+      ? '/zh-cn/tools/inquiry' : '/tools/inquiry';
+    document.querySelectorAll<HTMLAnchorElement>('header a.lang-switch').forEach(anchor => {
+      const target = new URL(anchor.href, location.origin);
+      if (target.origin !== location.origin || normalize(target.pathname) !== alternatePath) return;
+      target.pathname = alternatePath + '/';
+      target.search = '';
+      if (valid) target.searchParams.set('product', product);
+      anchor.setAttribute('href', target.pathname + target.search + target.hash);
+    });
+  }
+  select?.addEventListener('change', updateLanguageLink);
+  window.addEventListener('pageshow', updateLanguageLink);
+  updateLanguageLink();
+</script>

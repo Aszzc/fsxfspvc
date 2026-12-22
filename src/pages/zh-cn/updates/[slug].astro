@@ -1,4 +1,5 @@
 ---
+import ClearTrialGuide from '../../../components/ClearTrialGuide.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { dailyUpdates } from '../../../data/updates';
 
@@ -26,7 +27,7 @@ const { item } = Astro.props;
     headline: item.title,
     description: item.summary,
     datePublished: item.date,
-    dateModified: item.date,
+    dateModified: item.updated ?? item.date,
     inLanguage: 'zh-CN',
     url: `https://xfspvc.com/zh-cn/updates/${item.slug}/`,
     mainEntityOfPage: `https://xfspvc.com/zh-cn/updates/${item.slug}/`,
@@ -42,7 +43,7 @@ const { item } = Astro.props;
     keywords: item.tags.join(', '),
   }}
 >
-  <article class="update-article">
+  <article class:list={["update-article", {"clear-guide-article": item.slug === "transparent-and-matte-pvc-compound"}]}>
     <header class="update-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -54,6 +55,7 @@ const { item } = Astro.props;
         </nav>
         <div class="update-meta">
           <time datetime={item.date}>{item.date}</time>
+          {item.updated && <time datetime={item.updated}>更新于 {item.updated}</time>}
           <span>{item.category}</span>
         </div>
         <h1>{item.title}</h1>
@@ -66,6 +68,7 @@ const { item } = Astro.props;
 
     <section class="section">
       <div class="container narrow">
+        {item.slug === "transparent-and-matte-pvc-compound" ? <ClearTrialGuide locale="zh" /> : <>
         {item.body.map((paragraph) => <p>{paragraph}</p>)}
 
         <div class="tip-box">
@@ -79,6 +82,7 @@ const { item } = Astro.props;
           <a href="tel:13450853338" class="btn btn-phone btn-lg">电话 13450853338</a>
           <a href="/zh-cn/contact/" class="btn btn-outline">查看联系方式</a>
         </div>
+        </>}
       </div>
     </section>
   </article>
@@ -97,6 +101,7 @@ const { item } = Astro.props;
   .update-meta {
     display: flex;
     gap: var(--sp-3);
+    flex-wrap: wrap;
     margin: var(--sp-5) 0 var(--sp-3);
     font-family: var(--font-mono);
     color: var(--color-accent);
@@ -157,5 +162,17 @@ const { item } = Astro.props;
     gap: var(--sp-3);
     flex-wrap: wrap;
     margin-top: var(--sp-6);
+  }
+  .clear-guide-article .update-hero { padding: 28px 0; }
+  .clear-guide-article .update-meta { margin: 12px 0; row-gap: 6px; }
+  .clear-guide-article .tag-list { margin-top: 16px; }
+  .clear-guide-article > .section { padding-top: 28px; }
+  @media (max-width: 520px) {
+    .clear-guide-article .update-hero { padding: 20px 0; border-radius: 0 0 16px 16px; }
+    .clear-guide-article .update-hero h1 { font-size: 26px; line-height: 1.22; margin: 10px 0; }
+    .clear-guide-article .update-hero p { font-size: 15px; line-height: 1.6; }
+    .clear-guide-article .update-meta { font-size: 11px; }
+    .clear-guide-article .tag-list { margin-top: 12px; }
+    .clear-guide-article > .section { padding-top: 20px; }
   }
 </style>

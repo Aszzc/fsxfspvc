@@ -11,7 +11,7 @@ const pages = [
   ...products.zh.map((item) => [`/products/${item.slug}/`, `/en/products/${item.slug}/`]),
 ];
 const articles = dailyUpdates.map((item) => ({
-  zh: `/updates/${item.slug}/`, en: `/en/updates/${item.slug}/`, published: item.date,
+  zh: `/updates/${item.slug}/`, en: `/en/updates/${item.slug}/`, published: item.updated ?? item.date,
 }));
 const route = (path: string, lang: 'zh' | 'en') => lang === 'zh' ? '/zh-cn' + path : path.replace(/^\/en(?=\/)/, '');
 const escapeXml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

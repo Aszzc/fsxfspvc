@@ -1,0 +1,24 @@
+---
+import { clearTrialGuide } from '../data/clear-trial-guide';
+const { locale } = Astro.props;
+const en = locale === 'en';
+const d = en ? clearTrialGuide.en : clearTrialGuide.zh;
+const prefix = en ? '' : '/zh-cn';
+---
+<div class="trial-guide">
+  <div class="photo-pair">
+    {['pellets-clear.jpg','pellets-amber.jpg'].map((file,i)=><figure><img src={'/images/products/'+file} alt={d.photo[i]} loading="eager"/><figcaption>{d.photo[i]}</figcaption></figure>)}
+  </div>
+  <p class="intro">{d.intro}</p>
+  {d.sections.slice(0,2).map(([n,h,p])=><section class="guide-section"><h2><span>{n}</span>{h}</h2><p>{p}</p></section>)}
+  <ol class="trial-steps">{d.steps.map((s,i)=><li><span>{i+1}</span>{s}</li>)}</ol>
+  <div class="specs"><table><thead><tr>{d.tableHeaders.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{d.rows.map(r=><tr>{r.map((c,i)=>i===0?<th scope="row">{c}</th>:<td>{c}</td>)}</tr>)}</tbody></table></div>
+  {d.sections.slice(2).map(([n,h,p])=><section class="guide-section"><h2><span>{n}</span>{h}</h2><p>{p}</p></section>)}
+  <section class="trial-request"><h2>{en?'Prepare your trial request':'打样沟通清单'}</h2><ul>{d.tips.map(t=><li>{t}</li>)}</ul>
+    <div class="trial-actions">{['transparent','frosted'].map((slug,i)=><div><a href={prefix+'/tools/inquiry/?product='+slug} class="btn btn-primary">{d.cta[i]}</a><a class="product-link" href={prefix+'/products/'+slug+'/'}>{en?'Product details →':'查看产品详情 →'}</a></div>)}</div>
+  </section>
+  <div class="refs"><strong>{d.sources}</strong> · <a href="https://store.astm.org/standards/d1003">ASTM D1003</a> · <a href="https://store.astm.org/standards/d6290">ASTM D6290</a> · <a href="https://store.astm.org/standards/d2240">ASTM D2240</a></div>
+</div>
+<style>
+.trial-guide{color:var(--color-text-soft)}.intro,.guide-section p{line-height:1.85;font-size:16px}.photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}.photo-pair figure{margin:0;overflow:hidden;border:1px solid var(--color-border);border-radius:8px}.photo-pair img{display:block;width:100%;height:clamp(130px,22vw,240px);object-fit:cover}.photo-pair figcaption{padding:10px 12px;color:var(--color-text-soft);font-size:13px;line-height:1.4}.guide-section{margin:24px 0}.guide-section h2{display:flex;gap:10px;align-items:baseline;color:var(--color-primary-dark);font-size:24px;line-height:1.25;margin:0 0 10px}.guide-section h2 span{font-size:15px;font-weight:700;color:#28735e}.trial-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:20px 0 10px;padding:0;gap:8px}.trial-steps li{display:flex;align-items:center;gap:8px;background:#eef4f0;padding:12px;font-weight:600;font-size:14px;line-height:1.4}.trial-steps span{flex:none;background:#2b6e5c;color:#fff;border-radius:50%;width:23px;height:23px;text-align:center;line-height:23px;font-size:12px}.specs{border:1px solid #dce6df;border-radius:8px;overflow:hidden}.specs table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.55}.specs th,.specs td{padding:10px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid #dce6df}.specs thead th{background:#23574d;color:white}.specs th:first-child{width:34%}.specs tbody th{background:#f3f7f4;color:#214f45}.specs tbody tr:last-child th,.specs tbody tr:last-child td{border-bottom:0}.trial-request{background:#edf4f0;border:1px solid #dce6df;border-radius:8px;padding:24px;margin:30px 0 18px}.trial-request h2{font-size:24px;margin:0 0 12px;color:var(--color-primary-dark)}.trial-request ul{padding-left:20px;line-height:1.8}.trial-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.trial-actions .btn{width:100%;white-space:normal;text-align:center;font-size:14px}.product-link{display:block;text-align:center;padding-top:8px;font-size:13px}.refs{font-size:13px;line-height:1.9;overflow-wrap:anywhere}@media(max-width:520px){.guide-section h2,.trial-request h2{font-size:20px}.photo-pair{gap:8px}.photo-pair figcaption{font-size:12px;padding:8px}.trial-steps{gap:4px}.trial-steps li{flex-direction:column;text-align:center;padding:10px 5px;font-size:12px}.specs th,.specs td{padding:8px;font-size:13px}.trial-request{padding:16px}.trial-actions{grid-template-columns:1fr}}
+</style>

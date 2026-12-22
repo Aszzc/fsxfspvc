@@ -1,6 +1,8 @@
+import { clearTrialGuide } from './clear-trial-guide';
 export interface DailyUpdate {
   slug: string;
   date: string;
+  updated?: string;
   category: string;
   title: string;
   summary: string;
@@ -423,10 +425,10 @@ export const dailyUpdates: DailyUpdate[] = [
   {
     slug: 'transparent-and-matte-pvc-compound',
     date: '2026-07-17',
+    updated: '2026-12-22',
     category: '外观材料',
-    title: '透明 PVC 料和雾面 PVC 料，客户打样前要确认什么？',
-    summary:
-      '透明和雾面材料更容易受颜色、晶点、雾度、表面手感和加工温度影响，打样前最好提供目标样板。',
+    title: clearTrialGuide.zh.title,
+    summary: clearTrialGuide.zh.summary,
     tags: ['透明 PVC 料', '雾面 PVC 料', '外观线材', '样板确认'],
     body: [
       '透明 PVC 料和雾面 PVC 料常用于透明电源线、LED 灯带线、装饰线材、消费电子线和对外观有要求的软制品。这类材料除了基本性能，还要关注肉眼可见的透明度、雾度、晶点、色相、表面手感和批次一致性。',
@@ -445,9 +447,8 @@ export const dailyUpdates: DailyUpdate[] = [
     ],
     en: {
       category: 'Appearance Materials',
-      title: 'What should be confirmed before sampling transparent or matte PVC compound?',
-      summary:
-        'Transparent and matte PVC compounds are sensitive to color, specks, haze, surface touch and processing temperature, so target samples are important.',
+      title: clearTrialGuide.en.title,
+      summary: clearTrialGuide.en.summary,
       tags: ['transparent PVC compound', 'matte PVC compound', 'appearance cable'],
       body: [
         'Transparent and matte PVC compounds are used for transparent power cords, LED strip cables, decorative cables and appearance-focused flexible products.',

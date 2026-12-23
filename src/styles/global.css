@@ -475,3 +475,48 @@ body.home-page .home-hero { padding-top: var(--home-header-height); }
   main .catalog-content .product-detail.product-detail { scroll-margin-top: 135px; }
   body.home-page { --home-header-height: 56px; }
 }
+
+/* Industrial editorial system — approved 2026-12-23.
+   Low-chrome surfaces, real photography, compact readable hierarchy. */
+:root {
+  --color-primary:#1e594e;--color-primary-dark:#193c34;--color-primary-light:#2a6a5d;
+  --color-primary-soft:#edf2ef;--color-accent:#1e594e;--color-accent-dark:#123a32;--color-accent-soft:#edf2ef;
+  --color-bg:#fff;--color-surface:#fff;--color-surface-alt:#f2f4f2;
+  --color-border:#dce2de;--color-border-strong:#b9c5bf;--color-text:#202823;--color-text-soft:#626c67;--color-text-muted:#6d766f;
+  --radius-sm:2px;--radius-md:3px;--radius-lg:4px;
+  --shadow-xs:none;--shadow-sm:none;--shadow-md:none;
+}
+body.home-page #main{margin-top:0}
+.btn,.btn-phone,.btn-lg{border-radius:2px;box-shadow:none;transform:none;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.btn,.btn-phone{background:#1e594e;border-color:#1e594e;color:#fff}
+.btn:hover,.btn:focus-visible,.btn-phone:hover,.btn-phone:focus-visible{box-shadow:none;transform:none;background:#123a32;border-color:#123a32;color:#fff}
+.btn-outline{background:transparent;border-color:var(--color-primary);color:var(--color-primary)}
+.btn-light{background:#fff;border-color:#fff;color:var(--color-primary-dark)}
+.btn-light:hover,.btn-light:focus-visible{background:var(--color-primary-soft);border-color:var(--color-primary-soft);color:var(--color-primary-dark)}
+a:focus-visible,button:focus-visible{outline:2px solid #1e594e;outline-offset:3px}
+.page-header,.page-header.page-header{background:#f2f4f2;border-radius:0;border-bottom:1px solid var(--color-border);color:var(--color-text)}
+.page-header::after{display:none}
+.page-header h1,.page-header .section-eyebrow,.page-header .page-header-sub,.page-header p{color:var(--color-text)}
+.page-header .section-eyebrow{color:var(--color-primary);letter-spacing:.04em}
+.section-eyebrow{letter-spacing:.04em;color:var(--color-primary);font-weight:700}
+main .value-grid.value-grid article,main .company-facts.company-facts,main .form-wrap.form-wrap form,main .product-page-grid.product-page-grid>article,
+main :is(.flow-card,.capability-card,.contact-card,.qr-card,.info-card,.inquiry-list-box,.topic-nav-card,.guide-block,.faq-item,.update-card,.empty-state):is(.flow-card,.capability-card,.contact-card,.qr-card,.info-card,.inquiry-list-box,.topic-nav-card,.guide-block,.faq-item,.update-card,.empty-state){
+  border-radius:3px;box-shadow:none;background:#fff
+}
+main :is(.flow-card,.capability-card,.contact-card,.topic-nav-card,.guide-block,.update-card):is(:hover,:focus-within){box-shadow:none;transform:none;border-color:#aabdb4}
+main .value-grid.value-grid article span{border-radius:2px;background:#edf2ef;color:var(--color-primary)}
+main :is(.cat-nav-link,.catalog-toc a,.tag,.tag-list span):is(.cat-nav-link,.catalog-toc a,.tag,.tag-list span),
+main :is(.inquiry-panel,.inquiry-tip,.guide-note,.tip-box,.notice):is(.inquiry-panel,.inquiry-tip,.guide-note,.tip-box,.notice),
+main :is(.catalog-cta,.faq-cta,.quality-cta,.cta-box):is(.catalog-cta,.faq-cta,.quality-cta,.cta-box),
+main .catalog-sidebar-inner.catalog-sidebar-inner,main .catalog-sidebar-cta.catalog-sidebar-cta,.table-scroll{border-radius:3px;box-shadow:none}
+main .form-wrap.form-wrap :is(input,select,textarea){border-radius:2px;background:#fff}
+main .update-hero.update-hero{background:#f2f4f2;border-radius:0;color:var(--color-text);border-bottom:1px solid var(--color-border)}
+main .update-hero.update-hero :is(h1,p,.update-meta,.section-eyebrow){color:var(--color-text)}
+@media(max-width:980px){#main{scroll-margin-top:157px}main .catalog-sidebar.catalog-sidebar{top:147px}main .guide-block.guide-block,main .product-detail.product-detail{scroll-margin-top:155px}}
+@media(max-width:560px){#main{scroll-margin-top:160px}main .catalog-sidebar.catalog-sidebar{top:155px}}
+
+/* Preserve contrast in formerly dark interior hero areas. */
+.page-header.page-header .page-header-sub{color:var(--color-text-soft)!important}
+.page-header.page-header .breadcrumb,.page-header.page-header .breadcrumb a,.page-header.page-header .breadcrumb-sep{color:var(--color-text-soft)}
+main .update-hero.update-hero .breadcrumb,main .update-hero.update-hero .breadcrumb a,main .update-hero.update-hero .update-meta{color:var(--color-text-soft)}
+@media(max-width:560px){#main{scroll-margin-top:130px}main .catalog-sidebar.catalog-sidebar{top:125px}main .guide-block.guide-block,main .product-detail.product-detail{scroll-margin-top:130px}}

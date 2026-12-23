@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductPhotoGallery from './ProductPhotoGallery.astro';
+import { products } from '../data/products';
+interface Props { locale: 'en' | 'zh' }
+const {locale}=Astro.props;
+const en=locale==='en';
+const root=en?'/':'/zh-cn/';
+const catalogue=root+'products/';
+const inquiry=root+'tools/inquiry/';
+const bySlug=new Map(products[locale].map(p=>[p.slug,p]));
+const focus=[
+ {slug:'transparent',image:'pellets-clear.jpg',alt:en?'Clear PVC pellets':'透明 PVC 颗粒实拍',title:en?'Transparent Flexible PVC Compound':'透明柔性 PVC 料',application:en?'Clear wire and flexible extrusion.':'用于透明线材及柔性挤出制品。',spec:en?'Reference sample, wall thickness, hardness and clear or golden tint.':'参考样品、壁厚、目标硬度及透明或金黄色泽。'},
+ {slug:'modified',image:'corrugated-tube-gray.jpg',alt:en?'Gray corrugated tubing sample':'灰色波纹管样件实拍',title:en?'PVC Compound for Corrugated Tubing':'波纹管用改性 PVC 料',application:en?'Flexible all-PVC corrugated tubing.':'用于全 PVC 柔性波纹管。',spec:en?'Tube dimensions, recovery requirements and a finished sample.':'管径与壁厚、回弹要求及成品样件。'}
+];
+const other=products[locale].filter(p=>!focus.some(f=>f.slug===p.slug));
+const entries=[...focus.map(f=>({slug:f.slug,name:f.title})),...other];
+const title=en?'PVC Compound Catalogue':'PVC 材料产品目录';
+const description=en?'Transparent flexible PVC, corrugated tubing compound and seven cable and molding categories. Compare applications, view details and request samples.':'透明柔性 PVC 料、波纹管用改性 PVC 料，以及七类电线电缆与成型材料。按应用选材、查详情和询价。';
+const separator=en?', ':'、';
+---
+<BaseLayout locale={locale} title={title} description={description} breadcrumbs={[{name:en?'Home':'首页',href:root},{name:title,href:catalogue}]} jsonLd={{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:'https://xfspvc.com'+catalogue,mainEntity:{'@type':'ItemList',numberOfItems:entries.length,itemListElement:entries.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:'https://xfspvc.com'+catalogue+p.slug+'/'}))}}}>
+<section class="page-header catalogue-header">
+ <div class="container">
+ <nav class="breadcrumb" aria-label={en?'Breadcrumb':'页面位置'}><a href={root}>{en?'Home':'首页'}</a><span class="breadcrumb-sep">/</span><span>{title}</span></nav>
+ <h1>{title}</h1>
+ <p class="page-header-sub">{en?'Select a compound by finished product and processing requirements.':'按成品用途与加工要求选料。'}</p>
+ </div>
+</section>
+<div class="container catalogue-body">
+ <div class="line-heading"><h2>{en?'Featured compounds':'主推材料'}</h2><a href="#other-compounds">{en?'View all 9 categories ↓':'浏览全部 9 类 ↓'}</a></div>
+ <div class="focus-grid">
+ {focus.map(p=><article class="focus-item" id={p.slug}>
+  <figure><img src={'/images/products/'+p.image} alt={p.alt} width="420" height="264" decoding="async"/></figure>
+  <div class="focus-content"><h3><a href={catalogue+p.slug+'/'}>{p.title}</a></h3>
+   <p>{p.application}</p><p class="spec"><strong>{en?'For selection: ':'选型信息：'}</strong>{p.spec}</p>
+   <div class="catalogue-links"><a class="btn btn-primary" href={catalogue+p.slug+'/'}>{en?'Product details':'产品详情'}</a><a href={inquiry+'?product='+p.slug}>{en?'Inquire →':'询价 →'}</a></div>
+  </div>
+ </article>)}
+ </div>
+ <section id="other-compounds" class="other-group">
+  <div class="line-heading"><h2>{en?'Other compounds':'其他材料'}</h2><span>{en?'7 categories':'7 类产品'}</span></div>
+  <ul class="other-list">
+  {other.map(p=><li id={p.slug}><div><h3><a href={catalogue+p.slug+'/'}>{p.name}</a></h3><p>{p.applications.join(separator)}</p></div><div class="row-links"><a href={catalogue+p.slug+'/'} aria-label={(en?'Details: ':'详情：')+p.name}>{en?'Details':'详情'}</a><a href={inquiry+'?product='+p.slug} aria-label={(en?'Inquire: ':'询价：')+p.name}>{en?'Inquire →':'询价 →'}</a></div></li>)}
+  </ul>
+ </section>
+ <details class="gallery-expand"><summary>{en?'View 21 pellet and application photos':'展开 21 张颗粒及应用实拍'}</summary><ProductPhotoGallery locale={locale}/></details>
+ <div class="requirements"><div><h2>{en?'Specify your application':'提交选型需求'}</h2><p>{en?'Send your finished product, target standard, processing conditions and expected volume.':'提供成品用途、执行标准、加工条件及预计用量。'}</p></div><a class="btn btn-primary" href={inquiry}>{en?'Prepare inquiry':'填写询价'}</a></div>
+</div>
+</BaseLayout>
+<style>
+.catalogue-header{padding:29px 0 24px}.catalogue-header h1{margin-bottom:10px}
+.catalogue-body{padding-top:27px;padding-bottom:48px}
+.line-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 15px}
+.line-heading h2,.requirements h2{margin:0;color:var(--color-primary-dark);font-size:clamp(21px,3vw,28px);line-height:1.2}
+.line-heading a,.line-heading span{font-size:14px;color:var(--color-text-soft)}
+.focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.focus-item{min-width:0;border:1px solid var(--color-border);background:#fff}
+.focus-item figure{margin:0;background:#f2f5f2;border-bottom:1px solid var(--color-border)}
+.focus-item img{display:block;width:100%;height:auto;aspect-ratio:2.2;object-fit:contain}
+.focus-content{padding:19px 20px 21px}
+.focus-content h3{margin:0 0 7px;font-size:clamp(19px,2.3vw,24px);line-height:1.28;color:var(--color-primary-dark)}
+.focus-content p,.other-list p,.requirements p{margin:0;color:var(--color-text-soft);line-height:1.6}
+.focus-content .spec{margin-top:8px;font-size:14px}
+.catalogue-links,.row-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.catalogue-links{margin-top:16px}.catalogue-links a,.row-links a{font-size:14px;font-weight:700}
+.other-group{margin-top:39px}.other-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--color-border)}
+.other-list li{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:15px;align-items:center;padding:13px 3px;border-bottom:1px solid var(--color-border)}
+.other-list h3{font-size:16px;font-weight:700;line-height:1.35;margin:0 0 3px}.other-list p{font-size:14px}
+.focus-item,.other-list li,.other-group{scroll-margin-top:145px}.focus-item:target,.other-list li:target{outline:2px solid var(--color-primary);outline-offset:2px}
+.gallery-expand{margin-top:26px;border:1px solid var(--color-border);padding:15px 18px}
+.gallery-expand summary{cursor:pointer;font-weight:700;color:var(--color-primary-dark)}
+.requirements{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:28px;padding:20px;background:var(--color-surface-alt);border-left:3px solid var(--color-primary)}
+.requirements h2{margin-bottom:6px}.requirements p{font-size:14px}
+@media(max-width:640px){.catalogue-header{padding:18px 0}.catalogue-header h1{font-size:32px}.catalogue-body{padding-top:20px}.focus-grid{grid-template-columns:1fr;gap:15px}.focus-content{padding:14px}.focus-item img{aspect-ratio:2.25}.other-group{margin-top:25px}.other-list li{grid-template-columns:minmax(0,1fr);gap:3px}.row-links a{display:inline-flex;align-items:center;min-height:32px}.requirements{flex-wrap:wrap}.gallery-expand{padding:12px}}
+</style>

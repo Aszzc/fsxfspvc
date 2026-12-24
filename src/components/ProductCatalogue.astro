@@ -19,7 +19,7 @@ const title=en?'PVC Compound Catalogue':'PVC 材料产品目录';
 const description=en?'Transparent flexible PVC, corrugated tubing compound and seven cable and molding categories. Compare applications, view details and request samples.':'透明柔性 PVC 料、波纹管用改性 PVC 料，以及七类电线电缆与成型材料。按应用选材、查详情和询价。';
 const separator=en?', ':'、';
 ---
-<BaseLayout locale={locale} title={title} description={description} breadcrumbs={[{name:en?'Home':'首页',href:root},{name:title,href:catalogue}]} jsonLd={{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:'https://xfspvc.com'+catalogue,mainEntity:{'@type':'ItemList',numberOfItems:entries.length,itemListElement:entries.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:'https://xfspvc.com'+catalogue+p.slug+'/'}))}}}>
+<BaseLayout locale={en ? "en" : "zh-CN"} title={title} description={description} breadcrumbs={[{name:en?'Home':'首页',href:root},{name:title,href:catalogue}]} jsonLd={{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:'https://xfspvc.com'+catalogue,mainEntity:{'@type':'ItemList',numberOfItems:entries.length,itemListElement:entries.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:'https://xfspvc.com'+catalogue+p.slug+'/'}))}}}>
 <section class="page-header catalogue-header">
  <div class="container">
  <nav class="breadcrumb" aria-label={en?'Breadcrumb':'页面位置'}><a href={root}>{en?'Home':'首页'}</a><span class="breadcrumb-sep">/</span><span>{title}</span></nav>

@@ -1,0 +1,39 @@
+---
+const {locale='zh'}=Astro.props;
+const en=locale==='en', prefix=en?'':'/zh-cn';
+const items=[
+ {slug:'transparent',image:'pellets-clear.jpg',title:['透明 PVC 料','Transparent PVC compound'],app:['透明制品','Transparent products'],desc:['透明线材、装饰线缆及柔性透明制品；按实际厚度、色调与硬度选料。','For clear wire, decorative cable and flexible transparent extrusions. Select against actual thickness, tint and hardness.'],spec:['透明度、色调、硬度、厚度、工艺','Clarity, tint, hardness, thickness, process']},
+ {slug:'modified',image:'corrugated-tube-gray.jpg',title:['波纹管改性料','Corrugated tubing compound'],app:['波纹管','Corrugated tubing'],desc:['全塑 PVC 波纹管及柔性挤出；结合成品结构、回弹与工艺验证配方。','For all-PVC corrugated tubing and flexible extrusion. Validate against product geometry, recovery and process.'],spec:['外径、壁厚、硬度、弯曲回弹、成品标准','Diameter, wall thickness, hardness, recovery, finished-product standard']},
+ {slug:'sheath',image:'pellets-white.jpg',title:['电线电缆外皮料','Cable sheath compound'],app:['线缆外皮','Cable sheathing'],desc:['线缆外护套配方，结合使用温度、机械性能和挤出工艺确认。','Outer cable jackets, assessed for service temperature, mechanical properties and extrusion process.'],spec:['耐温、厚度、机械指标、加工方式','Temperature, thickness, mechanical requirements, process']},
+ {slug:'electronic',image:'pellets-red.jpg',title:['电子料','Electronic wire compound'],app:['电子线材','Electronic wire'],desc:['电子线与连接线用料，需按具体线规与适用标准确认。','For electronic and connecting wire. Confirm wire size and applicable standard.'],spec:['线规、耐温、颜色、执行标准','Wire size, temperature, color, standard']},
+ {slug:'plug',image:'pellets-black.jpg',title:['插头料','Plug molding compound'],app:['插头模塑','Plug molding'],desc:['插头及模塑端部配方，先确认结构、硬度和成型工艺。','For plugs and molded ends. Confirm geometry, hardness and molding requirements.'],spec:['结构、颜色、硬度、注塑条件','Geometry, color, hardness, molding conditions']}
+];const l=en?1:0;
+---
+<section id="applications" class="app-explorer">
+ <div class="container">
+  <p class="explorer-kicker">{en?'Applications':'应用领域'}</p>
+  <h2>{en?'Find a material for your product':'按成品用途选择材料'}</h2>
+  <p class="explorer-lead">{en?'Choose an application to see relevant compounds and the information needed for selection.':'选择实际生产的成品，查看对应材料与选型所需的技术信息。'}</p>
+  <div class="explorer-grid">
+   <div role="tablist" aria-label={en?'Application selection':'应用选择'} class="explorer-tabs">
+    {items.map((v,i)=><button type="button" role="tab" id={'app-tab-'+i} aria-controls={'app-panel-'+i} aria-selected={i===0?'true':'false'} tabindex={i===0?0:-1}><span>{String(i+1).padStart(2,'0')}</span>{v.app[l]}<b aria-hidden="true">↗</b></button>)}
+   </div>
+   <div class="explorer-panels">
+    {items.map((v,i)=><div class="explorer-panel" role="tabpanel" id={'app-panel-'+i} aria-labelledby={'app-tab-'+i} hidden={i!==0}>
+      <img src={'/images/products/'+v.image} alt={v.title[l]} width="600" height="450" loading="lazy" />
+      <div class="explorer-copy"><p class="sample-label">{en?'Actual material or application sample':'材料或应用样品实拍'}</p><h3>{v.title[l]}</h3><p>{v.desc[l]}</p><h4>{en?'Selection information':'选型信息'}</h4><p>{v.spec[l]}</p><div class="explorer-links"><a class="btn" href={prefix+'/products/'+v.slug+'/'}>{en?'View material':'查看产品'} →</a><a href={prefix+'/tools/inquiry/?product='+v.slug}>{en?'Request sample':'样品询价'} →</a></div></div>
+    </div>)}
+   </div>
+  </div>
+ </div>
+</section>
+<script>
+ const explorer=document.querySelector('#applications');const tabs=[...explorer?.querySelectorAll<HTMLButtonElement>('[role=tab]')||[]];const panels=[...explorer?.querySelectorAll<HTMLElement>('[role=tabpanel]')||[]];
+ function choose(i:number,focus=false){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;panels[j].hidden=i!==j});if(focus)tabs[i].focus()}
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>choose(i));t.addEventListener('keydown',e=>{let j=-1;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%tabs.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i+tabs.length-1)%tabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=tabs.length-1;if(j>=0){e.preventDefault();choose(j,true)}})});
+</script>
+<style>
+.app-explorer{background:#172e27;color:#f4f7f0;padding:clamp(44px,6vw,88px) 0;scroll-margin-top:110px}.explorer-kicker{color:#c5dfca;font-weight:700;font-size:14px;margin-bottom:10px}.app-explorer h2{color:#fff;font-size:clamp(30px,3vw,44px);margin-bottom:12px}.explorer-lead{color:#d0ded5;max-width:650px;margin-bottom:28px}.explorer-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0;align-items:stretch}.explorer-tabs{display:grid;grid-template-rows:repeat(5,1fr);background:#fff}.explorer-tabs button{display:flex;align-items:center;gap:12px;padding:18px;min-height:54px;text-align:left;background:#fff;color:#163b31;border:0;border-bottom:1px solid #d5ded7;cursor:pointer;font-weight:650}.explorer-tabs button[aria-selected=true]{background:#235b4a;color:#fff}.explorer-tabs button>span{font-size:12px;opacity:.85}.explorer-tabs button>b{margin-left:auto}.explorer-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;color:#20342d;height:100%;min-height:390px}.explorer-panel[hidden]{display:none!important}.explorer-panel img{width:100%;height:100%;object-fit:cover;max-height:485px}.explorer-copy{align-self:center;padding:clamp(24px,3vw,48px);min-width:0}.sample-label{font-size:12px;color:#32654f;font-weight:700}.explorer-copy h3{font-size:clamp(25px,2.5vw,34px);color:#173c31;margin-bottom:14px}.explorer-copy h4{font-size:14px;margin-bottom:4px;color:#173c31}.explorer-copy p{font-size:15px;line-height:1.65}.explorer-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.explorer-links>a:not(.btn){font-weight:650;font-size:14px}.explorer-links .btn{min-height:44px}
+@media(max-width:900px){.explorer-grid{grid-template-columns:1fr}.explorer-tabs{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.explorer-tabs button{border-right:1px solid #d5ded7;padding:12px 14px;gap:8px;line-height:1.3;font-size:14px}.explorer-tabs button>b{display:none}.explorer-panel{min-height:0}}
+@media(max-width:600px){.explorer-panel{grid-template-columns:1fr}.explorer-panel img{height:230px}.explorer-copy{padding:22px}.app-explorer{scroll-margin-top:92px}}
+</style>

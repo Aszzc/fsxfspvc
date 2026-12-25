@@ -90,13 +90,13 @@ const { item } = Astro.props;
 
 <style>
   .update-hero {
-    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
-    color: #fff;
+    background: #f2f4f2;
+    color: var(--color-text);
     padding: var(--sp-7) 0;
   }
   .update-hero .breadcrumb,
   .update-hero .breadcrumb a {
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--color-text-soft);
   }
   .update-meta {
     display: flex;
@@ -109,11 +109,11 @@ const { item } = Astro.props;
     font-weight: 700;
   }
   .update-hero h1 {
-    color: #fff;
+    color: var(--color-text);
     max-width: 880px;
   }
   .update-hero p {
-    color: rgba(255, 255, 255, 0.82);
+    color: var(--color-text-soft);
     max-width: 760px;
     font-size: var(--fs-md);
     line-height: 1.8;
@@ -133,10 +133,10 @@ const { item } = Astro.props;
     margin-top: var(--sp-5);
   }
   .tag-list span {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
+    background: #fff;
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 3px;
     padding: 5px 12px;
     font-size: var(--fs-xs);
     font-weight: 700;
@@ -168,7 +168,7 @@ const { item } = Astro.props;
   .clear-guide-article .tag-list { margin-top: 16px; }
   .clear-guide-article > .section { padding-top: 28px; }
   @media (max-width: 520px) {
-    .clear-guide-article .update-hero { padding: 20px 0; border-radius: 0 0 16px 16px; }
+    .clear-guide-article .update-hero { padding: 20px 0; border-radius: 0; }
     .clear-guide-article .update-hero h1 { font-size: 26px; line-height: 1.22; margin: 10px 0; }
     .clear-guide-article .update-hero p { font-size: 15px; line-height: 1.6; }
     .clear-guide-article .update-meta { font-size: 11px; }

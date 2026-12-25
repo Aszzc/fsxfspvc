@@ -31,21 +31,23 @@ const pages = isEn
   ? [
       ['Manufacturing', '/manufacturing/'],
       ['About', '/about/'],
-      ['Jobs', '/jobs/'],
+      ['Applications', '/#applications'],
       ['Knowledge', '/knowledge/'],
+      ['Jobs', '/jobs/'],
       ['Contact', '/contact/'],
     ]
   : [
       ['制造能力', '/zh-cn/manufacturing/'],
       ['关于我们', '/zh-cn/about/'],
-      ['招聘', '/zh-cn/jobs/'],
+      ['应用领域', '/zh-cn/#applications'],
       ['行业知识', '/zh-cn/knowledge/'],
+      ['招聘', '/zh-cn/jobs/'],
       ['联系我们', '/zh-cn/contact/'],
     ];
 ---
 
 <footer class="site-footer">
-  <div class="footer-cta">
+  <div class="footer-cta" hidden={Astro.url.pathname === "/" || Astro.url.pathname === "/zh-cn/"}>
     <div class="container footer-cta-inner">
       <div>
         <h2>{isEn ? 'Need PVC compound samples or quotation?' : '需要 PVC 料试样或报价？'}</h2>

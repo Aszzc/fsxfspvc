@@ -4,8 +4,8 @@ interface Props { locale?: 'zh-CN' | 'en'; brandShort?: string }
 const { locale = 'zh-CN', brandShort = '湘发顺塑料' } = Astro.props;
 const isEn = locale === 'en';
 const navItems = isEn
-? [['/', 'Home'], ['/products/', 'Products'], ['/manufacturing/', 'Manufacturing'], ['/about/', 'About'], ['/jobs/', 'Jobs'], ['/contact/', 'Contact']]
-: [['/zh-cn/', '首页'], ['/zh-cn/products/', '产品中心'], ['/zh-cn/manufacturing/', '生产制造'], ['/zh-cn/about/', '关于我们'], ['/zh-cn/jobs/', '招聘'], ['/zh-cn/contact/', '联系我们']];
+? [['/', 'Home'], ['/products/', 'Products'], ['/#applications', 'Applications'], ['/manufacturing/', 'Production & Quality'], ['/about/', 'About'], ['/knowledge/', 'Resources'], ['/contact/', 'Contact']]
+: [['/zh-cn/', '首页'], ['/zh-cn/products/', '产品中心'], ['/zh-cn/#applications', '应用领域'], ['/zh-cn/manufacturing/', '生产与质量'], ['/zh-cn/about/', '关于我们'], ['/zh-cn/knowledge/', '技术资料'], ['/zh-cn/contact/', '联系我们']];
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const altPath = currentPath === '/404' || currentPath === '/404.html' ? (isEn ? '/zh-cn/' : '/') : isEn ? '/zh-cn' + (currentPath === '/' ? '/' : currentPath) : currentPath.replace(/^\/zh-cn/, '') || '/';
 const altLabel = isEn ? '中文' : 'EN';
@@ -20,19 +20,27 @@ const altLabel = isEn ? '中文' : 'EN';
       <span class="brand-name">{isEn ? 'Xiangfa Shun' : brandShort}</span>
       <span class="brand-sub">{isEn ? 'PVC COMPOUNDS' : 'XIANGFA SHUN PLASTIC'}</span>
     </a>
-    <nav class="primary-nav" aria-label={isEn ? 'Primary navigation' : '主导航'}>
+    <nav id="primary-nav" class="primary-nav" aria-label={isEn ? 'Primary navigation' : '主导航'}>
       {navItems.map(([href,label]) => {
         const itemPath = href.replace(/\/$/, '') || '/';
         const active = currentPath === itemPath;
         return <a href={href} class={active ? 'is-active' : ''} aria-current={active ? 'page' : undefined}>{label}</a>;
       })}
-    </nav>
-    <div class="header-actions">
+    <button type="button" class="nav-guide" data-guide-open>{isEn ? "Material guidance" : "材料选型助手"}</button></nav>
+    <div class="header-actions"><button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label={isEn ? "Open navigation" : "展开导航"}><span></span><span></span><span></span></button>
       <a class="lang-switch" href={altPath}>{altLabel}</a>
       <a class="btn btn-phone" href={isEn ? '/tools/inquiry/' : '/zh-cn/tools/inquiry/'}>{isEn ? 'Get Quote' : '产品询价'}</a>
     </div>
   </div>
 </header>
+<script>
+ const button=document.querySelector<HTMLButtonElement>('.menu-toggle');
+ const nav=document.querySelector<HTMLElement>('#primary-nav');
+ function close(){button?.setAttribute('aria-expanded','false');nav?.classList.remove('is-open')}
+ button?.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));nav?.classList.toggle('is-open',open)});
+ nav?.querySelectorAll('a, button').forEach(a=>a.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&button?.getAttribute('aria-expanded')==='true'){close();button.focus()}});
+</script>
 <style>
 .site-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--color-border);box-shadow:none}
 .header-top{background:#f7f8f6;border-bottom:1px solid var(--color-border);color:var(--color-text-soft);font-size:12px}
@@ -51,4 +59,8 @@ const altLabel = isEn ? '中文' : 'EN';
 @media(max-width:980px){.header-main-inner{flex-wrap:wrap;gap:9px;min-height:0;padding-block:10px}.brand{flex:1;min-width:0}.header-actions{gap:6px}.primary-nav{order:3;flex:0 0 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;border-top:1px solid var(--color-border);padding-top:6px;text-align:center}.primary-nav a{font-size:12px;padding:7px 2px;white-space:normal;line-height:1.25}.primary-nav a:hover,.primary-nav a.is-active,.primary-nav a:focus-visible{padding-bottom:5px}.brand-name{font-size:21px}}
 @media(max-width:560px){.header-top-inner{justify-content:center;padding-block:4px}.header-top span{display:none}.header-actions .btn{font-size:12px;min-height:38px;padding:8px 11px}.lang-switch{padding:8px 4px}.primary-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 4px}.primary-nav a{flex:0 0 auto;padding:7px 2px;font-size:12px;white-space:nowrap}.brand-name{font-size:20px}.brand-sub{font-size:9px}}
 @media(max-width:345px){.brand-name{font-size:17px}.header-main-inner{gap:6px}.header-actions .btn{padding:8px 9px}.brand-sub{font-size:8px}.primary-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
+
+.menu-toggle{display:none;min-width:44px;min-height:44px;background:white;border:0;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}.menu-toggle span{display:block;width:20px;height:2px;background:var(--color-primary)}
+@media(max-width:1180px){.header-main-inner{position:relative;flex-wrap:nowrap;min-height:66px;gap:10px}.brand{flex:1}.menu-toggle{display:inline-flex}.header-top-inner{padding-block:4px}.primary-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 10px 20px #08252018;border-bottom:1px solid var(--color-border);padding:10px 16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;z-index:20}.primary-nav.is-open{display:grid}.primary-nav a{display:flex;align-items:center;min-height:44px;text-align:left;padding:9px 12px;white-space:normal;font-size:14px}.primary-nav a:hover,.primary-nav a.is-active,.primary-nav a:focus-visible{padding:9px 12px;border-bottom:0;background:var(--color-primary-soft)}.header-actions .btn{min-height:44px}.brand-name{font-size:21px}}
+@media(max-width:390px){.header-main-inner{gap:4px}.header-actions{gap:2px}.brand-name{font-size:19px}.header-actions .btn{padding-inline:9px}.lang-switch{padding-inline:5px}}
+.nav-guide{display:none}@media(max-width:1180px){.nav-guide{display:flex;align-items:center;min-height:44px;text-align:left;padding:9px 12px;color:#1e594e;background:#edf2ef;border:0;font-size:14px;font-weight:650;cursor:pointer}} </style>

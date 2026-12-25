@@ -38,6 +38,10 @@ public/
 - `public/images/pvc-flow.mp4` 和 `pvc-mobile.mp4` 是 8 秒无声循环视频，`pvc-flow.webp` 是静态封面。启用减少动态效果或可检测的省流模式时，访客可以手动播放。
 - `src/lib/site-motion.js` 统一处理滚动、指针跟随和图片查看。触摸屏不启用鼠标跟随。
 
+## 产品展示图与实拍
+
+首页选材区、产品目录和详情页通过 `src/components/ProductMedia.astro` 展示不同颜色及来源。七张 AI 示意图使用 `public/images/products/studio/` 下的 WebP 文件，宽度为 1254 和 480 像素。原始 JPG 文件仍用于样品实拍、实拍图库和既有产品结构化数据。颜色及图片对应关系在 `src/data/productMedia.ts` 中维护。外观、颜色和适用性以实际样品及试料结果为准。
+
 ## 选材客服
 
 `src/lib/support-classifier.mjs` 使用中英文标注例句和 TF-IDF 余弦相似度做最近邻意图分类。补充例句后无需外部训练服务。产品、问答和来源链接维护在 `src/lib/material-guide.mjs`，每次更改后运行 `node --test tests/material-support.test.mjs`。

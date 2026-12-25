@@ -1,12 +1,13 @@
 ---
+import ProductMedia from './ProductMedia.astro';
 const {locale='zh'}=Astro.props;
 const en=locale==='en', prefix=en?'':'/zh-cn';
 const items=[
- {slug:'transparent',image:'pellets-clear.jpg',title:['透明 PVC 料','Transparent PVC compound'],app:['透明制品','Transparent products'],desc:['透明线材、装饰线缆及柔性透明制品；按实际厚度、色调与硬度选料。','For clear wire, decorative cable and flexible transparent extrusions. Select against actual thickness, tint and hardness.'],spec:['透明度、色调、硬度、厚度、工艺','Clarity, tint, hardness, thickness, process']},
- {slug:'modified',image:'corrugated-tube-gray.jpg',title:['波纹管改性料','Corrugated tubing compound'],app:['波纹管','Corrugated tubing'],desc:['全塑 PVC 波纹管及柔性挤出；结合成品结构、回弹与工艺验证配方。','For all-PVC corrugated tubing and flexible extrusion. Validate against product geometry, recovery and process.'],spec:['外径、壁厚、硬度、弯曲回弹、成品标准','Diameter, wall thickness, hardness, recovery, finished-product standard']},
- {slug:'sheath',image:'pellets-white.jpg',title:['电线电缆外皮料','Cable sheath compound'],app:['线缆外皮','Cable sheathing'],desc:['线缆外护套配方，结合使用温度、机械性能和挤出工艺确认。','Outer cable jackets, assessed for service temperature, mechanical properties and extrusion process.'],spec:['耐温、厚度、机械指标、加工方式','Temperature, thickness, mechanical requirements, process']},
- {slug:'electronic',image:'pellets-red.jpg',title:['电子料','Electronic wire compound'],app:['电子线材','Electronic wire'],desc:['电子线与连接线用料，需按具体线规与适用标准确认。','For electronic and connecting wire. Confirm wire size and applicable standard.'],spec:['线规、耐温、颜色、执行标准','Wire size, temperature, color, standard']},
- {slug:'plug',image:'pellets-black.jpg',title:['插头料','Plug molding compound'],app:['插头模塑','Plug molding'],desc:['插头及模塑端部配方，先确认结构、硬度和成型工艺。','For plugs and molded ends. Confirm geometry, hardness and molding requirements.'],spec:['结构、颜色、硬度、注塑条件','Geometry, color, hardness, molding conditions']}
+ {slug:'transparent',title:['透明 PVC 料','Transparent PVC compound'],app:['透明制品','Transparent products'],desc:['透明线材、装饰线缆及柔性透明制品；按实际厚度、色调与硬度选料。','For clear wire, decorative cable and flexible transparent extrusions. Select against actual thickness, tint and hardness.'],spec:['透明度、色调、硬度、厚度、工艺','Clarity, tint, hardness, thickness, process']},
+ {slug:'modified',title:['波纹管改性料','Corrugated tubing compound'],app:['波纹管','Corrugated tubing'],desc:['全塑 PVC 波纹管及柔性挤出；结合成品结构、回弹与工艺验证配方。','For all-PVC corrugated tubing and flexible extrusion. Validate against product geometry, recovery and process.'],spec:['外径、壁厚、硬度、弯曲回弹、成品标准','Diameter, wall thickness, hardness, recovery, finished-product standard']},
+ {slug:'sheath',title:['电线电缆外皮料','Cable sheath compound'],app:['线缆外皮','Cable sheathing'],desc:['线缆外护套配方，结合使用温度、机械性能和挤出工艺确认。','Outer cable jackets, assessed for service temperature, mechanical properties and extrusion process.'],spec:['耐温、厚度、机械指标、加工方式','Temperature, thickness, mechanical requirements, process']},
+ {slug:'electronic',title:['电子料','Electronic wire compound'],app:['电子线材','Electronic wire'],desc:['电子线与连接线用料，需按具体线规与适用标准确认。','For electronic and connecting wire. Confirm wire size and applicable standard.'],spec:['线规、耐温、颜色、执行标准','Wire size, temperature, color, standard']},
+ {slug:'plug',title:['插头料','Plug molding compound'],app:['插头模塑','Plug molding'],desc:['插头及模塑端部配方，先确认结构、硬度和成型工艺。','For plugs and molded ends. Confirm geometry, hardness and molding requirements.'],spec:['结构、颜色、硬度、注塑条件','Geometry, color, hardness, molding conditions']}
 ];const l=en?1:0;
 ---
 <section id="applications" class="app-explorer" data-reveal>
@@ -27,9 +28,7 @@ const items=[
     </div>
     {items.map((item,i) =>
       <article role="tabpanel" class="explorer-panel" id={'app-panel-'+i} aria-labelledby={'app-tab-'+i} hidden={i!==0}>
-        <div class="sample" data-parallax>
-          <img src={'/images/products/'+item.image} alt={item.title[l]} width="600" height="450" loading="lazy"/>
-        </div>
+        <ProductMedia slug={item.slug} en={en} />
         <div class="explorer-copy">
           <h3>{item.title[l]}</h3>
           <p>{item.desc[l]}</p>
@@ -85,8 +84,6 @@ const items=[
   .tabs [aria-selected=true] small {color:var(--color-accent)}
   .tabs button:is(:hover,[aria-selected=true]) span {opacity:1;transform:none;color:var(--orange)}
   .explorer-panel:not([hidden]) {display:grid;grid-template-columns:47% minmax(0,1fr);background:#f2f6fa;overflow:hidden;border-radius:14px;min-height:410px}
-  .sample {position:relative;overflow:hidden}
-  .sample img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .explorer-copy {align-self:center;padding:clamp(24px,2.8vw,54px)}
   h3 {font-size:clamp(24px,2.2vw,42px);margin-bottom:18px;letter-spacing:-.03em}
   h4 {margin-bottom:6px;font-size:15px}
@@ -94,7 +91,7 @@ const items=[
   .links {font-size:14px}
   @media(max-width:1060px){
     .explorer-grid {grid-template-columns:1fr;gap:20px}
-    .tabs {display:flex;flex-wrap:wrap;gap:0 18px}
+    .tabs {display:flex;flex-wrap:wrap;gap:0 18px;grid-template-rows:none}
     .tabs button {flex:1 1 auto;font-size:15px;gap:6px;padding:13px 0}
     .tabs small,.tabs span {display:none}
     .explorer-panel:not([hidden]) {min-height:360px}
@@ -107,7 +104,6 @@ const items=[
     .tabs button[aria-selected=true] {color:var(--color-accent)}
     .heading {margin-bottom:22px}
     .explorer-panel:not([hidden]) {grid-template-columns:1fr}
-    .sample {height:220px}
     .links {gap:14px}
     .links .btn {padding-inline:14px}
   }

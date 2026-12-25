@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/motion.css';
+import PhotoViewer from '../components/PhotoViewer.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MaterialAssistant from '../components/MaterialAssistant.astro';
@@ -38,6 +39,7 @@ const fullTitle = title.includes(siteName) || title.includes('Xiangfa Shun')
   : `${title} | ${brandShort}`;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).href;
 const path = Astro.url.pathname;
+const hasViewer = /^\/(zh-cn\/)?(products\/.*|contact\/)?$/.test(path);
 const enHref = new URL(path.startsWith('/zh-cn/') ? path.replace(/^\/zh-cn/, '') : path, siteUrl).href;
 const zhHref = new URL(path.startsWith('/zh-cn/') ? path : '/zh-cn' + path, siteUrl).href;
 
@@ -111,6 +113,7 @@ const allJsonLd = [orgLd, ...(breadcrumbLd ? [breadcrumbLd] : []), ...jsonLdArra
     <main id="main">
       <slot />
     </main>
+    {hasViewer && <PhotoViewer en={isEn} />}
     <Footer locale={locale} /><MaterialAssistant locale={locale} />
     {allJsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <script>import '../lib/site-motion.js';</script>

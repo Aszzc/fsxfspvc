@@ -1,0 +1,45 @@
+---
+const { en } = Astro.props;
+---
+<dialog class="xfs-photo-dialog" aria-labelledby="xfs-photo-title">
+  <div class="xfs-photo-toolbar">
+    <p class="xfs-photo-title" id="xfs-photo-title" aria-live="polite"></p>
+    <button type="button" class="xfs-photo-close" aria-label={en?'Close photo':'关闭大图'}>×</button>
+  </div>
+  <button class="photo-stage" type="button" aria-pressed="false" aria-label={en?'Zoom photo':'放大图片'}>
+    <img class="xfs-photo-main" alt="" draggable="false"/>
+  </button>
+  <div class="xfs-photo-controls">
+    <button type="button" data-prev aria-label={en?'Previous photo':'上一张'}>←</button>
+    <output aria-live="polite"></output>
+    <span>{en?'Tap photo to zoom or reset':'点击图片放大或还原'}</span>
+    <button type="button" data-next aria-label={en?'Next photo':'下一张'}>→</button>
+  </div>
+</dialog>
+<script>
+  if (document.querySelector('.xfs-photo-dialog')) import('../lib/product-viewer.js');
+</script>
+<style>
+  :global(html:has(.xfs-photo-dialog[open])) {overflow:hidden}
+  .xfs-photo-dialog {width:min(920px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:12px 16px;overflow:auto;border:none;border-radius:18px;background:#08182d;color:#fff;box-shadow:0 24px 80px #020d2480}
+  .xfs-photo-dialog::backdrop {background:#020c1dd9;backdrop-filter:blur(9px)}
+  .xfs-photo-toolbar,.xfs-photo-controls {display:flex;gap:12px;align-items:center;justify-content:space-between}
+  p {font-weight:600;line-height:1.35;font-size:16px;margin:0}
+  button {background:none;border:none;cursor:pointer;color:white}
+  .xfs-photo-close,.xfs-photo-controls button {border:1px solid #ffffff50;border-radius:50%;height:44px;min-width:44px;font:23px/1 Arial}
+  .xfs-photo-close:hover,.xfs-photo-controls button:hover {background:white;color:var(--ink)}
+  button:focus-visible {outline:2px solid var(--orange);outline-offset:2px}
+  .photo-stage {display:block;overflow:hidden;width:100%;background:#050f20;border-radius:10px;padding:0;margin:10px 0;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+  .photo-stage img {display:block;pointer-events:none;width:100%;height:min(74dvh,calc(100dvh - 170px),820px);object-fit:contain;user-select:none;transform-origin:var(--x,50%) var(--y,50%);transition:transform .26s}
+  .photo-stage[aria-pressed=true] {cursor:zoom-out;touch-action:none}
+  .photo-stage[aria-pressed=true] img {transform:scale(2)}
+  output {font-size:14px;font-variant-numeric:tabular-nums}
+  .xfs-photo-controls span {margin-right:auto;font-size:13px;color:#ccd8eb;border-left:1px solid #ffffff55;padding-left:12px}
+  @media(max-width:540px){
+    .xfs-photo-dialog {padding:10px}
+    .photo-stage img {height:min(115vw,calc(100dvh - 164px))}
+    .xfs-photo-controls {gap:8px}
+    .xfs-photo-controls span {font-size:11px;padding-left:8px}
+    p {font-size:14px}
+  }
+</style>

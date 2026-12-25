@@ -331,8 +331,6 @@ p {
   .grid-4 { grid-template-columns: 1fr; }
 }
 
-
-
 @media(max-width:1080px) { :root { --bar: 68px; } }
 body.home-page #main { margin-top: calc(-1 * var(--bar)); }
 main [id], #main { scroll-margin-top: calc(var(--bar) + 16px); }
@@ -364,7 +362,6 @@ main .page-header h1 {letter-spacing:-.035em}
 main .catalogue-body {padding-block:clamp(32px,4vw,72px)}
 main .catalogue-body .line-heading {margin-bottom:22px}
 main .catalogue-body .focus-content {padding:22px}
-main .catalogue-body .focus-image img {max-height:100%;height:100%;min-height:0}
 main .catalogue-body .focus-item {border-top:1px solid var(--color-border)}
 main .catalogue-body .other-group {margin-top:42px}
 main .catalogue-body .other-list li {padding-block:16px}
@@ -391,9 +388,7 @@ main :is(.flow-card,.capability-card,.contact-card,.topic-nav-card,.guide-block,
   main .product-page-grid.product-page-grid>article h2{margin:0 0 12px}
   main .product-page-grid.product-page-grid>article ul{margin:0 0 28px;padding-left:1.3em}
   main .catalogue-body .focus-content{padding:16px}
-  main .catalogue-body .focus-image img{max-height:190px}
-  main .catalogue-body .double-sample img{height:100px}
-  main .catalogue-body .focus-image:not(.double-sample) img{height:180px}
+
   main .guide-block.guide-block{padding:22px 18px}
   .table-hint {display:block;margin:8px 0 0;color:var(--color-text-soft);font-size:12px}
 }

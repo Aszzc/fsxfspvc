@@ -1,4 +1,6 @@
 ---
+import { samples } from '../data/productMedia';
+import ProductMedia from './ProductMedia.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductPhotoGallery from './ProductPhotoGallery.astro';
 import { products } from '../data/products';
@@ -8,12 +10,10 @@ const en=locale==='en';
 const root=en?'/':'/zh-cn/';
 const catalogue=root+'products/';
 const inquiry=root+'tools/inquiry/';
-const bySlug=new Map(products[locale].map(p=>[p.slug,p]));
 const focus=[
- {slug:'transparent',image:'pellets-clear.jpg',alt:en?'Clear PVC pellets':'透明 PVC 颗粒实拍',title:en?'Transparent Flexible PVC Compound':'透明柔性 PVC 料',application:en?'Clear wire and flexible extrusion.':'用于透明线材及柔性挤出制品。',spec:en?'Reference sample, wall thickness, hardness and clear or golden tint.':'参考样品、壁厚、目标硬度及透明或金黄色泽。'},
- {slug:'modified',image:'corrugated-tube-gray.jpg',alt:en?'Gray corrugated tubing sample':'灰色波纹管样件实拍',title:en?'PVC Compound for Corrugated Tubing':'波纹管用改性 PVC 料',application:en?'Flexible all-PVC corrugated tubing.':'用于全 PVC 柔性波纹管。',spec:en?'Tube dimensions, recovery requirements and a finished sample.':'管径与壁厚、回弹要求及成品样件。'}
+ {slug:'transparent',title:en?'Transparent Flexible PVC Compound':'透明柔性 PVC 料',application:en?'Clear wire and flexible extrusion.':'用于透明线材及柔性挤出制品。',spec:en?'Reference sample, wall thickness, hardness and clear or golden tint.':'参考样品、壁厚、目标硬度及透明或金黄色泽。'},
+ {slug:'modified',title:en?'PVC Compound for Corrugated Tubing':'波纹管用改性 PVC 料',application:en?'Flexible all-PVC corrugated tubing.':'用于全 PVC 柔性波纹管。',spec:en?'Tube dimensions, recovery requirements and a finished sample.':'管径与壁厚、回弹要求及成品样件。'}
 ];
-const otherPhoto:Record<string,string>={sheath:'pellets-white.jpg',electronic:'pellets-red.jpg',plug:'pellets-black.jpg'};
 const other=products[locale].filter(p=>!focus.some(f=>f.slug===p.slug));
 const entries=[...focus.map(f=>({slug:f.slug,name:f.title})),...other];
 const title=en?'PVC Compound Catalogue':'PVC 材料产品目录';
@@ -32,7 +32,7 @@ const separator=en?', ':'、';
  <div class="line-heading"><h2>{en?'Featured compounds':'主推材料'}</h2><a href="#other-compounds">{en?'View all 9 categories ↓':'浏览全部 9 类 ↓'}</a></div>
  <div class="focus-grid">
  {focus.map(p=><article class="focus-item" id={p.slug}>
-  <figure class:list={["focus-image",{'double-sample':p.slug==='transparent'}]}><img src={'/images/products/'+p.image} alt={p.alt} width="210" height="200" decoding="async"/>{p.slug==='transparent'&&<img src="/images/products/pellets-amber.jpg" alt={en?'Golden-yellow transparent PVC sample':'透明金黄料实样'} width="210" height="200" decoding="async"/>}</figure>
+  <ProductMedia slug={p.slug} en={en} layout="card" />
   <div class="focus-content"><span class="focus-type">{en?"Featured material":"主推材料"}</span><h3><a href={catalogue+p.slug+'/'}>{p.title}</a></h3>
    <p>{p.application}</p><p class="spec"><strong>{en?'For selection: ':'选型信息：'}</strong>{p.spec}</p>
    <div class="catalogue-links"><a class="btn btn-primary" href={catalogue+p.slug+'/'}>{en?'Product details':'产品详情'}</a><a href={inquiry+'?product='+p.slug}>{en?'Inquire →':'询价 →'}</a></div>
@@ -42,7 +42,10 @@ const separator=en?', ':'、';
  <section id="other-compounds" class="other-group">
   <div class="line-heading"><h2>{en?'Other compounds':'其他材料'}</h2><span>{en?'7 categories':'7 类产品'}</span></div>
   <ul class="other-list">
-  {other.map(p=><li id={p.slug}><div class="other-info">{otherPhoto[p.slug]&&<img class="other-photo" src={"/images/products/"+otherPhoto[p.slug]} alt={p.name} width="62" height="62" loading="lazy"/>}<div><h3><a href={catalogue+p.slug+'/'}>{p.name}</a></h3><p>{p.applications.join(separator)}</p></div></div><div class="row-links"><a href={catalogue+p.slug+'/'} aria-label={(en?'Details: ':'详情：')+p.name}>{en?'Details':'详情'}</a><a href={inquiry+'?product='+p.slug} aria-label={(en?'Inquire: ':'询价：')+p.name}>{en?'Inquire →':'询价 →'}</a></div></li>)}
+  {other.map(p=><li id={p.slug}><div class="other-info">{samples[p.slug]&&<a class="other-photo" href={catalogue+p.slug+'/'} aria-label={p.name}>
+    <img src={'/images/products/studio/'+samples[p.slug][0][0]+'-480.webp'} alt={p.name+(en?' · AI visual':' · AI 示意')} width="62" height="62" loading="lazy"/>
+    <small>AI</small>
+  </a>}<div><h3><a href={catalogue+p.slug+'/'}>{p.name}</a></h3><p>{p.applications.join(separator)}</p></div></div><div class="row-links"><a href={catalogue+p.slug+'/'} aria-label={(en?'Details: ':'详情：')+p.name}>{en?'Details':'详情'}</a><a href={inquiry+'?product='+p.slug} aria-label={(en?'Inquire: ':'询价：')+p.name}>{en?'Inquire →':'询价 →'}</a></div></li>)}
   </ul>
  </section>
  <details class="gallery-expand"><summary>{en?'View 21 pellet and application photos':'展开 21 张颗粒及应用实拍'}</summary><ProductPhotoGallery locale={locale}/></details>
@@ -56,13 +59,10 @@ const separator=en?', ':'、';
 .line-heading h2,.requirements h2{margin:0;color:var(--color-primary-dark);font-size:clamp(21px,2vw,27px);line-height:1.25}
 .line-heading a,.line-heading span{font-size:13px;color:var(--color-text-soft)}
 .focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.focus-item{min-width:0;display:grid;grid-template-columns:minmax(150px,36%) minmax(0,1fr);align-items:stretch;border:1px solid var(--color-border);border-top:3px solid var(--color-primary);background:#fff}
-.focus-image{position:relative;display:grid;grid-template-columns:1fr;margin:0;min-height:160px;overflow:hidden;background:#e9ece9}
-.focus-image.double-sample{grid-template-columns:1fr 1fr;gap:2px}
-.focus-image img{display:block;width:100%;height:100%;min-height:0;max-height:175px;object-fit:cover;object-position:50% 50%}
-.focus-image.double-sample img{object-fit:cover;object-position:center 58%}
+.focus-item{min-width:0;display:grid;grid-template-columns:minmax(205px,42%) minmax(0,1fr);align-items:stretch;border:1px solid var(--color-border);border-top:3px solid var(--color-primary);background:#fff}
+
 .focus-content{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:13px 15px}
-.focus-type{font-size:11px;color:#486f5d;font-weight:700;margin-bottom:5px;line-height:1.3}
+.focus-type{font-size:11px;color:var(--color-primary);font-weight:700;margin-bottom:5px;line-height:1.3}
 .focus-content h3{margin:0 0 7px;font-size:clamp(19px,1.45vw,24px);line-height:1.25;color:var(--color-primary-dark)}
 .focus-content p,.other-list p,.requirements p{margin:0;color:var(--color-text-soft);line-height:1.55;font-size:14px}
 .focus-content .spec{margin-top:7px;font-size:13px}
@@ -70,20 +70,18 @@ const separator=en?', ':'、';
 .catalogue-links{margin-top:12px}.catalogue-links .btn{min-height:40px;padding:8px 13px}.catalogue-links a,.row-links a{font-size:13px;font-weight:700}
 .other-group{margin-top:18px}.other-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;border-top:1px solid var(--color-border)}
 .other-list li{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:3px;padding:10px 3px 6px;border-bottom:1px solid var(--color-border)}
-.other-info{display:flex;align-items:center;gap:10px;min-height:38px}.other-info>div{min-width:0}.other-photo{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border:1px solid var(--color-border)}
+.other-info{display:flex;align-items:center;gap:10px;min-height:38px}.other-info>div{min-width:0}.other-photo{position:relative;overflow:hidden;width:64px;height:64px;flex:0 0 64px;border:1px solid var(--color-border)}
 .other-list h3{font-size:15px;font-weight:700;line-height:1.3;margin:0 0 4px}.other-list p{font-size:13px;line-height:1.45}.row-links{gap:16px}.row-links a{display:inline-flex;min-height:28px;align-items:center}.row-links a:last-child{color:var(--color-primary)}
 .focus-item,.other-list li,.other-group{scroll-margin-top:110px}.focus-item:target,.other-list li:target{outline:2px solid var(--color-primary);outline-offset:2px}
 .gallery-expand{margin-top:24px;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);padding:14px 0}
 .gallery-expand summary{cursor:pointer;font-weight:700;color:var(--color-primary-dark);min-height:32px}
 .requirements{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px;padding:18px;background:var(--color-surface-alt);border-left:3px solid var(--color-primary)}
 .requirements h2{margin-bottom:6px}.requirements p{font-size:14px}
-@media(min-width:1600px){.focus-item{grid-template-columns:34% 1fr}.focus-image img{max-height:205px}.focus-content{padding:19px 20px}.other-list{column-gap:32px}}
-@media(max-width:1000px){.focus-grid{grid-template-columns:1fr}.focus-item{grid-template-columns:30% 1fr}.other-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.catalogue-header{padding:16px 0}.catalogue-header h1{font-size:30px}.catalogue-header .page-header-sub{font-size:14px}.catalogue-body{padding-top:17px}.line-heading h2{font-size:22px}.line-heading a,.line-heading span{font-size:12px}.focus-grid{gap:12px}.focus-item{grid-template-columns:100px minmax(0,1fr);align-items:stretch}.focus-image{min-height:165px;display:flex;flex-direction:column;gap:2px}.focus-image img{flex:0 0 auto;min-height:0;max-height:none;height:100px;width:100%;object-fit:cover}.focus-image{justify-content:center;background:#fff}.focus-image.double-sample img{height:90px;max-height:90px;flex:none;min-height:0}.focus-content{padding:11px 10px}.focus-type{font-size:10px}.focus-content h3{font-size:17px}.focus-content p{font-size:13px}.focus-content .spec{font-size:12px;line-height:1.5;margin-top:5px}.catalogue-links{margin-top:8px;gap:8px}.catalogue-links .btn{font-size:12px;min-height:40px;padding:7px 10px}.catalogue-links>a:not(.btn){font-size:12px;min-height:40px;display:flex;align-items:center}.other-group{margin-top:18px}.other-list{grid-template-columns:1fr;gap:0}.other-list li{flex-direction:row;align-items:center;padding:12px 0;gap:6px}.other-info{flex:1}.other-list h3{font-size:14px}.other-list p{font-size:12px}.row-links{gap:0;flex-direction:column;align-items:flex-end;white-space:nowrap}.row-links a{font-size:12px;min-height:32px}.other-photo{width:45px;height:45px;flex-basis:45px}.requirements{flex-wrap:wrap}.requirements .btn{min-height:44px}}
-@media(min-width:641px){
-.focus-item .focus-image{position:relative;border-radius:0;min-height:160px}
-.focus-item .focus-image img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
-.focus-item .focus-image.double-sample img{width:50%;inset:0 auto 0 0}
-.focus-item .focus-image.double-sample img+img{left:50%;border-left:1px solid #fff}
-}
+@media(min-width:1600px){.focus-item{grid-template-columns:34% 1fr}.focus-content{padding:19px 20px}.other-list{column-gap:32px}}
+@media(max-width:1000px){.focus-grid{grid-template-columns:1fr}.focus-item{grid-template-columns:minmax(210px,36%) 1fr}.other-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.catalogue-header{padding:16px 0}.catalogue-header h1{font-size:30px}.catalogue-header .page-header-sub{font-size:14px}.catalogue-body{padding-top:17px}.line-heading h2{font-size:22px}.line-heading a,.line-heading span{font-size:12px}.focus-grid{gap:12px}.focus-item{grid-template-columns:1fr;align-items:stretch}.focus-content{padding:11px 10px}.focus-type{font-size:10px}.focus-content h3{font-size:17px}.focus-content p{font-size:13px}.focus-content .spec{font-size:12px;line-height:1.5;margin-top:5px}.catalogue-links{margin-top:8px;gap:8px}.catalogue-links .btn{font-size:12px;min-height:40px;padding:7px 10px}.catalogue-links>a:not(.btn){font-size:12px;min-height:40px;display:flex;align-items:center}.other-group{margin-top:18px}.other-list{grid-template-columns:1fr;gap:0}.other-list li{flex-direction:row;align-items:center;padding:12px 0;gap:6px}.other-info{flex:1}.other-list h3{font-size:14px}.other-list p{font-size:12px}.row-links{gap:0;flex-direction:column;align-items:flex-end;white-space:nowrap}.row-links a{font-size:12px;min-height:32px}.other-photo{width:45px;height:45px;flex-basis:45px}.requirements{flex-wrap:wrap}.requirements .btn{min-height:44px}}
+.other-photo img {width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.other-photo small {position:absolute;bottom:2px;right:2px;color:white;background:#071831c9;padding:0 3px;font-size:10px;border-radius:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.other-photo:hover img{transform:scale(1.2)}}
+@media(min-width:641px){.focus-item{min-height:255px}}
 </style>

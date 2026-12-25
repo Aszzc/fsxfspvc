@@ -1,21 +1,22 @@
 ---
+import ProductMedia from './ProductMedia.astro';
 interface Props { locale: 'en' | 'zh' }
 const en=Astro.props.locale==='en';
 const prefix=en?'':'/zh-cn';
 const options=[
- {slug:'transparent',image:'pellets-clear.jpg',alt:en?'Clear PVC pellet sample':'透明 PVC 颗粒实样',title:en?'Transparent flexible PVC':'透明柔性 PVC 料',desc:en?'Share the finished product, clear or golden tint, target hardness and a reference sample or wall thickness.':'提供成品用途、无色或金黄透明要求、目标硬度，以及样件或壁厚。'},
- {slug:'modified',image:'corrugated-tube-gray.jpg',alt:en?'Corrugated tubing application sample':'波纹管应用样件',title:en?'Corrugated tubing compound':'波纹管用改性 PVC 料',desc:en?'Share the all-PVC tubing construction, outside diameter, wall thickness and compression or bending requirements.':'提供全塑 PVC 波纹管的结构、外径、壁厚及抗压或弯曲要求。'}
+ {slug:'transparent',title:en?'Transparent flexible PVC':'透明柔性 PVC 料',desc:en?'Share the finished product, clear or golden tint, target hardness and a reference sample or wall thickness.':'提供成品用途、无色或金黄透明要求、目标硬度，以及样件或壁厚。'},
+ {slug:'modified',title:en?'Corrugated tubing compound':'波纹管用改性 PVC 料',desc:en?'Share the all-PVC tubing construction, outside diameter, wall thickness and compression or bending requirements.':'提供全塑 PVC 波纹管的结构、外径、壁厚及抗压或弯曲要求。'}
 ];
 ---
 <section class="contact-focus" aria-label={en?'Request a compound by application':'按用途提交用料需求'}>
  <div class="container">
   <h2>{en?'Tell us what you make':'按成品用途提交需求'}</h2>
   <div class="route-grid">
-   {options.map(p=><article class="route"><img src={'/images/products/'+p.image} alt={p.alt} width="180" height="150" decoding="async"/><div class="route-copy"><h3>{p.title}</h3><p>{p.desc}</p><a class="btn btn-primary" href={prefix+'/tools/inquiry/?product='+p.slug}>{en?'Specify requirements →':'填写用料需求 →'}</a></div></article>)}
+   {options.map(p=><article class="route"><ProductMedia slug={p.slug} en={en} layout="thumb" /><div class="route-copy"><h3>{p.title}</h3><p>{p.desc}</p><a class="btn btn-primary" href={prefix+'/tools/inquiry/?product='+p.slug}>{en?'Specify requirements →':'填写用料需求 →'}</a></div></article>)}
   </div>
   <div class="other-route"><div><strong>{en?'Cable and other PVC applications':'线缆及其他 PVC 用途'}</strong><p>{en?'For wire and cable, include conductor size, insulation or sheath thickness, processing conditions and target standards.':'线缆用途可提供导体截面、绝缘或护套厚度、加工条件和适用标准。'}</p></div><a href={prefix+'/tools/inquiry/'}>{en?'Other inquiries →':'其他询价 →'}</a></div>
  </div>
 </section>
 <style>
-.contact-focus{padding:26px 0 24px;background:#fff}.contact-focus h2{font-size:24px;color:var(--color-primary-dark);margin:0 0 14px;line-height:1.25}.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.route{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;background:#f8faf8;border:1px solid var(--color-border);border-radius:9px;padding:14px;min-width:0}.route img{width:100%;height:auto;aspect-ratio:1.15;object-fit:contain;border-radius:5px;background:white;display:block}.route h3{font-size:19px;line-height:1.3;color:var(--color-primary-dark);margin:0 0 8px}.route p,.other-route p{font-size:14px;line-height:1.55;color:var(--color-text-soft);margin:0 0 10px}.route .btn{font-size:13px;white-space:normal;padding:9px 12px}.other-route{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0 0}.other-route strong{color:var(--color-primary-dark);font-size:14px}.other-route p{margin:3px 0 0}.other-route a{font-weight:700;color:var(--color-primary);flex-shrink:0;font-size:14px}@media(max-width:860px){.route-grid{grid-template-columns:1fr}}@media(max-width:480px){.contact-focus{padding:18px 0}.contact-focus h2{font-size:21px}.route{grid-template-columns:88px minmax(0,1fr);padding:10px;gap:12px;align-items:start}.route h3{font-size:17px}.route p,.other-route p{font-size:13px}.route .btn{font-size:12px;padding:8px 10px}.other-route{align-items:flex-start;flex-direction:column;gap:6px}}
+.contact-focus{padding:26px 0 24px;background:#fff}.contact-focus h2{font-size:24px;color:var(--color-primary-dark);margin:0 0 14px;line-height:1.25}.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.route{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;background:#f6f9fc;border:1px solid var(--color-border);border-radius:9px;padding:14px;min-width:0}.route h3{font-size:19px;line-height:1.3;color:var(--color-primary-dark);margin:0 0 8px}.route p,.other-route p{font-size:14px;line-height:1.55;color:var(--color-text-soft);margin:0 0 10px}.route .btn{font-size:13px;white-space:normal;padding:9px 12px}.other-route{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0 0}.other-route strong{color:var(--color-primary-dark);font-size:14px}.other-route p{margin:3px 0 0}.other-route a{font-weight:700;color:var(--color-primary);flex-shrink:0;font-size:14px}@media(max-width:860px){.route-grid{grid-template-columns:1fr}}@media(max-width:480px){.contact-focus{padding:18px 0}.contact-focus h2{font-size:21px}.route{grid-template-columns:88px minmax(0,1fr);padding:10px;gap:12px;align-items:start}.route h3{font-size:17px}.route p,.other-route p{font-size:13px}.route .btn{font-size:12px;padding:8px 10px}.other-route{align-items:flex-start;flex-direction:column;gap:6px}}
 </style>

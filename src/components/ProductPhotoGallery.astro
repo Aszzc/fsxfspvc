@@ -47,7 +47,9 @@ const samples = [
   <div class="photo-grid pellet-grid">
     {pellets.map(([file, zh, en]) => (
       <figure>
-        <img src={`/images/products/${file}`} alt={isEn ? en : zh} loading="lazy" decoding="async" />
+        <a class="xfs-photo-button" href={'/images/products/'+file} data-photo={(isEn ? en : zh)+(isEn?' · Sample photo':' · 实拍')} aria-label={(isEn?'Enlarge ':'放大查看')+(isEn ? en : zh)}>
+          <img src={`/images/products/${file}`} alt={isEn ? en : zh} loading="lazy" decoding="async" />
+        </a>
         <figcaption>{isEn ? en : zh}</figcaption>
       </figure>
     ))}
@@ -57,7 +59,9 @@ const samples = [
   <div class="photo-grid sample-grid">
     {samples.map(([file, zh, en]) => (
       <figure>
-        <img src={`/images/products/${file}`} alt={isEn ? en : zh} loading="lazy" decoding="async" />
+        <a class="xfs-photo-button" href={'/images/products/'+file} data-photo={(isEn ? en : zh)+(isEn?' · Sample photo':' · 实拍')} aria-label={(isEn?'Enlarge ':'放大查看')+(isEn ? en : zh)}>
+          <img src={`/images/products/${file}`} alt={isEn ? en : zh} loading="lazy" decoding="async" />
+        </a>
         <figcaption>{isEn ? en : zh}</figcaption>
       </figure>
     ))}

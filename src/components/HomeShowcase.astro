@@ -17,26 +17,30 @@ const more = [
 const steps = en ? ['Formulation','Sample trial','Mixing & pelletizing','Inspection & packing'] : ['配方确认','试料验证','混料造粒','检验包装'];
 ---
 <section class="industrial-hero">
-  <div class="industrial-hero-text">
-    <p class="industrial-kicker">{en ? 'Foshan, China · PVC compound manufacturer' : '广东佛山 · PVC 复配造粒'}</p>
-    <h1>{en ? <>PVC compounds<br />for flexible extrusion</> : <>PVC 材料制造商<br />专注柔性挤出应用</>}</h1>
-    <p class="industrial-intro">{en ? 'Clear PVC compounds and modified materials for all-PVC corrugated tubing. Grades for cable sheaths, electronic wire and plugs are also available.' : '透明 PVC 颗粒、全 PVC 波纹管用改性料，以及电线电缆外皮料、电子料和插头料。根据成品性能与加工条件选料。'}</p>
-    <div class="industrial-actions">
-      <a class="btn" href="#products">{en ? 'View products' : '查看产品'}</a>
-      <a class="industrial-link" href={`${prefix}/manufacturing/`}>{en ? 'Our manufacturing' : '了解生产制造'} →</a>
+  <img class="industrial-hero-visual" src="/images/hero-materials-concept.webp" alt={en ? 'Concept illustration of flexible PVC pellets and corrugated conduit' : '柔性PVC颗粒与波纹管应用概念示意'} fetchpriority="high" width="1672" height="941" />
+  <div class="container industrial-hero-inner">
+    <div class="industrial-hero-text">
+      <p class="industrial-kicker">{en ? 'XIANGFA SHUN · PVC COMPOUNDING' : '湘发顺塑料 · PVC 复配造粒'}</p>
+      <h1>{en ? <>Flexible PVC.<br />Made for your application.</> : <>柔性 PVC 材料<br />从应用出发</>}</h1>
+      <p class="industrial-intro">{en ? 'Transparent PVC compounds and modified materials for all-PVC corrugated tubing. Factory-direct material selection for flexible extrusion.' : '透明 PVC 颗粒与全 PVC 波纹管改性料，面向柔性挤出工艺的材料选型与生产。'}</p>
+      <div class="industrial-actions">
+        <a class="hero-primary" href="#products">{en ? 'Explore materials' : '探索材料'} <span aria-hidden="true">→</span></a>
+        <a class="hero-secondary" href={`${prefix}/tools/inquiry/`}>{en ? 'Talk to our team' : '技术询价'} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-proof"><span>RoHS 2.0</span><span>REACH</span><span>{en ? '21 phthalates' : '邻苯21P'}</span><small>{en ? 'Formulation options' : '配方选型要求'}</small></div>
     </div>
   </div>
-  <img class="industrial-hero-photo" src="/images/factory-pelletizing-workshop.jpg" alt={en ? 'Xiangfa Shun pelletizing workshop' : '湘发顺造粒生产车间实拍'} fetchpriority="high" width="1319" height="742" />
+  <small class="hero-caption">{en ? 'Material application illustration' : '材料应用概念示意'}</small>
+  <a class="hero-scroll" href="#products" aria-label={en ? 'Browse products' : '浏览产品'}><span></span>{en ? 'EXPLORE' : '向下探索'}</a>
 </section>
 <section class="industrial-standards" aria-label={en ? 'Environmental formulations' : '环保配方'}>
   <div class="container industrial-standard-row">
-    <span>{en ? 'Formulations for environmental requirements' : '面向环保要求的配方选型'}</span>
-    <strong>RoHS 2.0</strong><strong>REACH</strong><strong>{en ? '21 phthalates' : '邻苯21P'}</strong>
+    <span>{en ? 'FOSHAN · GUANGDONG, CHINA' : '中国 · 广东佛山'}</span><strong>{en ? 'Factory-direct formulation and extrusion pelletizing' : '自有配方、混料与挤出造粒'}</strong>
     <a class="industrial-link" href={`${prefix}/tools/inquiry/`}>{en ? 'Technical inquiries' : '技术资料咨询'} →</a>
   </div>
 </section>
 <section class="container industrial-section" id="products">
-  <div class="industrial-heading"><h2>{en ? 'Main products' : '重点产品'}</h2><a class="industrial-link" href={`${prefix}/products/`}>{en ? 'All products' : '全部产品'} →</a></div>
+  <div class="industrial-heading"><div><p class="section-eyebrow">01  /  {en ? 'MATERIALS' : '产品材料'}</p><h2>{en ? 'Materials that fit the application' : '为不同成品选择合适材料'}</h2><p class="section-deck">{en ? 'Two focus lines, plus wire and cable compounds.' : '重点透明料、波纹管用料，兼顾电线电缆与插头配方。'}</p></div><a class="industrial-link" href={`${prefix}/products/`}>{en ? 'All products' : '全部产品'} →</a></div>
   <div class="industrial-focus">
     <article class="industrial-feature">
       <a class="industrial-feature-photos" href={`${prefix}/products/transparent/`} aria-label={en ? 'Transparent PVC compounds' : '透明 PVC 颗粒'}>
@@ -50,8 +54,9 @@ const steps = en ? ['Formulation','Sample trial','Mixing & pelletizing','Inspect
       </div>
     </article>
     <article class="industrial-feature">
-      <a class="industrial-feature-photos single" href={`${prefix}/products/modified/`} aria-label={en ? 'Corrugated tubing compound' : '波纹管改性料'}>
+      <a class="industrial-feature-photos" href={`${prefix}/products/modified/`} aria-label={en ? 'Corrugated tubing compound' : '波纹管改性料'}>
         <img src="/images/products/corrugated-tube-gray.jpg" alt={en ? 'Gray corrugated PVC tubing application sample' : '灰色 PVC 波纹管成品样品'} width="1706" height="1279" loading="lazy" />
+        <img src="/images/products/corrugated-tube-white.jpg" alt={en ? 'Light-colored corrugated PVC tubing sample' : '浅色 PVC 波纹管成品样品'} width="1706" height="1279" loading="lazy" />
       </a>
       <div class="industrial-feature-body">
         <h3>{en ? 'Corrugated tubing compound' : '波纹管改性料'}</h3>
@@ -70,9 +75,9 @@ const steps = en ? ['Formulation','Sample trial','Mixing & pelletizing','Inspect
 </section>
 <section class="industrial-production">
   <div class="container industrial-production-grid">
-    <img src="/images/factory-exterior-road.jpg" alt={en ? 'Xiangfa Shun factory site' : '湘发顺厂区实拍'} loading="lazy" width="1279" height="1706" />
+    <img src="/images/factory-pelletizing-workshop.jpg" alt={en ? 'Actual Xiangfa Shun pelletizing workshop' : '湘发顺造粒生产车间实拍'} loading="lazy" width="1319" height="742" />
     <div>
-      <p class="industrial-kicker">{en ? 'Manufacturing' : '生产制造'}</p>
+      <p class="section-eyebrow">02  /  {en ? 'MANUFACTURING' : '生产制造'}</p>
       <h2>{en ? 'From formulation to finished pellets' : '从配方到成品颗粒'}</h2>
       <p>{en ? 'PVC formulation, mixing and extrusion pelletizing in Foshan. Validate samples against the application and agree on acceptance and delivery requirements.' : '在佛山进行 PVC 配方、混料和挤出造粒。按目标应用开展试料，确认成品验收指标及交付要求。'}</p>
       <div class="industrial-steps">{steps.map((s,i) => <div><strong>0{i+1}</strong>{s}</div>)}</div>
@@ -85,41 +90,52 @@ const steps = en ? ['Formulation','Sample trial','Mixing & pelletizing','Inspect
   <a class="btn" href={`${prefix}/tools/inquiry/`}>{en ? 'Request a quote' : '填写询价信息'} →</a>
 </section>
 <style>
-.industrial-hero{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:stretch;background:#f2f4f2}
-.industrial-hero-text{align-self:center;padding:clamp(38px,4vw,66px) clamp(26px,3vw,55px) clamp(38px,4vw,66px) max(var(--container-pad),calc((100vw - var(--container-max))/2 + var(--container-pad)))}
-.industrial-kicker{font-size:15px;font-weight:700;color:var(--color-primary);margin:0 0 14px;letter-spacing:.015em}
-.industrial-hero h1{font-size:clamp(34px,3.7vw,54px);line-height:1.23;letter-spacing:-.02em;color:#202823;margin:0 0 22px;text-wrap:initial}
-.industrial-intro{font-size:17px;line-height:1.8;color:#626c67;max-width:600px;margin-bottom:23px}
-.industrial-hero-photo{width:100%;height:100%;min-height:420px;max-height:620px;object-fit:cover;object-position:center}
-.industrial-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.industrial-link{display:inline-block;font-size:14px;font-weight:700;color:var(--color-primary);text-decoration:none;border-bottom:1px solid transparent}
-.industrial-link:hover,.industrial-link:focus-visible{color:var(--color-primary-dark);border-bottom-color:currentColor}
-.industrial-standards{background:#fff;border-block:1px solid var(--color-border)}
-.industrial-standard-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:15px}
-.industrial-standard-row>span{color:var(--color-text-soft);font-size:14px}.industrial-standard-row>strong{color:var(--color-primary);font-size:20px;white-space:nowrap}
-.industrial-section{padding-block:44px;scroll-margin-top:145px}
-.industrial-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px}
-.industrial-section h2,.industrial-production h2,.industrial-cta h2{font-size:clamp(26px,2.5vw,34px);margin:0;line-height:1.25;color:#202823}
-.industrial-focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-.industrial-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:260px;border:1px solid var(--color-border);align-items:stretch}
-.industrial-feature-photos{display:grid;grid-template-columns:1fr 1fr;position:relative;min-width:0;overflow:hidden}
-.industrial-feature-photos.single{grid-template-columns:1fr}
-.industrial-feature-photos img{width:100%;height:100%;min-width:0;min-height:250px;object-fit:cover}
-.industrial-feature-body{display:flex;flex-direction:column;align-items:flex-start;padding:27px 22px;min-width:0}
-.industrial-feature h3{font-size:clamp(20px,1.65vw,25px);margin:0 0 12px;color:#202823;line-height:1.3;text-wrap:initial}
-.industrial-feature p{font-size:14px;color:var(--color-text-soft);margin:0 0 18px;line-height:1.8}
-.industrial-feature-body .industrial-link{margin-top:auto}
-.industrial-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;border-block:1px solid var(--color-border)}
-.industrial-item{display:grid;grid-template-columns:95px 1fr;align-items:center;gap:16px;padding:16px 20px;border-right:1px solid var(--color-border);min-width:0;color:var(--color-text)}
-.industrial-item:first-child{padding-left:0}.industrial-item:last-child{border-right:0;padding-right:0}.industrial-item img{width:95px;height:96px;object-fit:cover}.industrial-item h3{font-size:19px;margin:0 0 7px;line-height:1.3;color:var(--color-text);text-wrap:initial}.industrial-item h3 span{color:var(--color-primary)}.industrial-item p{color:var(--color-text-soft);font-size:13px;margin:0}
-.industrial-item:hover h3{color:var(--color-primary)}.industrial-extra{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;color:var(--color-text-soft);font-size:14px;padding-top:18px}.industrial-extra a{font-weight:600}
-.industrial-production{padding:36px 0;background:#f2f4f2;border-block:1px solid var(--color-border)}
-.industrial-production-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:42px;align-items:center}
-.industrial-production-grid>img{width:100%;height:300px;object-fit:cover;object-position:50% 35%}
-.industrial-production-grid h2{margin-bottom:14px}.industrial-production-grid p:not(.industrial-kicker){color:var(--color-text-soft);font-size:15px;line-height:1.8}
-.industrial-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.industrial-steps>div{border-top:2px solid var(--color-primary);padding-top:8px;color:var(--color-text);font-weight:700;font-size:14px;line-height:1.5}.industrial-steps strong{display:block;color:var(--color-primary);font-size:12px;margin-bottom:4px}
-.industrial-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:30px}.industrial-cta p{color:var(--color-text-soft);margin:8px 0 0;font-size:15px}
-@media(max-width:980px){.industrial-hero-text{padding:32px var(--container-pad)}.industrial-hero h1{font-size:40px}.industrial-hero-photo{min-height:365px}.industrial-focus{gap:16px}.industrial-feature-body{padding:18px 15px}.industrial-feature-photos img{min-height:220px}.industrial-item{padding:14px;gap:11px;grid-template-columns:72px 1fr}.industrial-item img{width:72px;height:76px}.industrial-item h3{font-size:16px}.industrial-production-grid{gap:24px}}
-@media(max-width:720px){.industrial-hero{grid-template-columns:1fr}.industrial-hero-text{padding:27px var(--container-pad) 24px}.industrial-hero h1{font-size:33px;line-height:1.27;margin-bottom:15px}.industrial-intro{font-size:14px;line-height:1.7;margin-bottom:18px}.industrial-kicker{font-size:13px;margin-bottom:9px}.industrial-actions{gap:18px}.industrial-hero-photo{min-height:0;height:clamp(195px,55vw,310px);object-position:center}.industrial-standard-row{flex-wrap:wrap;gap:10px 8px;padding-block:14px}.industrial-standard-row>span{width:100%;font-size:13px}.industrial-standard-row>strong{font-size:16px}.industrial-standard-row>.industrial-link{font-size:12px}.industrial-section{padding-block:28px;scroll-margin-top:150px}.industrial-heading{margin-bottom:15px}.industrial-focus{grid-template-columns:1fr;gap:14px}.industrial-feature{grid-template-columns:43% minmax(0,57%);min-height:175px}.industrial-feature-photos img{min-height:175px}.industrial-feature-body{padding:13px 12px}.industrial-feature h3{font-size:19px;margin-bottom:7px}.industrial-feature p{font-size:13px;line-height:1.65;margin-bottom:10px}.industrial-secondary{grid-template-columns:1fr;margin-top:18px}.industrial-item,.industrial-item:first-child,.industrial-item:last-child{padding:10px 0;grid-template-columns:74px 1fr;border-right:0;gap:13px}.industrial-item:not(:last-child){border-bottom:1px solid var(--color-border)}.industrial-item img{width:74px;height:70px}.industrial-item h3{font-size:18px}.industrial-extra{gap:8px 12px;font-size:13px}.industrial-production{padding-block:25px}.industrial-production-grid{grid-template-columns:1fr;gap:20px}.industrial-production-grid>img{height:190px}.industrial-steps{grid-template-columns:repeat(2,1fr);gap:10px 15px;margin:15px 0}.industrial-cta{padding-block:24px;align-items:stretch;flex-direction:column;gap:15px}.industrial-cta .btn{width:100%}}
-@media(max-width:355px){.industrial-hero h1{font-size:29px}.industrial-feature{grid-template-columns:40% 60%}.industrial-feature h3{font-size:17px}.industrial-standard-row>.industrial-link{width:100%}}
+.industrial-hero{position:relative;isolation:isolate;min-height:clamp(570px,47vw,740px);display:flex;align-items:center;overflow:hidden;background:#142b22;color:white}
+.industrial-hero-visual{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;z-index:-2}
+.industrial-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,29,22,.93) 0%,rgba(12,29,22,.76) 33%,rgba(12,29,22,.20) 61%,rgba(12,29,22,0) 80%);z-index:-1}
+.industrial-hero-inner{width:100%;padding-block:70px 110px}
+.industrial-hero-text{max-width:665px}
+.industrial-kicker{margin:0 0 24px;color:#c0d6c6;font-size:13px;font-weight:700;letter-spacing:.19em}
+.industrial-hero h1{font-size:clamp(42px,4.8vw,76px);letter-spacing:-.035em;line-height:1.14;color:#fff;margin:0 0 26px;font-weight:750;text-wrap:initial}
+.industrial-intro{color:#e5ece7;font-size:clamp(16px,1.4vw,20px);line-height:1.75;max-width:505px;margin:0 0 30px}
+.industrial-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-primary,.hero-secondary{display:inline-flex;gap:28px;align-items:center;justify-content:space-between;min-height:50px;padding:13px 23px;font-size:15px;font-weight:700;text-decoration:none;border:1px solid #e9eee8;transition:background .2s,color .2s}
+.hero-primary{color:#193a2d;background:#f2f4ee}.hero-primary:hover{background:#dddcc7;color:#193a2d}
+.hero-secondary{color:#fff;background:rgba(15,35,27,.28);border-color:rgba(255,255,255,.62)}.hero-secondary:hover{background:#fff;color:#193a2d}
+.hero-proof{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin-top:40px;color:#fff}
+.hero-proof>span{padding:0 16px;border-right:1px solid rgba(255,255,255,.35);font-size:16px;font-weight:650}.hero-proof>span:first-child{padding-left:0}.hero-proof>small{color:#c5d7cb;font-size:11px;margin-left:12px}
+.hero-caption{position:absolute;right:30px;bottom:20px;color:#d1ddd4;background:rgba(13,30,21,.5);padding:3px 8px;font-size:11px}
+.hero-scroll{position:absolute;left:max(var(--container-pad),calc((100vw - var(--container-max))/2 + var(--container-pad)));bottom:25px;display:flex;gap:10px;align-items:center;color:#d4e2da;font-size:11px;letter-spacing:.11em}.hero-scroll span{width:1px;height:35px;background:#99b1a2;display:block}
+.industrial-link{display:inline-block;font-size:14px;font-weight:700;color:var(--color-primary);text-decoration:none;border-bottom:1px solid transparent}.industrial-link:hover,.industrial-link:focus-visible{border-bottom-color:currentColor}
+.industrial-standards{background:#eaf0ea;border-bottom:1px solid #d8e3da}
+.industrial-standard-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:19px}
+.industrial-standard-row>span{color:#587366;font-size:12px;font-weight:700;letter-spacing:.09em}.industrial-standard-row>strong{color:#224a38;font-size:17px}
+.industrial-section{padding-block:78px;scroll-margin-top:145px}
+.industrial-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.section-eyebrow{margin:0 0 13px;color:var(--color-primary);font-size:13px;font-weight:700;letter-spacing:.12em}
+.industrial-section h2,.industrial-production h2,.industrial-cta h2{font-size:clamp(30px,3.2vw,45px);margin:0;line-height:1.22;letter-spacing:-.03em;color:#192e24}
+.section-deck{font-size:16px;color:var(--color-text-soft);margin:12px 0 0}
+.industrial-focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.industrial-feature{display:flex;flex-direction:column;min-width:0;align-items:stretch}
+.industrial-feature-photos{display:grid;grid-template-columns:1fr 1fr;position:relative;min-width:0;overflow:hidden;background:#e6e7e3}
+.industrial-feature-photos img{width:100%;height:clamp(250px,24vw,340px);object-fit:cover;transition:transform .35s ease}
+.industrial-feature-photos:hover img{transform:scale(1.035)}
+.industrial-feature-body{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 22px;padding:23px 0 30px;min-width:0;border-bottom:2px solid #1a5745}
+.industrial-feature h3{font-size:clamp(23px,2.1vw,30px);margin:0;color:#192e24;line-height:1.27;grid-column:1/-1;text-wrap:initial}
+.industrial-feature p{font-size:15px;color:var(--color-text-soft);margin:0;line-height:1.8}
+.industrial-feature-body .industrial-link{white-space:nowrap;padding-bottom:2px}
+.industrial-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-block:1px solid #d9e2dd}
+.industrial-item{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:18px;padding:21px 22px;border-right:1px solid #d9e2dd;min-width:0;color:var(--color-text)}.industrial-item:first-child{padding-left:0}.industrial-item:last-child{border-right:0;padding-right:0}
+.industrial-item img{width:80px;height:80px;object-fit:cover}.industrial-item h3{font-size:17px;margin:0 0 6px;line-height:1.35;color:#192e24;text-wrap:initial}.industrial-item h3 span{color:var(--color-primary)}.industrial-item p{color:var(--color-text-soft);font-size:13px;margin:0}.industrial-item:hover h3{color:var(--color-primary)}
+.industrial-extra{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;color:var(--color-text-soft);font-size:14px;padding-top:22px}.industrial-extra a{font-weight:600}
+.industrial-production{padding:66px 0;background:#eff3ef;border-block:1px solid #d9e2dd}
+.industrial-production-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:55px;align-items:center}
+.industrial-production-grid>img{width:100%;height:360px;object-fit:cover;object-position:50% 40%}
+.industrial-production-grid h2{margin-bottom:18px}.industrial-production-grid p:not(.section-eyebrow){color:var(--color-text-soft);font-size:15px;line-height:1.8}
+.industrial-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0}.industrial-steps>div{border-top:1px solid #2f6a53;padding-top:10px;color:var(--color-text);font-weight:700;font-size:14px;line-height:1.5}.industrial-steps strong{display:block;color:var(--color-primary);font-size:12px;margin-bottom:4px}
+.industrial-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:44px}.industrial-cta h2{font-size:clamp(24px,3vw,34px)}.industrial-cta p{color:var(--color-text-soft);margin:8px 0 0;font-size:15px}
+@media(max-width:1000px){.industrial-hero-text{max-width:570px}.industrial-hero h1{font-size:clamp(40px,5vw,54px)}.industrial-hero-visual{object-position:65% 50%}.industrial-feature-body{grid-template-columns:1fr}.industrial-feature-body .industrial-link{margin-top:8px}.industrial-item{padding:14px;gap:13px;grid-template-columns:65px 1fr}.industrial-item img{width:65px;height:65px}.industrial-production-grid{gap:27px}}
+@media(max-width:720px){.industrial-hero{min-height:650px;align-items:stretch}.industrial-hero-visual{height:57%;top:auto;bottom:0;object-position:right 51%}.industrial-hero::after{background:linear-gradient(180deg,#142b22 0%,#142b22 39%,rgba(20,43,34,.80) 49%,rgba(20,43,34,0) 70%)}.industrial-hero-inner{padding-block:38px 260px}.industrial-kicker{font-size:11px;margin-bottom:15px;letter-spacing:.12em}.industrial-hero h1{font-size:clamp(35px,8.5vw,46px);line-height:1.16;margin-bottom:18px}.industrial-intro{font-size:14px;line-height:1.7;margin-bottom:20px;max-width:100%}.hero-primary,.hero-secondary{gap:13px;padding:11px 14px;min-height:44px;font-size:13px}.hero-proof{margin-top:22px;gap:8px 0}.hero-proof>span{font-size:13px;padding-inline:10px}.hero-proof>small{font-size:10px;margin-left:10px}.hero-caption{right:12px;bottom:12px;font-size:10px}.hero-scroll{display:none}.industrial-standard-row{flex-wrap:wrap;gap:8px;padding-block:15px}.industrial-standard-row>span{width:100%;font-size:11px}.industrial-standard-row>strong{font-size:14px}.industrial-standard-row>.industrial-link{font-size:12px}.industrial-section{padding-block:38px;scroll-margin-top:110px}.industrial-heading{align-items:flex-start;gap:10px;margin-bottom:22px}.industrial-heading h2{font-size:27px}.industrial-heading .industrial-link{white-space:nowrap;font-size:12px}.section-eyebrow{font-size:11px;margin-bottom:8px}.section-deck{font-size:13px;margin-top:9px}.industrial-focus{grid-template-columns:1fr;gap:28px}.industrial-feature-photos img{height:clamp(175px,54vw,260px)}.industrial-feature-body{gap:8px;padding:16px 0 18px}.industrial-feature h3{font-size:23px}.industrial-feature p{font-size:14px;line-height:1.7}.industrial-secondary{grid-template-columns:1fr;margin-top:28px}.industrial-item,.industrial-item:first-child,.industrial-item:last-child{padding:12px 0;grid-template-columns:70px 1fr;border-right:0;gap:13px}.industrial-item:not(:last-child){border-bottom:1px solid #d9e2dd}.industrial-item img{width:70px;height:70px}.industrial-item h3{font-size:18px}.industrial-extra{gap:8px 12px;font-size:13px}.industrial-production{padding-block:32px}.industrial-production-grid{grid-template-columns:1fr;gap:22px}.industrial-production-grid>img{height:225px}.industrial-steps{grid-template-columns:repeat(2,1fr);gap:10px 15px;margin:15px 0}.industrial-cta{padding-block:30px;align-items:stretch;flex-direction:column;gap:15px}.industrial-cta .btn{width:100%}}
+@media(max-width:360px){.industrial-hero h1{font-size:32px}.industrial-hero{min-height:680px}.hero-proof>small{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.industrial-feature-photos img,.hero-primary,.hero-secondary{transition:none}}
 </style>

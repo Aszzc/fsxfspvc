@@ -4,14 +4,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import { siteConfig } from '../../config/site';
 
-const phoneNumber = '13450853338';
-
 const contactMethods = [
   {
     icon: 'phone',
     title: '电话 / 短信',
-    primary: phoneNumber,
-    href: `tel:${phoneNumber}`,
+    primary: siteConfig.phone,
+    href: siteConfig.phoneHref,
     desc: '工作时间内直接拨打电话，技术问题、采购问题都可以直接沟通。',
   },
   {
@@ -42,7 +40,7 @@ const svgIcons: Record<string, string> = {
 ---
 <BaseLayout
   title="联系我们"
-  description="佛山市三水湘发顺塑料有限公司联系方式：电话 13450853338，微信 L13450853338，邮箱 aszzc@dotmail.com。位于广东佛山三水，可电话、微信或邮件沟通。询价需提供使用场景、性能要求、规格用量等信息。"
+  description={`佛山市三水湘发顺塑料有限公司联系方式：电话 ${siteConfig.phone}，微信 ${siteConfig.wechat}，邮箱 ${siteConfig.email}。位于广东佛山三水，可电话、微信或邮件沟通。询价需提供使用场景、性能要求、规格用量等信息。`}
   breadcrumbs={[
     { name: '首页', href: '/zh-cn/' },
     { name: '联系我们', href: '/zh-cn/contact/' },
@@ -55,12 +53,12 @@ const svgIcons: Record<string, string> = {
     mainEntity: {
       '@type': 'LocalBusiness',
       name: '佛山市三水湘发顺塑料有限公司',
-      telephone: '+86-13450853338',
+      telephone: siteConfig.phoneInternational,
       url: 'https://xfspvc.com/',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Yuxi 工业园 A 栋 1 楼',
-    addressRegion: '广东省',
+        streetAddress: siteConfig.streetZh,
+        addressRegion: '广东省',
         addressLocality: '佛山市三水区',
         addressCountry: 'CN',
       },
@@ -122,7 +120,7 @@ const svgIcons: Record<string, string> = {
             </li>
             <li>
               <strong>电话</strong>
-              <span><a href={`tel:${phoneNumber}`}>{phoneNumber}</a></span>
+              <span><a href={siteConfig.phoneHref}>{siteConfig.phone}</a></span>
             </li>
             <li><strong>微信</strong><span>{siteConfig.wechat}</span></li>
             <li><strong>WhatsApp</strong><span><a href={`https://wa.me/${siteConfig.whatsapp.replace('+', '')}`}>+86 177 5126 1024</a></span></li>
@@ -132,7 +130,7 @@ const svgIcons: Record<string, string> = {
             </li>
           </ul>
           <div class="info-cta">
-            <a href={`tel:${phoneNumber}`} class="btn btn-phone btn-lg">📞 立即联系</a>
+            <a href={siteConfig.phoneHref} class="btn btn-phone btn-lg">📞 立即联系</a>
           </div>
         </div>
       </div>

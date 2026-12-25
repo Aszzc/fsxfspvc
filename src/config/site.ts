@@ -1,13 +1,12 @@
+import { contact } from './contact.mjs';
+
 export const siteConfig = {
   url: 'https://xfspvc.com',
-  phone: '13450853338',
-  phoneInternational: '+86-13450853338',
+  ...contact,
   whatsapp: '+8617751261024',
   wechat: 'L13450853338',
   contactName: 'Richard',
   email: 'aszzc@dotmail.com',
-  addressZh: '广东省佛山市三水区 Yuxi 工业园 A 栋 1 楼',
-  addressEn: '1st Floor, Building A, Yuxi Industrial Park, Sanshui District, Foshan, Guangdong, China',
   businessHoursZh: '周一至周六 8:00–18:00',
   businessHoursEn: 'Monday–Saturday, 8:00–18:00 (China Standard Time)',
   companyZh: '佛山市三水湘发顺塑料有限公司',

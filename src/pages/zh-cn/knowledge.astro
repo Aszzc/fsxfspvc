@@ -1,8 +1,7 @@
 ---
+import { siteConfig } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
-
-const phoneNumber = '13450853338';
 
 const guides = [
   {
@@ -302,7 +301,7 @@ const faqs = [
           <h3>还有其他问题？</h3>
           <p>直接电话或微信沟通更高效 · 通常 24 小时内响应</p>
         </div>
-        <a href={`tel:${phoneNumber}`} class="btn btn-phone btn-lg">📞 {phoneNumber}</a>
+        <a href={siteConfig.phoneHref} class="btn btn-phone btn-lg">📞 {siteConfig.phone}</a>
       </div>
     </div>
   </section>

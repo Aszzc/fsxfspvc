@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../config/site';
 import '../styles/global.css';
 import '../styles/motion.css';
 import PhotoViewer from '../components/PhotoViewer.astro';
@@ -50,13 +51,13 @@ const orgLd = {
   name: '佛山市三水湘发顺塑料有限公司',
   alternateName: ['湘发顺塑料', 'Xiangfa Shun Plastic'],
   url: siteUrl,
-  telephone: '+86-13450853338',
+  telephone: siteConfig.phoneInternational,
   email: 'aszzc@dotmail.com',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Yuxi 工业园 A 栋 1 楼',
-    addressRegion: '广东省',
-    addressLocality: '佛山市三水区',
+    streetAddress: isEn ? siteConfig.streetEn : siteConfig.streetZh,
+    addressRegion: isEn ? 'Guangdong' : '广东省',
+    addressLocality: isEn ? 'Sanshui District, Foshan' : '佛山市三水区',
     addressCountry: 'CN',
   },
 };

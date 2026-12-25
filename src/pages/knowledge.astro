@@ -1,8 +1,7 @@
 ---
+import { siteConfig } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
-
-const phoneNumber = '13450853338';
 
 const guides = [
   { id: 'selection', title: 'How to Select PVC Wire & Cable Compound?', summary: 'Consider four dimensions: usage scenario, temperature, flame retardancy, and processing.' },
@@ -200,7 +199,7 @@ const faqs = [
           <h3>More questions?</h3>
           <p>Email your application and target specification for a tailored response.</p>
         </div>
-        <a href={`tel:${phoneNumber}`} class="btn btn-phone btn-lg">📞 {phoneNumber}</a>
+        <a href={siteConfig.phoneHref} class="btn btn-phone btn-lg">📞 {siteConfig.phone}</a>
       </div>
     </div>
   </section>

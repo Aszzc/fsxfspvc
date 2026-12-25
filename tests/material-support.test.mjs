@@ -3,6 +3,15 @@ import test from 'node:test';
 import {answerSupport, KNOWLEDGE} from '../src/lib/material-guide.mjs';
 import {onRequestPost} from '../functions/api/material-guide.js';
 
+test('contact replies give the international phone number and localised factory address', () => {
+  const zh = answerSupport('电话和工厂地址', 'zh').answer;
+  const en = answerSupport('Phone and factory address', 'en').answer;
+  for (const reply of [zh, en]) assert.ok(reply.includes('+86 134 5085 3338'));
+  assert.ok(zh.includes('广东省佛山市三水区裕曦工业园 A 栋 1 楼'));
+  assert.ok(zh.includes('L13450853338'));
+  assert.ok(en.includes('1st Floor, Building A, Yuxi Industrial Park'));
+});
+
 test('local classifier handles applications without explicit product names', () => {
   const samples = [
     ['想生产吸尘器管子','tubing'], ['我想做电缆外层','sheath'], ['表面不反光','matte'],

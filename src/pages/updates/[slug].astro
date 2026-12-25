@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../../config/site';
 import ClearTrialGuide from '../../components/ClearTrialGuide.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { dailyUpdates } from '../../data/updates';
@@ -73,7 +74,7 @@ const { item } = Astro.props;
           <ul>{item.en.inquiryTips.map((tip) => <li>{tip}</li>)}</ul>
         </div>
         <div class="article-cta">
-          <a href="tel:13450853338" class="btn btn-phone btn-lg">Tel 13450853338</a>
+          <a href={siteConfig.phoneHref} class="btn btn-phone btn-lg">Tel {siteConfig.phone}</a>
           <a href="/contact/" class="btn btn-outline">Contact details</a>
         </div>
         </>}

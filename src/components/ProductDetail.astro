@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../config/site';
 interface Props {
   id: string;
   name: string;
@@ -86,9 +87,9 @@ const email = 'aszzc@dotmail.com';
       <h4>{isEn ? 'Include with your inquiry' : '询价需提供'}</h4>
       <ol>{inquiryNeeds.map((u) => <li>{u}</li>)}</ol>
     </div>
-    <a href={isEn ? `mailto:${email}` : `tel:13450853338`} class="btn btn-phone product-cta">
+    <a href={isEn ? `mailto:${email}` : siteConfig.phoneHref} class="btn btn-phone product-cta">
       <span>{isEn ? 'Email inquiry' : '立即咨询'}</span>
-      <span class="cta-phone">{isEn ? email : '13450853338'}</span>
+      <span class="cta-phone">{isEn ? email : siteConfig.phone}</span>
     </a>
   </div>
 </article>

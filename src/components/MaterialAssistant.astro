@@ -136,7 +136,8 @@ const prompts = en
       }
       schedule();
     });
-    document.querySelectorAll('main a,main button,main input,main select,main textarea,footer a').forEach(el => observer.observe(el));
+    // The pellet photo fills the stage. Keep the zoom button and the product links clear.
+    document.querySelectorAll('main a:not(.pigment),main .pigment .zoom,main button,main input,main select,main textarea,footer a').forEach(el => observer.observe(el));
     let frame = 0;
     function schedule() {
       cancelAnimationFrame(frame);
@@ -145,7 +146,7 @@ const prompts = en
         const bottom = innerHeight - (innerWidth <= 720 ? 16 : 26);
         const width = trigger.offsetWidth;
         const boxes = [...nearby].map(el=>el.getBoundingClientRect());
-        const shift = [0,68,136].find(y => !boxes.some(b =>
+        const shift = [0,68,136,204].find(y => !boxes.some(b =>
           b.width && b.left<right && b.right>right-width && b.top<bottom-y && b.bottom>bottom-y-54));
         trigger.style.translate = '0 -'+(shift || 0)+'px';
       });

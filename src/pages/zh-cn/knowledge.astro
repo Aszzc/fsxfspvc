@@ -25,7 +25,7 @@ const guides = [
   },
   {
     id: 'rohs',
-    title: 'ROHS / REACH / NP 是什么？',
+    title: 'RoHS 2.0、REACH 与邻苯检测',
     summary: '出口电线电缆常见的环保与禁用物质要求，决定配方中能否使用某些助剂。',
     icon: '⊕',
   },
@@ -57,8 +57,8 @@ const faqs = [
     a: '主要场景：北方户外布线、农机线缆、冷库 / 制冷设备配线、冬季施工用电线、东北 / 西北地区的工程布线。低温性能受配方与测试方法影响，应先明确目标温度、弯折或冲击测试条件。',
   },
   {
-    q: 'ROHS / REACH / NP 是什么？出口要做什么？',
-    a: 'ROHS 是欧盟有害物质限制指令；REACH 是欧盟化学品注册、评估、授权和限制法规；NP 通常指壬基酚（Nonylphenol）等特定限制物质。出口欧洲、美国、日本的电线电缆通常要求符合这些标准，做 OEM 的客户应在询价时明确目标市场。',
+    q: 'RoHS 2.0、REACH 和邻苯21P 对选料有什么要求？',
+    a: 'RoHS 对适用的电子电气设备限制十项物质，其中包含四项邻苯二甲酸酯。REACH 根据物质、用途、候选清单和附件 XVII 适用条款确定具体要求。邻苯21P 是约定的检测范围，需要与客户确认具体物质清单、限值、方法和报告日期；NP 壬基酚属于另一类用途相关限制。选料前请明确成品用途、目标市场和检测报告要求。',
   },
   {
     q: '采购 PVC 电线电缆料时，起订量一般多少？',
@@ -88,7 +88,7 @@ const faqs = [
 ---
 <BaseLayout
   title="PVC 电线电缆料行业知识"
-  description="PVC 电线电缆料选型、耐温 / 耐寒区别、ROHS / REACH / NP 环保标准、采购常见问题。工厂直说的行业知识，便于电线电缆厂家、电子线材厂、电源插头厂做采购决策。"
+  description="PVC 电线电缆料选型、耐温 / 耐寒区别、RoHS 2.0、REACH、邻苯21P 要求、采购常见问题。工厂直说的行业知识，便于电线电缆厂家、电子线材厂、电源插头厂做采购决策。"
   breadcrumbs={[
     { name: '首页', href: '/zh-cn/' },
     { name: '行业知识', href: '/zh-cn/knowledge/' },
@@ -217,22 +217,21 @@ const faqs = [
       <article class="guide-block" id="rohs">
         <div class="guide-header">
           <span class="guide-no">04</span>
-          <h3>ROHS / REACH / NP 是什么？</h3>
+          <h3>RoHS 2.0、REACH 与邻苯检测</h3>
         </div>
-        <p>出口电线电缆常见的环保与禁用物质要求：</p>
+        <p>选料时先区分法规限制与客户约定的材料检测项目。</p>
         <dl class="def-list">
-          <dt>ROHS</dt>
-          <dd>欧盟有害物质限制指令（2011/65/EU），限制铅、汞、镉、六价铬、PBB、PBDE 等物质在电子电气产品中的使用。</dd>
-
+          <dt>RoHS 2.0（十项物质）</dt>
+          <dd>依据 2011/65/EU 及修订指令 (EU) 2015/863，适用电子电气设备中的均质材料限制铅、汞、镉、六价铬、PBB、PBDE、DEHP、BBP、DBP、DIBP。一般限值为镉 0.01%，其余九项各 0.1%；具体适用范围及豁免以法规为准。</dd>
           <dt>REACH</dt>
-          <dd>欧盟化学品注册、评估、授权和限制法规（EC 1907/2006），对化学品进行全生命周期管理，含高度关注物质（SVHC）清单。</dd>
-
-          <dt>NP（壬基酚）</dt>
-          <dd>壬基酚及壬基酚聚氧乙烯醚，常作为工业表面活性剂使用，部分环保标准对其有限制要求。</dd>
+          <dd>欧盟法规 (EC) No 1907/2006 根据物质、用途及混合物或物品的不同形态规定相应义务；应核对最新高度关注物质候选清单、附件 XVII 限制条款及成品用途。</dd>
+          <dt>邻苯21P 检测</dt>
+          <dd>与客户确认21项物质名称或 CAS 号、各自限值、测试方法及报告日期。21P 是检测范围，不是统一的欧盟法定证书，也不能替代 RoHS 与 REACH。</dd>
+          <dt>NP / NPEO（壬基酚及其聚氧乙烯醚）</dt>
+          <dd>具有独立的用途相关限制，需核对具体物质、产品用途与客户要求。</dd>
         </dl>
-        <div class="notice">
-          出口客户应在询价时明确目标市场（欧盟 / 美国 / 日本等）与具体执行标准，我们按要求调整配方。
-        </div>
+        <div class="notice">选用透明软质 PVC 料或波纹管用改性料时，请提供成品用途、目标市场、限制物质清单及报告要求。我们在报价前按具体配方核对相应资料。</div>
+        <p class="text-sm">官方依据：<a href="https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en">欧盟委员会 RoHS</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L0863">附件 II 修订</a> · <a href="https://echa.europa.eu/candidate-list-table">ECHA 候选清单</a> · <a href="https://echa.europa.eu/substances-restricted-under-reach">ECHA 限制条款</a></p>
       </article>
 
       <article class="guide-block" id="procurement">

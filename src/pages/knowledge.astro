@@ -8,7 +8,7 @@ const guides = [
   { id: 'selection', title: 'How to Select PVC Wire & Cable Compound?', summary: 'Consider four dimensions: usage scenario, temperature, flame retardancy, and processing.' },
   { id: 'temperature', title: '70℃, 90℃, 105℃ Temperature Ratings — What\'s the Difference?', summary: 'Different working temperatures use different PVC formulations and additives — different price, different application.' },
   { id: 'cold', title: '-40℃ Cold-resistant vs Standard PVC?', summary: 'Modified plasticizer system prevents brittle cracking at low temperature. Used in northern outdoor and cold-chain.' },
-  { id: 'rohs', title: 'What are ROHS / REACH / NP?', summary: 'Common environmental & restricted substance requirements for export wire & cable — determines which additives can be used.' },
+  { id: 'rohs', title: 'RoHS 2.0, REACH and phthalate testing', summary: 'Understand the applicable substance restrictions and the documents needed for a specific grade.' },
   { id: 'procurement', title: 'Common Procurement Questions', summary: 'MOQ, sample, batch stability, color shift, packaging — key things to confirm when procuring.' },
   { id: 'factory', title: 'Why Source Directly from Factory?', summary: 'Differences between factory-direct, trader and finished-compound maker in formulation flexibility and stability.' },
 ];
@@ -17,7 +17,7 @@ const faqs = [
   { q: 'How should I select PVC wire & cable compound?', a: 'Four key dimensions: ① Usage scenario (building / electronic / outdoor / appliance); ② Working temperature (70℃ / 90℃ / 105℃); ③ Whether flame retardant and what grade; ④ Processing method (extrusion speed, die specs). If you have a specific standard (GB/T 8815, UL, etc.), follow that.' },
   { q: 'What\'s the difference between 70℃, 90℃, and 105℃ temperature ratings?', a: 'Mainly the PVC formula and plasticizer choice: ① 70℃ is standard PVC insulation; ② 90℃ uses heat-resistant plasticizer and stabilizer; ③ 105℃ needs modified PVC or special plasticizer system — price increases accordingly. Select based on actual working temperature, not always the highest.' },
   { q: 'Where can -40℃ cold-resistant PVC be used?', a: 'Main scenarios: northern outdoor wiring, agricultural machinery cables, cold storage / refrigeration equipment wiring, winter construction site cables, northeast / northwest China engineering wiring. Low-temperature performance varies by formulation and test method; specify the required bend or impact test and target temperature.' },
-  { q: 'What are ROHS / REACH / NP? What\'s needed for export?', a: 'ROHS is the EU hazardous substances directive (restricts lead, mercury, cadmium, hexavalent chromium, PBB, PBDE). REACH is the EU chemicals regulation (EC 1907/2006) with SVHC list. NP usually refers to Nonylphenol — restricted by some environmental standards. Wires & cables exporting to EU, US, Japan usually require these. OEM customers should specify the target market when inquiring.' },
+  { q: 'What do RoHS 2.0, REACH and 21P mean for material selection?', a: 'RoHS restricts ten substances in covered electrical and electronic equipment, including four phthalates. REACH requirements depend on the substance, use and relevant Candidate List or Annex XVII restriction. A 21P request is a defined phthalate test scope: confirm the analyte list, limits, method and report date with the buyer. NP is nonylphenol and is a separate restriction where applicable. Share the end use, market and exact report requirements before selecting a formulation.' },
   { q: 'What\'s the typical MOQ for PVC wire & cable compound?', a: 'MOQ depends on the formulation, color, raw material sourcing and required trial work. Please share the product and expected volume so a feasible trial and order quantity can be confirmed.' },
   { q: 'How is color customization and batch color shift controlled?', a: 'For color customization, customer should provide color card (Pantone or physical sample) and we\'ll match. Batch color shift control points: ① Fixed pigment supplier; ② Fixed mixing process; ③ Per-batch retained sample comparison; ④ Key customers can establish color shift acceptance standard.' },
   { q: 'What\'s the shelf life of PVC compound? Storage notes?', a: 'Storage period depends on the formulation and packaging. Request the product-specific storage guidance; generally keep bags sealed, dry and away from direct sunlight and heat.' },
@@ -28,7 +28,7 @@ const faqs = [
 ---
 <BaseLayout
   title="PVC Wire & Cable Compound Knowledge"
-  description="PVC wire & cable compound selection, temperature/cold resistance differences, ROHS/REACH/NP environmental standards, common procurement questions. Practical knowledge from a real factory."
+  description="PVC wire & cable compound selection, temperature/cold resistance differences, RoHS 2.0, REACH and phthalate requirements, common procurement questions. Practical knowledge from a real factory."
   locale="en"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -126,18 +126,21 @@ const faqs = [
       <article class="guide-block" id="rohs">
         <div class="guide-header">
           <span class="guide-no">04</span>
-          <h3>What are ROHS / REACH / NP?</h3>
+          <h3>RoHS 2.0, REACH and phthalate testing</h3>
         </div>
-        <p>Common environmental and restricted substance requirements for export wire & cable:</p>
+        <p>Separate legal restrictions from a buyer's material test specification before selecting a PVC grade.</p>
         <dl class="def-list">
-          <dt>ROHS</dt>
-          <dd>EU hazardous substances directive (2011/65/EU), restricts lead, mercury, cadmium, hexavalent chromium, PBB, PBDE in electrical and electronic products.</dd>
+          <dt>RoHS 2.0 (10 substances)</dt>
+          <dd>Directive 2011/65/EU and amendment (EU) 2015/863 restrict lead, mercury, cadmium, hexavalent chromium, PBB, PBDE, DEHP, BBP, DBP and DIBP in covered electrical and electronic equipment. In homogeneous materials, the general limits are 0.01% for cadmium and 0.1% for each of the other nine, subject to applicable scope and exemptions.</dd>
           <dt>REACH</dt>
-          <dd>EU chemicals regulation (EC 1907/2006), full lifecycle chemicals management with SVHC list.</dd>
-          <dt>NP (Nonylphenol)</dt>
-          <dd>Nonylphenol and nonylphenol ethoxylates, common industrial surfactant — restricted by some environmental standards.</dd>
+          <dd>Regulation (EC) No 1907/2006 applies different obligations depending on substance, use and whether the product is a mixture or an article. Check the current Candidate List, Annex XVII restrictions and the intended application.</dd>
+          <dt>21P phthalate test</dt>
+          <dd>Confirm the 21 analytes by name or CAS number, the limits and test method specified by the buyer, and the report date. This is a test scope, not a single universal EU certificate or a substitute for RoHS and REACH.</dd>
+          <dt>NP / NPEO</dt>
+          <dd>Nonylphenol and its ethoxylates have separate restrictions for specific uses; verify the exact substance, intended use and applicable customer requirement.</dd>
         </dl>
-        <div class="notice">Export customers should specify target market (EU / US / Japan, etc.) and applicable standards when inquiring — we'll adjust formula accordingly.</div>
+        <div class="notice">For transparent flexible PVC or corrugated tubing compound, tell us the final product, target market, exact restricted-substance list and requested evidence. We can review the formulation and grade-specific documentation before quotation.</div>
+        <p class="text-sm">Official references: <a href="https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en">European Commission RoHS</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L0863">Annex II amendment</a> · <a href="https://echa.europa.eu/candidate-list-table">ECHA Candidate List</a> · <a href="https://echa.europa.eu/substances-restricted-under-reach">ECHA REACH restrictions</a></p>
       </article>
 
       <article class="guide-block" id="procurement">

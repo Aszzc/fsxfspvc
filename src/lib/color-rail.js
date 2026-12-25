@@ -6,7 +6,7 @@ export function setupColorRail({ palette, colors, reduce, fine, swipe, selectCol
   const details = palette.closest('details');
   const length = colors.length;
   const wrap = n => (n + length) % length;
-  const delay = 2800;
+  const delay = 1500;
   const progress = palette.querySelector('.cycle-progress');
   let countdown;
   let first = 0, current = 0;

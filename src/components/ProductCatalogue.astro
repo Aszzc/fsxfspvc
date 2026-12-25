@@ -48,14 +48,13 @@ const separator=en?', ':'、';
   </a>}<div><h3><a href={catalogue+p.slug+'/'}>{p.name}</a></h3><p>{p.applications.join(separator)}</p></div></div><div class="row-links"><a href={catalogue+p.slug+'/'} aria-label={(en?'Details: ':'详情：')+p.name}>{en?'Details':'详情'}</a><a href={inquiry+'?product='+p.slug} aria-label={(en?'Inquire: ':'询价：')+p.name}>{en?'Inquire →':'询价 →'}</a></div></li>)}
   </ul>
  </section>
- <details class="gallery-expand" id="gallery" open>
-  <summary>
-   <span>{en?'From pellets to products':'从胶粒到制品'}</span>
-   <small>{en?'21 images':'21 张图片'}</small>
-   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-  </summary>
-  <ProductPhotoGallery locale={locale}/>
- </details>
+ <section class="sample-collection" id="gallery">
+  <div class="line-heading">
+   <h2>{en?'Applications in detail':'制品特写'}</h2>
+   <a href={root+'#gallery'}>{en?'From pellets to products ↗':'从胶粒到制品 ↗'}</a>
+  </div>
+  <ProductPhotoGallery locale={locale} view="samples" />
+ </section>
  <div class="requirements"><div><h2>{en?'Specify your application':'提交选型需求'}</h2><p>{en?'Send your finished product, target standard, processing conditions and expected volume.':'提供成品用途、执行标准、加工条件及预计用量。'}</p></div><a class="btn btn-primary" href={inquiry}>{en?'Prepare inquiry':'填写询价'}</a></div>
 </div>
 </BaseLayout>
@@ -80,13 +79,8 @@ const separator=en?', ':'、';
 .other-info{display:flex;align-items:center;gap:10px;min-height:38px}.other-info>div{min-width:0}.other-photo{position:relative;overflow:hidden;width:64px;height:64px;flex:0 0 64px;border:1px solid var(--color-border)}
 .other-list h3{font-size:15px;font-weight:700;line-height:1.3;margin:0 0 4px}.other-list p{font-size:13px;line-height:1.45}.row-links{gap:16px}.row-links a{display:inline-flex;min-height:28px;align-items:center}.row-links a:last-child{color:var(--color-primary)}
 .focus-item,.other-list li,.other-group{scroll-margin-top:110px}.focus-item:target,.other-list li:target{outline:2px solid var(--color-primary);outline-offset:2px}
-.gallery-expand{margin-top:42px;scroll-margin-top:110px}
-.gallery-expand summary{list-style:none;display:flex;align-items:center;gap:14px;cursor:pointer;color:var(--ink);font-size:clamp(24px,3vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
-.gallery-expand summary::-webkit-details-marker{display:none}
-.gallery-expand summary small{color:var(--color-text-soft);font-size:14px;font-weight:500;letter-spacing:0;white-space:nowrap}
-.gallery-expand summary svg{margin-left:auto;flex-shrink:0;transition:transform .3s}
-.gallery-expand[open] summary svg{transform:rotate(180deg)}
-@media(max-width:580px){.gallery-expand summary{gap:8px}.gallery-expand summary small{font-size:12px}}
+.sample-collection{margin-top:42px;scroll-margin-top:110px}
+.sample-collection .line-heading{flex-wrap:wrap}
 .requirements{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px;padding:18px;background:var(--color-surface-alt);border-left:3px solid var(--color-primary)}
 .requirements h2{margin-bottom:6px}.requirements p{font-size:14px}
 @media(min-width:1600px){.focus-item{grid-template-columns:34% 1fr}.focus-content{padding:19px 20px}.other-list{column-gap:32px}}

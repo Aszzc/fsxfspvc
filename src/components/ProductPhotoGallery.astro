@@ -1,7 +1,8 @@
 ---
 import { pellets } from '../data/galleryApplications';
 
-interface Props {locale?: 'zh' | 'en'}
+interface Props {locale?: 'zh' | 'en'; view: 'pellets' | 'samples'}
+const showPellets = Astro.props.view === 'pellets';
 const en = Astro.props.locale === 'en';
 const t = (zh:string, english:string) => en ? english : zh;
 const studio = t('AI 展示','AI visuals');
@@ -45,12 +46,19 @@ const photo = (file:string, name:string) => ({
 ---
 <section class="photo-gallery" data-gallery data-mode="studio" aria-label={t('产品图库','Product gallery')}>
   <div class="gallery-heading">
-    <p>{t('悬停或点选胶粒，查看成品应用或配色示意。','Hover or select a sample to explore applications and color concepts.')}</p>
+    {showPellets ? <p>{t('悬停或点选胶粒，查看成品应用或配色示意。','Hover or select a sample to explore applications and color concepts.')}</p> : (
+    <div class="filters" role="group" aria-label={t('按用途筛选','Filter by application')}>
+      {filters.map(([key,label])=><button type="button" data-filter={key} aria-pressed={key==='all'?'true':'false'}>
+        {label} <small>{key==='all'?samples.length:samples.filter(s=>s[3]===key).length}</small>
+      </button>)}
+    </div>
+    )}
     <div class="sources" role="group" aria-label={t('图库图片类型','Image source')}>
       <button type="button" data-view="studio" aria-pressed="true">{studio}</button>
       <button type="button" data-view="original" aria-pressed="false">{original}</button>
     </div>
   </div>
+  {showPellets ? (
   <div class="palette" data-reveal style="--accent:#ffb120">
     <div class="rail">
       <div class="color-window">
@@ -113,14 +121,7 @@ const photo = (file:string, name:string) => ({
     </div>
     <p class="note">{sampleNote}</p>
   </div>
-  <div class="application-heading">
-    <h3>{t('制品特写','Applications in detail')}</h3>
-    <div class="filters" role="group" aria-label={t('按用途筛选','Filter by application')}>
-      {filters.map(([key,label])=><button type="button" data-filter={key} aria-pressed={key==='all'?'true':'false'}>
-        {label} <small>{key==='all'?samples.length:samples.filter(s=>s[3]===key).length}</small>
-      </button>)}
-    </div>
-  </div>
+  ) : (
   <div class="mosaic" data-category="all">
     {samples.map(([file,zh,english,category,format])=>{
       const name=t(zh,english);
@@ -132,10 +133,11 @@ const photo = (file:string, name:string) => ({
       </a>
     })}
   </div>
+  )}
 </section>
 <style>
   .photo-gallery {padding:14px 0 26px}
-  .gallery-heading,.application-heading {display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;margin-bottom:18px}
+  .gallery-heading {display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;margin-bottom:18px}
   .gallery-heading p {margin:0;font-size:14px;color:var(--color-text-soft)}
   button {border:0;background:transparent;color:inherit;padding:0;cursor:pointer;transition:background .25s,color .25s}
   .photo-gallery :focus-visible {outline:3px solid var(--orange);outline-offset:2px}
@@ -178,8 +180,7 @@ const photo = (file:string, name:string) => ({
   .colors span {display:block;margin-top:9px}
   .colors [aria-pressed=true] {color:white;font-weight:700}
   .colors [aria-pressed=true] img {outline:2px solid white;outline-offset:3px;opacity:1;box-shadow:0 0 16px -3px var(--accent)}
-  .application-heading {margin-top:clamp(30px,4vw,64px)}
-  h3 {margin:0;color:var(--ink);font-size:clamp(24px,2.25vw,34px);letter-spacing:-.02em}
+
   .filters {display:flex;align-items:stretch;flex-wrap:wrap;gap:8px 22px}
   .filters button {position:relative;min-height:42px;font-size:15px;color:var(--color-text-soft);font-weight:600}
   .filters small {font:12px var(--font-mono);vertical-align:super}
@@ -238,7 +239,7 @@ const photo = (file:string, name:string) => ({
     .colors img {border-radius:7px;aspect-ratio:4/3}
     .colors [aria-pressed=true] img {outline-offset:1px}
     .colors span {margin-top:6px;font-size:11px}
-    .application-heading {gap:10px}
+
     .filters button {font-size:14px}
     .tile {border-radius:12px}
     .caption {font-size:13px;left:10px;right:8px;bottom:10px}

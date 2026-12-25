@@ -159,113 +159,15 @@ document.querySelectorAll('[data-gallery]').forEach(gallery=>{
   let current=0;
   const pressed = (buttons,selected)=>buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
 
-  // The full gallery stays in the viewer until a specific application is selected.
-  bindPhotos(photos,link=>link.dataset.group && mosaic.dataset.category!=='all'
+  bindPhotos(photos,()=>mosaic && mosaic.dataset.category!=='all'
     ? tiles.filter(tile=>!tile.hidden) : photos);
 
   const palette = gallery.querySelector('.palette');
-  const network = gallery.querySelector('.network');
-  const routes = all('.network g');
-  const examples = all('[data-example]');
-  const outgoing = document.createElement('span');
-  outgoing.className='outgoing';
-  outgoing.setAttribute('aria-hidden','true');
-  const easing='cubic-bezier(.2,.78,.22,1)';
-  let transitions=[];
-  function animate(element, frames, duration, delay=0) {
-    if (reduce.matches) return;
-    const effect=element.animate(frames,{duration,delay,easing,fill:'backwards'});
-    transitions.push(effect);
-    return effect;
-  }
-  function clearTransition() {
-    transitions.forEach(effect=>effect.cancel());
-    transitions=[];
-    outgoing.remove();
-  }
-  reduce.addEventListener('change',clearTransition);
-
-  // Warm only the next slide and its three previews while autoplay is active.
-  let preparedUrl;
-  function prepareNext() {
-    const next=slides[(current+1)%slides.length];
-    if (next.href===preparedUrl) return;
-    preparedUrl=next.href;
-    const urls=[next.href,...JSON.parse(next.dataset.uses).map(([url])=>url+'-480.webp')];
-    for (const url of urls) {
-      const img=new Image();
-      img.fetchPriority='low';
-      img.src=url;
-    }
-  }
-  bindPhotos(examples);
-  function highlight(index) {
-    network.toggleAttribute('data-active',index>=0);
-    routes.forEach((route,i)=>route.toggleAttribute('data-lit',i===index));
-  }
-  examples.forEach((link,i)=>{
-    link.addEventListener('pointerenter',()=>highlight(i));
-    link.addEventListener('pointerleave',()=>highlight(-1));
-    link.addEventListener('focus',()=>highlight(i));
-    link.addEventListener('blur',()=>highlight(-1));
-  });
-  function pulse() {
-    if (!reduce.matches) network.getAnimations?.({subtree:true}).forEach(effect=>effect.currentTime=0);
-  }
-  gallery.querySelector('.showcase').addEventListener('pointerenter',pulse);
-  function connect(slide) {
-    const uses=JSON.parse(slide.dataset.uses);
-    palette.style.setProperty('--accent',slide.dataset.accent);
-    palette.querySelector('.note').textContent=slide.dataset.note;
-    examples.forEach((link,i)=>{
-      const [url,name]=uses[i];
-      link.href=url+'.webp';
-      link.dataset.photo=name+' · '+sources[0].textContent;
-      link.querySelector('img').src=url+'-480.webp';
-      link.querySelector('span').textContent=name;
-      animate(link,[
-        {opacity:.25,transform:'translateY(15px) scale(.96)'},
-        {opacity:1,transform:'none'}
-      ],460,90+i*110);
-      animate(link.querySelector('img'),[{scale:'.84'},{scale:'1'}],520,120+i*110);
-    });
-    pulse();
-  }
-  function selectColor(index,direction) {
-    const next=(index+slides.length)%slides.length;
-    if (current===next) return;
-    clearTransition();
-    const previous=slides[current];
-    const sign=direction || Math.sign(next-current);
-    previous.hidden=true;
-    current=next;
-    const slide=slides[current];
-    slide.hidden=false;
-    connect(slide);
-    number.textContent=String(current+1).padStart(2,'0');
-    pressed(colors,colors[current]);
-    if (reduce.matches) return;
-    // Wipe just the photo so the caption, controls and links always belong to the new color.
-    const img=slide.querySelector('img');
-    outgoing.style.backgroundImage='url("'+previous.href+'")';
-    outgoing.style.setProperty('--wipe-angle',sign<0?'255deg':'105deg');
-    img.after(outgoing);
-    const from=sign<0?'100%':'0%';
-    const to=sign<0?'0%':'100%';
-    const wipe=animate(outgoing,[{maskPosition:from,opacity:1},{maskPosition:to,opacity:0}],700);
-    wipe.onfinish=()=>outgoing.remove();
-    animate(img,[{scale:'1.13',translate:(sign*4)+'% 0'},{scale:'1',translate:'0 0'}],880);
-    slide.querySelectorAll('.copy > *').forEach((line,i)=>{
-      animate(line,[{opacity:0,transform:'translateX('+sign*32+'px)'},{opacity:1,transform:'none'}],480,i*65);
-    });
-    animate(colors[current].querySelector('img'),[{scale:'.88'},{scale:'1.04',offset:.65},{scale:'1'}],520);
-    animate(number,[{opacity:.2,transform:'translateY('+sign*10+'px)'},{opacity:1,transform:'none'}],350);
-  }
-  setupColorRail({palette, colors, reduce, fine, swipe, selectColor, prepareNext});
+  const resetPalette = palette ? setupPalette() : null;
 
   sources.forEach(button=>button.addEventListener('click',()=>{
     if (gallery.dataset.mode===button.dataset.view) return;
-    clearTransition();
+    resetPalette?.();
     gallery.dataset.mode=button.dataset.view;
     pressed(sources,button);
     const studio=gallery.dataset.mode==='studio';
@@ -297,4 +199,106 @@ document.querySelectorAll('[data-gallery]').forEach(gallery=>{
     });
   }));
   gallery.setAttribute('data-ready','');
+
+  function setupPalette() {
+    const network = gallery.querySelector('.network');
+    const routes = all('.network g');
+    const examples = all('[data-example]');
+    const outgoing = document.createElement('span');
+    outgoing.className='outgoing';
+    outgoing.setAttribute('aria-hidden','true');
+    const easing='cubic-bezier(.2,.78,.22,1)';
+    let transitions=[];
+    function animate(element, frames, duration, delay=0) {
+      if (reduce.matches) return;
+      const effect=element.animate(frames,{duration,delay,easing,fill:'backwards'});
+      transitions.push(effect);
+      return effect;
+    }
+    function clearTransition() {
+      transitions.forEach(effect=>effect.cancel());
+      transitions=[];
+      outgoing.remove();
+    }
+    reduce.addEventListener('change',clearTransition);
+
+    // Warm only the next slide and its three previews while autoplay is active.
+    let preparedUrl;
+    function prepareNext() {
+      const next=slides[(current+1)%slides.length];
+      if (next.href===preparedUrl) return;
+      preparedUrl=next.href;
+      const urls=[next.href,...JSON.parse(next.dataset.uses).map(([url])=>url+'-480.webp')];
+      for (const url of urls) {
+        const img=new Image();
+        img.fetchPriority='low';
+        img.src=url;
+      }
+    }
+    bindPhotos(examples);
+    function highlight(index) {
+      network.toggleAttribute('data-active',index>=0);
+      routes.forEach((route,i)=>route.toggleAttribute('data-lit',i===index));
+    }
+    examples.forEach((link,i)=>{
+      link.addEventListener('pointerenter',()=>highlight(i));
+      link.addEventListener('pointerleave',()=>highlight(-1));
+      link.addEventListener('focus',()=>highlight(i));
+      link.addEventListener('blur',()=>highlight(-1));
+    });
+    function pulse() {
+      if (!reduce.matches) network.getAnimations?.({subtree:true}).forEach(effect=>effect.currentTime=0);
+    }
+    gallery.querySelector('.showcase').addEventListener('pointerenter',pulse);
+    function connect(slide) {
+      const uses=JSON.parse(slide.dataset.uses);
+      palette.style.setProperty('--accent',slide.dataset.accent);
+      palette.querySelector('.note').textContent=slide.dataset.note;
+      examples.forEach((link,i)=>{
+        const [url,name]=uses[i];
+        link.href=url+'.webp';
+        link.dataset.photo=name+' · '+sources[0].textContent;
+        link.querySelector('img').src=url+'-480.webp';
+        link.querySelector('span').textContent=name;
+        animate(link,[
+          {opacity:.25,transform:'translateY(15px) scale(.96)'},
+          {opacity:1,transform:'none'}
+        ],460,90+i*110);
+        animate(link.querySelector('img'),[{scale:'.84'},{scale:'1'}],520,120+i*110);
+      });
+      pulse();
+    }
+    function selectColor(index,direction) {
+      const next=(index+slides.length)%slides.length;
+      if (current===next) return;
+      clearTransition();
+      const previous=slides[current];
+      const sign=direction || Math.sign(next-current);
+      previous.hidden=true;
+      current=next;
+      const slide=slides[current];
+      slide.hidden=false;
+      connect(slide);
+      number.textContent=String(current+1).padStart(2,'0');
+      pressed(colors,colors[current]);
+      if (reduce.matches) return;
+      // Wipe just the photo so the caption, controls and links always belong to the new color.
+      const img=slide.querySelector('img');
+      outgoing.style.backgroundImage='url("'+previous.href+'")';
+      outgoing.style.setProperty('--wipe-angle',sign<0?'255deg':'105deg');
+      img.after(outgoing);
+      const from=sign<0?'100%':'0%';
+      const to=sign<0?'0%':'100%';
+      const wipe=animate(outgoing,[{maskPosition:from,opacity:1},{maskPosition:to,opacity:0}],700);
+      wipe.onfinish=()=>outgoing.remove();
+      animate(img,[{scale:'1.13',translate:(sign*4)+'% 0'},{scale:'1',translate:'0 0'}],880);
+      slide.querySelectorAll('.copy > *').forEach((line,i)=>{
+        animate(line,[{opacity:0,transform:'translateX('+sign*32+'px)'},{opacity:1,transform:'none'}],480,i*65);
+      });
+      animate(colors[current].querySelector('img'),[{scale:'.88'},{scale:'1.04',offset:.65},{scale:'1'}],520);
+      animate(number,[{opacity:.2,transform:'translateY('+sign*10+'px)'},{opacity:1,transform:'none'}],350);
+    }
+    setupColorRail({palette, colors, reduce, fine, swipe, selectColor, prepareNext});
+    return clearTransition;
+  }
 });

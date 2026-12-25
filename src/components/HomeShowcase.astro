@@ -1,5 +1,6 @@
 ---
 import FactoryMedia from './FactoryMedia.astro';
+import ProductPhotoGallery from './ProductPhotoGallery.astro';
 import ApplicationExplorer from './ApplicationExplorer.astro';
 interface Props { locale?: 'zh' | 'en' }
 const { locale = 'zh' } = Astro.props;
@@ -44,6 +45,15 @@ const base = en ? '' : '/zh-cn';
 </section>
 <div id="products"></div>
 <ApplicationExplorer locale={locale} />
+<details class="wrap gallery-expand" id="gallery" open>
+  <summary>
+    <span>{en?'From pellets to products':'从胶粒到制品'}</span>
+    <small>{en?'9 colors':'9 种颜色'}</small>
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </summary>
+  <ProductPhotoGallery locale={locale} view="pellets" />
+  <a class="text-link" href={base+'/products/#gallery'}>{en?'Browse 12 product samples':'查看 12 张制品特写'} <span>→</span></a>
+</details>
 <section class="works">
   <div class="wrap plant" data-reveal>
     <FactoryMedia file="factory-pelletizing-workshop.jpg" en={en} />
@@ -128,6 +138,13 @@ const base = en ? '' : '/zh-cn';
   .progress {transition:stroke-dashoffset .2s linear}
   .scroll {position:absolute;left:50%;transform:translateX(-50%);min-height:44px}
   .scroll:hover,.playback:hover {color:var(--orange)}
+  .gallery-expand{padding-bottom:clamp(46px,5vw,88px);scroll-margin-top:110px}
+  .gallery-expand summary{list-style:none;display:flex;align-items:center;gap:14px;cursor:pointer;color:var(--ink);font-size:clamp(28px,3.5vw,60px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+  .gallery-expand summary::-webkit-details-marker{display:none}
+  .gallery-expand summary small{color:var(--color-text-soft);font-size:14px;font-weight:500;letter-spacing:0;white-space:nowrap}
+  .gallery-expand summary svg{margin-left:auto;flex-shrink:0;transition:transform .3s}
+  .gallery-expand[open] summary svg{transform:rotate(180deg)}
+  @media(max-width:580px){.gallery-expand summary{gap:8px;font-size:24px}.gallery-expand summary small{font-size:12px}}
   .works {background:#eef3f8}
   .plant,.consult {padding-block:clamp(58px,7vw,124px)}
   .plant {display:grid;grid-template-columns:1.18fr 1fr;gap:7%;align-items:center}

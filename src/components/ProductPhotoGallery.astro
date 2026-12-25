@@ -1,21 +1,12 @@
 ---
+import { pellets } from '../data/galleryApplications';
+
 interface Props {locale?: 'zh' | 'en'}
 const en = Astro.props.locale === 'en';
 const t = (zh:string, english:string) => en ? english : zh;
 const studio = t('AI 展示','AI visuals');
 const original = t('原始实拍','Original photos');
 const enlarge = t('放大查看','Enlarge ');
-const pellets = [
-  ['amber', '琥珀金', 'Amber', '透明金黄料', 'Golden amber', '透明 PVC 胶粒', 'Transparent PVC pellets', '#ffb120'],
-  ['yellow', '明黄', 'Yellow', '黄色胶粒', 'Sun yellow', '配方示例 · 耐磨胶条', 'Example formulation for wear strips', '#ffda24'],
-  ['red', '鲜红', 'Red', '红色电子料', 'Signal red', '电子线用 PVC 胶粒', 'PVC pellets for electronic wire', '#ff4b45'],
-  ['brown', '棕色', 'Brown', '棕色胶粒', 'Chestnut', '配方示例 · 异型挤出', 'Example formulation for profiles', '#c98862'],
-  ['green', '绿色', 'Green', '绿色胶粒', 'Emerald green', '配方示例 · 管材与接头', 'Example formulations for tubing and fittings', '#21d495'],
-  ['blue', '蓝色', 'Blue', '蓝色胶粒', 'Cobalt blue', '配方示例 · 电线与电缆', 'Example formulations for wire and cable', '#438eff'],
-  ['black', '黑色', 'Black', '黑色插头料', 'Jet black', '插头成型用 PVC 胶粒', 'PVC pellets for plug molding', '#8393aa'],
-  ['white', '白色', 'White', '白色外皮料', 'Pure white', '线缆护套用 PVC 胶粒', 'PVC cable sheath compound', '#eef1f4'],
-  ['clear', '透明', 'Clear', '透明胶粒', 'Crystal clear', '无色透明 PVC 胶粒', 'Colorless PVC pellets', '#b6eaff'],
-];
 const samples = [
   ['corrugated-tube-gray','灰色波纹管','Gray corrugated tube','tube','feature'],
   ['flat-wire-white','白色排线','White flat cable','wire','wide'],
@@ -30,51 +21,13 @@ const samples = [
   ['corrugated-tube-white','白色波纹管','White corrugated tube','tube','wide'],
   ['profile-sample-black','黑色异型材','Black profile','profile'],
 ];
-// Possible applications of a formulation, not specifications inferred from a color.
-const clearUses = [
-  ['clear-wire','透明电线','Clear wire'],
-  ['light-string','装饰灯线','Decorative lighting wire'],
-  ['clear-hose','透明软管','Clear tubing'],
-];
-const uses: Record<string,string[][]> = {
-  amber: clearUses,
-  clear: [clearUses[2],clearUses[0],clearUses[1]],
-  yellow: [
-    ['wear-strip-coil','耐磨胶条','Wear strips'],
-    ['wear-strip-profile','挤出型材','Extruded profiles'],
-    ['luggage-seal-profile','箱包密封条','Luggage seals'],
-  ],
-  red: [
-    ['flat-wire-white','电子排线','Flat cables'],
-    ['appliance-cable','电器连接线','Appliance wiring'],
-    ['flat-wire-black','内部配线','Internal wiring'],
-  ],
-  brown: [
-    ['profile-sample-black','异型材','Shaped profiles'],
-    ['luggage-seal-profile','密封胶条','Sealing strips'],
-    ['wear-strip-coil','卷材胶条','Coiled strips'],
-  ],
-  green: [
-    ['corrugated-tube-gray','柔性波纹管','Flexible tubing'],
-    ['corrugated-tube-white','线束护管','Cable conduits'],
-    ['vacuum-hose-fitting','软管连接件','Hose fittings'],
-  ],
-  blue: [
-    ['appliance-cable','电线绝缘层','Wire insulation'],
-    ['flat-wire-black','排线绝缘层','Flat cable insulation'],
-    ['computer-power-cord','电源线护套','Power cord jackets'],
-  ],
-  black: [
-    ['plug-cord','电源插头','Power plugs'],
-    ['computer-power-cord','连接器包胶','Connector molding'],
-    ['appliance-cable','线尾护套','Strain reliefs'],
-  ],
-  white: [
-    ['computer-power-cord','电源线护套','Power cord jackets'],
-    ['plug-cord','软线外皮','Flexible cord jackets'],
-    ['appliance-cable','连接线护套','Cable jackets'],
-  ],
-};
+// Reuse matching gallery photographs, with separate illustrations for missing views.
+const examplesFor = (pellet: typeof pellets[number]) => pellet.examples.map(([key,cn,english])=>{
+  const folder = samples.some(([image])=>image===key) ? 'studio' : 'examples';
+  return ['/images/products/'+folder+'/'+key, t(cn,english)];
+});
+const sampleNote = t('成品为 AI 应用示意，实际用途需按配方和试样确认。','AI application examples. Confirm suitability through formulation and sample trials.');
+const colorNote = t('成品图为 AI 配色示意。仅凭颜色无法判断材料牌号和适用范围。','AI color previews only. Confirm the material grade and intended use separately.');
 const paths = [
   'M675 14 C675 65 480 45 425 99 S179 119 179 200',
   'M675 14 C690 76 608 80 580 110 S500 158 500 200',
@@ -92,31 +45,42 @@ const photo = (file:string, name:string) => ({
 ---
 <section class="photo-gallery" data-gallery data-mode="studio" aria-label={t('产品图库','Product gallery')}>
   <div class="gallery-heading">
-    <p>{t('悬停或点选胶粒，沿着连线查看可能的应用。','Hover or select a pellet sample to explore possible uses.')}</p>
+    <p>{t('悬停或点选胶粒，查看成品应用或配色示意。','Hover or select a sample to explore applications and color concepts.')}</p>
     <div class="sources" role="group" aria-label={t('图库图片类型','Image source')}>
       <button type="button" data-view="studio" aria-pressed="true">{studio}</button>
       <button type="button" data-view="original" aria-pressed="false">{original}</button>
     </div>
   </div>
   <div class="palette" data-reveal style="--accent:#ffb120">
-    <div class="colors" role="group" aria-label={t('选择胶粒颜色','Choose a pellet color')}>
-      {pellets.map(([key,zh,english],i)=><button type="button" data-color aria-pressed={i===0?'true':'false'}>
-        <img src={'/images/products/studio/pellets-'+key+'-480.webp'} alt="" loading="lazy" decoding="async"/>
-        <span>{t(zh,english)}</span>
-      </button>)}
+    <div class="rail">
+      <div class="color-window">
+        <div class="colors" role="group" aria-label={t('选择胶粒颜色','Choose a pellet color')}>
+          {pellets.map(({key,color},i)=><button type="button" data-color={key} aria-pressed={i===0?'true':'false'}>
+            <img src={'/images/products/studio/pellets-'+key+'-480.webp'} alt="" loading="lazy" decoding="async" draggable="false"/>
+            <span>{t(...color)}</span>
+          </button>)}
+        </div>
+      </div>
+      <button class="rotation" type="button" data-rotate data-play={t('播放色卡轮播','Play slideshow')} data-pause={t('暂停色卡轮播','Pause slideshow')} aria-label={t('暂停色卡轮播','Pause slideshow')}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+          <path class="play-icon" d="M7 4v16l13-8Z"/>
+        </svg>
+      </button>
     </div>
     <noscript>
-      <div class="fallback">{pellets.map(([key,zh,english])=><a href={'/images/products/studio/pellets-'+key+'.webp'}>{t(zh,english)}</a>)}</div>
+      <div class="fallback">{pellets.map(({key,color:[zh,english]})=><a href={'/images/products/studio/pellets-'+key+'.webp'}>{t(zh,english)}</a>)}</div>
     </noscript>
     <div class="showcase" aria-live="polite">
-      {pellets.map(([key,,,zh,english,desc,description,accent],i)=>{
-        const name=t(zh,english);
-        const subtitle=t(desc,description);
+      {pellets.map((pellet,i)=>{
+        const {key,title,category,accent,colorOnly}=pellet;
+        const name=t(...title);
+        const subtitle=t(...category);
         const info=photo('pellets-'+key,name+' · '+subtitle);
-        return <a class="pigment" {...info} hidden={i!==0} data-parallax data-accent={accent} data-uses={JSON.stringify(uses[key].map(([file,cn,eng])=>[file,t(cn,eng)]))}>
+        return <a class="pigment" {...info} hidden={i!==0} data-parallax data-accent={accent} data-uses={JSON.stringify(examplesFor(pellet))} data-note={colorOnly ? colorNote : sampleNote}>
           <img src={info.href} loading="lazy" alt="" decoding="async" draggable="false"/>
           <div class="copy">
-            <span class="kicker">{t('原料样品','PVC COMPOUND')}</span>
+            <span class="kicker">{colorOnly ? t('配色参考','COLOR PREVIEW') : t('原料样品','PVC COMPOUND')}</span>
             <strong>{name}</strong>
             <span class="subtitle">{subtitle}</span>
           </div>
@@ -127,7 +91,7 @@ const photo = (file:string, name:string) => ({
       })}
       <div class="deck-nav">
         <button type="button" data-step="-1" aria-label={t('上一种颜色','Previous color')}>←</button>
-        <span><b data-number>01</b> / 09</span>
+        <span><b data-number>01</b> / {String(pellets.length).padStart(2,'0')}</span>
         <button type="button" data-step="1" aria-label={t('下一种颜色','Next color')}>→</button>
       </div>
     </div>
@@ -139,16 +103,14 @@ const photo = (file:string, name:string) => ({
       {[[30.6,59],[42.5,49.5],[51.8,65],[56.8,19.5],[58,55],[72,60.5],[78.6,45.5],[85,20.5],[91.1,58.5],[67.5,7]].map(([x,y])=><i style={{left:x+'%',top:y+'%'}}></i>)}
     </div>
     <div class="outcomes" aria-live="polite" aria-label={t('潜在应用示意','Possible applications')}>
-      {clearUses.map(([key,zh,english])=>{
-        const name=t(zh,english);
-        const src='/images/products/examples/'+key;
+      {examplesFor(pellets[0]).map(([src,name])=>{
         return <a href={src+'.webp'} data-example data-photo={name+' · '+studio}>
           <img src={src+'-480.webp'} alt="" loading="lazy" decoding="async"/>
           <span>{name}</span><b aria-hidden="true">↗</b>
         </a>
       })}
     </div>
-    <p class="note">{t('成品为 AI 应用示意，实际用途由配方和试样确认，颜色仅供参考。','AI illustrations of possible uses. Confirm the formulation and suitability through sample trials.')}</p>
+    <p class="note">{sampleNote}</p>
   </div>
   <div class="application-heading">
     <h3>{t('制品特写','Applications in detail')}</h3>
@@ -200,8 +162,15 @@ const photo = (file:string, name:string) => ({
   .deck-nav span {font:14px var(--font-mono);color:#aebfd2;white-space:pre}
   .deck-nav b {color:white;font-size:17px}
   .zoom {position:absolute;top:22px;right:22px;transition:background .25s,color .25s}
-  .colors {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(6px,1vw,16px);padding:18px 3.2% 12px;border-bottom:1px solid #ffffff20}
-  .colors button {color:#b6c4d8;font-weight:500;font-size:13px;min-width:0}
+  .rail {--slots:9;--gutter:clamp(5px,.65vw,10px);display:flex;align-items:center;gap:12px;padding:0 2%;border-bottom:1px solid #ffffff20}
+  .color-window {flex:1;min-width:0;overflow:clip;touch-action:pan-y pinch-zoom}
+  .colors {position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / var(--slots));padding:18px 0 12px}
+  .colors button {color:#b6c4d8;font-weight:500;font-size:13px;min-width:0;padding:0 var(--gutter)}
+  .colors button:focus-visible {outline-offset:-2px;border-radius:12px}
+  .colors [data-ghost] {position:absolute;top:18px;width:calc(100% / var(--slots));pointer-events:none}
+  .rotation {display:grid;place-items:center;border:1px solid #ffffff57;border-radius:50%;width:40px;height:40px;color:#fff;background:#162944}
+  .rotation:hover {background:#304769}
+  .rotation:not([data-paused]) .play-icon,.rotation[data-paused] .pause-icon {display:none}
   .colors img {width:100%;height:clamp(40px,4vw,66px);object-fit:cover;object-position:center 60%;border-radius:9px;transition:transform .35s,opacity .35s;opacity:.8}
   .colors span {display:block;margin-top:9px}
   .colors [aria-pressed=true] {color:white;font-weight:700}
@@ -242,7 +211,7 @@ const photo = (file:string, name:string) => ({
     [data-category=all] .wide {grid-column:auto;aspect-ratio:1}
     [data-category=profile] {grid-template-columns:repeat(2,minmax(0,1fr))}
     [data-category=wire] .tile:first-child {grid-column:span 2;aspect-ratio:auto}
-    .colors {gap:10px}
+    .rail {--slots:7;gap:8px}
     .colors button {font-size:12px}
     .filters {gap:6px 15px}
   }
@@ -259,10 +228,13 @@ const photo = (file:string, name:string) => ({
     .deck-nav button {height:36px;width:36px}
     .deck-nav span {font-size:12px}
      .zoom {top:42%;right:18px}
-    .colors {padding:15px 10px;gap:5px}
+    .rail {--slots:5;gap:6px}
+    .colors {padding:15px 0}
+    .colors [data-ghost] {top:15px}
+    .rotation {width:36px;height:36px}
     .colors img {border-radius:5px;height:52px}
     .colors [aria-pressed=true] img {outline-offset:1px}
-    .colors span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .colors span {margin-top:6px;font-size:11px}
     .application-heading {gap:10px}
     .filters button {font-size:14px}
     .tile {border-radius:12px}
@@ -280,6 +252,7 @@ const photo = (file:string, name:string) => ({
     .tile::before {background:linear-gradient(0deg,#020d1fee,transparent 46%)}
   }
   @media(max-width:370px) {
+    .rail {--slots:4}
     .filters {display:grid;grid-template-columns:1fr 1fr}
     .filters button {background:#f4f7fb}
   }
@@ -324,5 +297,5 @@ const photo = (file:string, name:string) => ({
   }
   .fallback {display:flex;flex-wrap:wrap;gap:14px;padding:16px}
   .fallback a {color:white;text-decoration:underline}
-  .photo-gallery:not([data-ready]) :is(.sources,.deck-nav,.filters,.colors) {display:none}
+  .photo-gallery:not([data-ready]) :is(.sources,.deck-nav,.filters,.rail) {display:none}
 </style>

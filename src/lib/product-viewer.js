@@ -1,3 +1,5 @@
+import { setupColorRail } from './color-rail.js';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 
@@ -166,9 +168,6 @@ document.querySelectorAll('[data-gallery]').forEach(gallery=>{
   const routes = all('.network g');
   const examples = all('[data-example]');
   bindPhotos(examples);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry])=>palette.toggleAttribute('data-visible',entry.isIntersecting)).observe(palette);
-  }
   function highlight(index) {
     network.toggleAttribute('data-active',index>=0);
     routes.forEach((route,i)=>route.toggleAttribute('data-lit',i===index));
@@ -186,10 +185,9 @@ document.querySelectorAll('[data-gallery]').forEach(gallery=>{
   function connect(slide) {
     const uses=JSON.parse(slide.dataset.uses);
     palette.style.setProperty('--accent',slide.dataset.accent);
+    palette.querySelector('.note').textContent=slide.dataset.note;
     examples.forEach((link,i)=>{
-      const [file,name]=uses[i];
-      const sample=tiles.find(tile=>tile.dataset.studio.endsWith('/'+file));
-      const url=sample?.dataset.studio || '/images/products/examples/'+file;
+      const [url,name]=uses[i];
       link.href=url+'.webp';
       link.dataset.photo=name+' · '+sources[0].textContent;
       link.querySelector('img').src=url+'-480.webp';
@@ -214,26 +212,7 @@ document.querySelectorAll('[data-gallery]').forEach(gallery=>{
     slide.animate([{opacity:.5},{opacity:1}],timing);
     slide.querySelector('.copy').animate([{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],timing);
   }
-  colors.forEach((button,i)=>{
-    let preview;
-    button.addEventListener('pointerenter',event=>{
-      if (event.pointerType==='mouse' && fine.matches && !dialog.open) {
-        preview=setTimeout(()=>selectColor(i),130);
-      }
-    });
-    button.addEventListener('pointerleave',()=>clearTimeout(preview));
-    button.addEventListener('click',()=>selectColor(i));
-    button.addEventListener('keydown',event=>{
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-      event.preventDefault();
-      if (event.key==='Home') selectColor(0);
-      else if (event.key==='End') selectColor(colors.length-1);
-      else selectColor(i+(event.key==='ArrowLeft'?-1:1));
-      colors[current].focus({preventScroll:true});
-    });
-  });
-  all('[data-step]').forEach(button=>button.addEventListener('click',()=>selectColor(current+Number(button.dataset.step))));
-  swipe(gallery.querySelector('.showcase'),step=>selectColor(current+step));
+  setupColorRail({palette, colors, reduce, fine, swipe, selectColor});
 
   sources.forEach(button=>button.addEventListener('click',()=>{
     if (gallery.dataset.mode===button.dataset.view) return;

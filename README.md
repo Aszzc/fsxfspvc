@@ -40,7 +40,7 @@ public/
 
 ## 产品展示图与实拍
 
-产品页色卡每 4.5 秒切换一次，循环与暂停逻辑见 `src/lib/color-rail.js`。每组的三张关联图及中英文名称在 `src/data/galleryApplications.ts` 中维护。只有颜色资料的胶粒标为 `colorOnly`，关联图仅作配色参考。请根据实际配方资料确认应用，不能从颜色推断绝缘、耐温等性能。连线下方始终展示标明来源的 AI 示意图，补充图片保存在 `public/images/products/examples/`。
+产品页色卡每 2.8 秒切换一次，循环与暂停逻辑见 `src/lib/color-rail.js`。每组的三张关联图及中英文名称在 `src/data/galleryApplications.ts` 中维护。只有颜色资料的胶粒标为 `colorOnly`，关联图仅作配色参考。请根据实际配方资料确认应用，不能从颜色推断绝缘、耐温等性能。连线下方始终展示标明来源的 AI 示意图，补充图片保存在 `public/images/products/examples/`。
 
 产品目录默认展开 21 张胶粒及应用图片，可整组切换原始实拍。展示图保存在 `public/images/products/studio/`，每张有 480 和 1254 像素两种宽度。另有四类缺少对应实拍的产品，仅提供 AI 示意图。对应关系在 `src/data/productMedia.ts` 中维护。外观、颜色和适用性以实际样品及试料结果为准。
 

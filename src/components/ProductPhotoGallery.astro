@@ -71,6 +71,7 @@ const photo = (file:string, name:string) => ({
     <noscript>
       <div class="fallback">{pellets.map(({key,color:[zh,english]})=><a href={'/images/products/studio/pellets-'+key+'.webp'}>{t(zh,english)}</a>)}</div>
     </noscript>
+    <div class="cycle-progress" aria-hidden="true"></div>
     <div class="showcase" aria-live="polite">
       {pellets.map((pellet,i)=>{
         const {key,title,category,accent,colorOnly}=pellet;
@@ -148,7 +149,9 @@ const photo = (file:string, name:string) => ({
   .pigment {position:absolute;inset:0}
   .pigment[hidden],.tile[hidden] {display:none}
   .pigment img,.tile img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}
-  .pigment img {width:74%;left:auto;object-position:center 54%}
+  .pigment img,.pigment :global(.outgoing) {width:74%;left:auto;object-position:center 54%;background-position:center 54%;background-size:cover}
+  .pigment :global(.outgoing) {position:absolute;right:0;top:0;height:100%;z-index:-2;pointer-events:none;mask-image:linear-gradient(var(--wipe-angle),black 40%,transparent 60%);mask-size:260% 100%}
+  .cycle-progress {height:3px;margin-top:-3px;position:relative;background:linear-gradient(90deg,transparent,var(--accent) 80%,white);box-shadow:0 0 12px var(--accent);transform-origin:left;transform:scaleX(0);z-index:1;pointer-events:none}
   .pigment::before,.tile::before {content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
   .pigment::before {background:linear-gradient(90deg,#081527 26%,#081527ca 35%,#08152700 65%),linear-gradient(0deg,#081527 1%,#08152790 24%,transparent 55%)}
   .copy {position:absolute;left:var(--pad);top:12%;display:grid;justify-items:start;gap:13px}
@@ -160,7 +163,7 @@ const photo = (file:string, name:string) => ({
   .deck-nav button,.zoom,.plus {display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff66;border-radius:50%;background:#08152760;color:white}
   .deck-nav button {font:24px/1 Arial}
   .deck-nav span {font:14px var(--font-mono);color:#aebfd2;white-space:pre}
-  .deck-nav b {color:white;font-size:17px}
+  .deck-nav b {display:inline-block;color:white;font-size:17px}
   .zoom {position:absolute;top:22px;right:22px;transition:background .25s,color .25s}
   .rail {--slots:9;--gutter:clamp(5px,.65vw,10px);display:flex;align-items:center;gap:12px;padding:0 2%;border-bottom:1px solid #ffffff20}
   .color-window {flex:1;min-width:0;overflow:clip;touch-action:pan-y pinch-zoom}
@@ -171,10 +174,10 @@ const photo = (file:string, name:string) => ({
   .rotation {display:grid;place-items:center;border:1px solid #ffffff57;border-radius:50%;width:40px;height:40px;color:#fff;background:#162944}
   .rotation:hover {background:#304769}
   .rotation:not([data-paused]) .play-icon,.rotation[data-paused] .pause-icon {display:none}
-  .colors img {width:100%;height:clamp(40px,4vw,66px);object-fit:cover;object-position:center 60%;border-radius:9px;transition:transform .35s,opacity .35s;opacity:.8}
+  .colors img {width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 56%;border-radius:9px;transition:transform .35s,opacity .35s;opacity:.8}
   .colors span {display:block;margin-top:9px}
   .colors [aria-pressed=true] {color:white;font-weight:700}
-  .colors [aria-pressed=true] img {outline:2px solid white;outline-offset:3px;opacity:1}
+  .colors [aria-pressed=true] img {outline:2px solid white;outline-offset:3px;opacity:1;box-shadow:0 0 16px -3px var(--accent)}
   .application-heading {margin-top:clamp(30px,4vw,64px)}
   h3 {margin:0;color:var(--ink);font-size:clamp(24px,2.25vw,34px);letter-spacing:-.02em}
   .filters {display:flex;align-items:stretch;flex-wrap:wrap;gap:8px 22px}
@@ -218,7 +221,7 @@ const photo = (file:string, name:string) => ({
   @media(max-width:700px) {
     .palette {border-radius:16px}
     .showcase {height:clamp(356px,82vw,430px)}
-    .pigment img {width:100%;height:85%;top:auto;object-position:center 55%}
+    .pigment img,.pigment :global(.outgoing) {width:100%;height:85%;top:auto;bottom:0;object-position:center 55%;background-position:center 55%}
     .pigment::before {background:linear-gradient(#081527 15%,#081527b3 32%,transparent 56%,#081527 100%)}
     .copy {top:7%;gap:7px}
     .kicker {font-size:11px}
@@ -232,7 +235,7 @@ const photo = (file:string, name:string) => ({
     .colors {padding:15px 0}
     .colors [data-ghost] {top:15px}
     .rotation {width:36px;height:36px}
-    .colors img {border-radius:5px;height:52px}
+    .colors img {border-radius:7px;aspect-ratio:4/3}
     .colors [aria-pressed=true] img {outline-offset:1px}
     .colors span {margin-top:6px;font-size:11px}
     .application-heading {gap:10px}
@@ -250,6 +253,9 @@ const photo = (file:string, name:string) => ({
     .filters:lang(en) {display:grid;grid-template-columns:1fr 1fr}
     .filters:lang(en) button {background:#f4f7fb}
     .tile::before {background:linear-gradient(0deg,#020d1fee,transparent 46%)}
+  }
+  @media(max-width:500px) {
+    .colors img {aspect-ratio:1}
   }
   @media(max-width:370px) {
     .rail {--slots:4}
@@ -277,12 +283,12 @@ const photo = (file:string, name:string) => ({
   .network [data-lit] .thread {stroke-width:3}
   .note {margin:0;padding:14px 3% 17px;color:#b9cbe1;font-size:13px;text-align:center}
   @media(prefers-reduced-motion:no-preference) {
-    .palette[data-visible] .signal {animation:flow 3s infinite ease-in-out}
-    .palette[data-visible] g:nth-of-type(2) .signal {animation-delay:.32s}
-    .palette[data-visible] g:nth-of-type(3) .signal {animation-delay:.64s}
+    .palette[data-visible] .signal {animation:flow 1.4s infinite ease-in-out}
+    .palette[data-visible] g:nth-of-type(2) .signal {animation-delay:.12s}
+    .palette[data-visible] g:nth-of-type(3) .signal {animation-delay:.24s}
     .palette[data-visible] .network i:last-child {animation:beacon 2.6s ease-in-out infinite}
   }
-  @keyframes flow {0%{stroke-dashoffset:6}70%,100%{stroke-dashoffset:-100}}
+  @keyframes flow {0%{stroke-dashoffset:6}58%,100%{stroke-dashoffset:-100}}
   @keyframes beacon {50%{box-shadow:0 0 0 10px #ffffff33,0 0 24px var(--accent)}}
   @media(max-width:960px) {
     .outcomes b {display:none}

@@ -1,12 +1,14 @@
 // Keep one accessible set of controls. Only the edge that crosses the seam
 // needs a temporary, non-interactive copy during the slide.
-export function setupColorRail({ palette, colors, reduce, fine, swipe, selectColor }) {
+export function setupColorRail({ palette, colors, reduce, fine, swipe, selectColor, prepareNext }) {
   const track = palette.querySelector('.colors');
   const toggle = palette.querySelector('[data-rotate]');
   const details = palette.closest('details');
   const length = colors.length;
   const wrap = n => (n + length) % length;
-  const delay = 4500;
+  const delay = 2800;
+  const progress = palette.querySelector('.cycle-progress');
+  let countdown;
   let first = 0, current = 0;
   let paused = reduce.matches;
   let hovering = false, touching = false, keyboard = false;
@@ -43,7 +45,7 @@ export function setupColorRail({ palette, colors, reduce, fine, swipe, selectCol
     }
     animation = track.animate(
       [{ transform:'translateX('+direction*step+'%)' }, { transform:'translateX(0)' }],
-      { duration:520, easing:'cubic-bezier(.25,.75,.25,1)' }
+      { duration:580, easing:'cubic-bezier(.2,.82,.24,1)' }
     );
     animation.onfinish = finishMotion;
   }
@@ -59,19 +61,25 @@ export function setupColorRail({ palette, colors, reduce, fine, swipe, selectCol
     if (direction) position(wrap(first + direction), direction);
     else keepInView();
     colors.forEach((button,i) => button.tabIndex = current === i ? 0 : -1);
-    selectColor(current);
+    selectColor(current, direction);
     schedule();
   }
 
   function schedule() {
     clearTimeout(timer);
+    countdown?.cancel();
     const running = visible && !paused && !hovering && !touching && !keyboard
       && !document.hidden && details.open && !document.querySelector('dialog[open]');
     palette.toggleAttribute('data-running',running);
     for (const el of palette.querySelectorAll('.showcase,.outcomes')) {
       el.setAttribute('aria-live',running ? 'off' : 'polite');
     }
-    if (running) timer = setTimeout(() => choose(current+1,1),delay);
+    if (!running) return;
+    prepareNext();
+    if (!reduce.matches) {
+      countdown = progress.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],delay);
+    }
+    timer = setTimeout(() => choose(current+1,1),delay);
   }
 
   function setPaused(value) {

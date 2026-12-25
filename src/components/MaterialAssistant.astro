@@ -1,57 +1,212 @@
 ---
-const {locale='zh-CN'}=Astro.props;const en=locale==='en';
-const prefix=en?'':'/zh-cn';
+const { locale='zh-CN' } = Astro.props;
+const en = locale==='en';
+const prefix = en ? '' : '/zh-cn';
+const prompts = en
+  ? ['I make vacuum cleaner hoses', 'How do I choose clear PVC?', 'Can I get a sample?']
+  : ['吸尘器管子用哪种料？','透明料如何选型？','可以先拿样试机吗？'];
 ---
-<button class="material-assistant-trigger" type="button" data-guide-open aria-label={en?'Material selection assistant':'材料选型助手'}>
- <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5"/></svg><span>{en?'Material guidance':'材料选型助手'}</span>
+<button class="material-assistant-trigger" data-guide-open type="button" aria-haspopup="dialog" aria-label={en?'AI assistant':'AI 客服'}>
+  <svg width="25" height="25" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 4H9a6 6 0 0 0-6 6v4c0 3 2 5 4.5 5.8V24l5-4H16a6 6 0 0 0 6-6v-2"/>
+    <path d="M19 1q0 5-5 5 5 0 5 5 0-5 5-5-5 0-5-5" fill="currentColor"/>
+    <path d="M8 12h2m2 0h2"/>
+  </svg>
+  <span>{en?'AI Assistant':'AI 客服'}</span>
 </button>
 <dialog id="material-assistant" class="material-assistant" data-lang={en?'en':'zh'} aria-labelledby="guide-title">
- <div class="guide-head"><div><h2 id="guide-title">{en?'Material selection assistant':'材料选型助手'}</h2><p id="guide-mode">{en?'Knowledge-base guidance · not a live AI model':'知识库问答 · 当前未接入在线 AI 模型'}</p></div><button type="button" data-guide-close aria-label={en?'Close':'关闭'}>×</button></div>
- <div class="guide-scroll"><p class="guide-disclaimer">{en?'Answers reference public product information. Please do not enter personal or confidential information. Pricing, lead time and certification are confirmed by our team.':'根据公开产品资料提供初步选型。请勿输入个人或保密信息；报价、交期、认证须人工确认。'}</p>
- <div class="guide-suggestions">{(en?['How do I select transparent PVC?','What specifications do you need for corrugated tubing?','What environmental requirements can you assess?']:['透明料如何选型？','波纹管需要哪些参数？','环保要求有哪些？']).map(q=><button type="button" data-guide-question={q}>{q}</button>)}</div>
- <div id="guide-conversation" role="log" aria-live="polite"></div></div>
- <form id="guide-form"><label class="guide-sr" for="guide-input">{en?'Ask about materials':'请输入材料选型问题'}</label><input id="guide-input" maxlength="400" required placeholder={en?'Describe your application':'请输入应用或材料要求'} /><button type="submit" class="btn">{en?'Ask':'发送'}</button></form>
- <a class="guide-human" id="guide-inquiry" href={prefix+'/tools/inquiry/'}>{en?'Contact our team':'转人工询盘'} →</a>
+  <div class="guide-head">
+    <div>
+      <h2 id="guide-title">{en?'XFS AI Assistant':'湘发顺 AI 客服'}</h2>
+      <p id="guide-mode">{en?'Product selection & sample support':'材料选型与试料咨询'}</p>
+    </div>
+    <button type="button" data-guide-close aria-label={en?'Close':'关闭'}>×</button>
+  </div>
+  <div class="guide-scroll">
+    <p class="hello">{en?'What are you making? Tell me about the product and how you process it.':'您好！您想生产什么成品？告诉我用途和加工方式，我来帮您找合适的材料。'}</p>
+    <div class="guide-suggestions">
+      {prompts.map(q=><button type="button" data-guide-question={q}>{q} <span>↗</span></button>)}
+    </div>
+    <div id="guide-conversation" role="log" aria-live="polite"></div>
+    <p class="pending" role="status" hidden>{en?'Checking the catalogue…':'正在查询产品资料…'}</p>
+  </div>
+  <p class="guide-disclaimer">{en?'Based on public product information. Avoid personal or confidential details. Our team confirms prices, lead times and certifications.':'基于公开产品资料，请勿输入个人或保密信息。价格、交期和认证由业务人员确认。'}</p>
+  <form id="guide-form">
+    <input id="guide-input" maxlength="400" required autocomplete="off" aria-label={en?'Your question':'您的问题'} placeholder={en?'Ask a question…':'输入您的问题…'} />
+    <button type="submit" class="btn">{en?'Send':'发送'}</button>
+  </form>
+  <div class="guide-links">
+    <a id="guide-inquiry" href={prefix+'/tools/inquiry/'}>{en?'Prepare inquiry':'填写询价'} →</a>
+    <a href={prefix+'/contact/'}>{en?'Contact sales':'联系人工客服'} ↗</a>
+  </div>
 </dialog>
 <script>
- import {retrieve,classifyLanguage,sanitizedQuestion} from '../lib/material-guide.mjs';
- const modal=document.querySelector<HTMLDialogElement>('#material-assistant');
- if(modal){
- const lang=modal.dataset.lang||'zh';const conv=modal.querySelector<HTMLElement>('#guide-conversation')!;const scroll=modal.querySelector<HTMLElement>('.guide-scroll')!;const input=modal.querySelector<HTMLInputElement>('#guide-input')!;const form=modal.querySelector<HTMLFormElement>('#guide-form')!;const submit=form.querySelector<HTMLButtonElement>('button')!;const mode=modal.querySelector<HTMLElement>('#guide-mode')!;const inquiry=modal.querySelector<HTMLAnchorElement>('#guide-inquiry')!;
- let focusReturn:HTMLElement|null=null;let state='';let busy=false;
- function open(){if(!modal.open){focusReturn=document.activeElement as HTMLElement;modal.showModal();input.focus()}}
- function append(role:string,text:string){const el=document.createElement('p');el.className=role;el.textContent=text;conv.append(el);scroll.scrollTop=scroll.scrollHeight;return el}
- function safeUrl(u:string){try{const x=new URL(u,location.origin);return x.hostname==='xfspvc.com'&&x.protocol==='https:'?x.pathname+x.search:null}catch{return null}}
- async function ask(q:string){q=q.trim().slice(0,400);if(!q||busy)return;open();busy=true;submit.disabled=true;append('guide-user',q);let question=q;const answerLang=classifyLanguage(q,undefined);
- // Only retain explicit product intent, never personal data or the entire prior message.
- const initial=retrieve(q,answerLang);if(initial.sources?.some(s=>s.product))state=initial.sources.find(s=>s.product)?.product||state;else if(state&&/^(多少钱|价格|硬度|尺寸|交期|how much|price|hardness|lead time|sample)/i.test(q))question=(state==='modified'?'corrugated tubing':state==='transparent'?'transparent PVC':state)+' '+q;
- let result=retrieve(question,answerLang);
- try{const r=await fetch('/api/material-guide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:sanitizedQuestion(question),language:answerLang}),signal:AbortSignal.timeout(6500)});if(r.ok&&r.headers.get('content-type')?.includes('application/json')){const data=await r.json();if(typeof data.answer==='string'&&Array.isArray(data.sources))result=data}}catch{}
- mode.textContent=result.mode==='ai_assisted_retrieval'?(answerLang==='zh'?'AI 辅助知识检索 · 基于公开资料':'AI-assisted knowledge retrieval'):(answerLang==='zh'?'知识库问答 · 当前未接入在线 AI 模型':'Knowledge-base guidance · not a live AI model');
- const box=append('guide-answer',result.answer);for(const source of result.sources||[]){const url=safeUrl(source.url);if(!url)continue;const a=document.createElement('a');a.href=url;a.textContent=answerLang==='zh'?'查看相关资料 →':'Related material →';a.className='guide-source';box.append(document.createElement('br'),a)}
- const selected=result.sources?.find(s=>s.product)?.product||state;if(selected)state=selected;const base=answerLang==='zh'?'/zh-cn':'';
- inquiry.href=base+'/tools/inquiry/'+(state?'?product='+encodeURIComponent(state):'');
- // All form content is held locally; the visitor chooses to send the inquiry.
- if(state){try{sessionStorage.setItem('xfs-guide-product',state)}catch{}}
- scroll.scrollTop=scroll.scrollHeight;input.value='';busy=false;submit.disabled=false;input.focus()
- }
- const trigger=document.querySelector<HTMLElement>('.material-assistant-trigger');
- let raf=0;function adjustTrigger(){if(!trigger)return;trigger.style.visibility='visible';trigger.style.left='';trigger.style.right='';trigger.style.bottom='';const overlap=(a:DOMRect,b:DOMRect)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
- const important=[...document.querySelectorAll<HTMLElement>('main a[href],main button,main input,main select,main textarea,footer a[href]')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight});
- const collision=()=>important.some(el=>overlap(trigger.getBoundingClientRect(),el.getBoundingClientRect()));if(collision()){trigger.style.right='auto';trigger.style.left='12px';if(collision()){trigger.style.left='';trigger.style.right='12px';trigger.style.bottom='76px';if(collision())trigger.style.visibility='hidden'}}}
- function scheduleTrigger(){cancelAnimationFrame(raf);raf=requestAnimationFrame(adjustTrigger)}
- addEventListener('scroll',scheduleTrigger,{passive:true});addEventListener('resize',scheduleTrigger);addEventListener('load',scheduleTrigger);scheduleTrigger();
- document.querySelectorAll<HTMLElement>('[data-guide-open]').forEach(b=>b.addEventListener('click',open));modal.querySelector('[data-guide-close]')?.addEventListener('click',()=>modal.close());modal.addEventListener('close',()=>{if(focusReturn?.getClientRects().length)focusReturn.focus();else document.querySelector<HTMLElement>('.menu-toggle')?.focus()});
- modal.querySelectorAll<HTMLButtonElement>('[data-guide-question]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.guideQuestion||'')));
- form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
- document.querySelectorAll<HTMLFormElement>('[data-guide-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const q=new FormData(f).get('question');if(typeof q==='string')ask(q)}));
- }
+  import {answerSupport, sanitizedQuestion, canUseModel, KNOWLEDGE} from '../lib/material-guide.mjs';
+  const modal = document.querySelector<HTMLDialogElement>('#material-assistant')!;
+  const lang = modal.dataset.lang!;
+  const conv = modal.querySelector<HTMLElement>('#guide-conversation')!;
+  const scroll = modal.querySelector<HTMLElement>('.guide-scroll')!;
+  const input = modal.querySelector<HTMLInputElement>('#guide-input')!;
+  const form = modal.querySelector<HTMLFormElement>('#guide-form')!;
+  const submit = form.querySelector<HTMLButtonElement>('button')!;
+  const mode = modal.querySelector<HTMLElement>('#guide-mode')!;
+  const pending = modal.querySelector<HTMLElement>('.pending')!;
+  const inquiry = modal.querySelector<HTMLAnchorElement>('#guide-inquiry')!;
+  const slug = location.pathname.match(/\/products\/([a-z0-9-]+)\/?$/)?.[1];
+  let product = KNOWLEDGE.find(entry => entry.product === slug)?.product || '';
+  const t = (en:string,zh:string) => lang==='zh'?zh:en;
+  const labels:Record<string,string> = {
+    catalogue:t('Product catalogue','产品目录'), transparent:t('Clear PVC','透明料'), tubing:t('Tubing','波纹管料'), sheath:t('Sheathing','护套料'),
+    electronic:t('Electronic wire','电子线料'), plug:t('Plug molding','插头料'), cold:t('Cold-resistant PVC','耐寒料'),
+    heat:t('Heat-resistant PVC','耐高温料'), matte:t('Frosted PVC','雾面料'), insulation:t('Insulation','绝缘料'),
+    sample:t('Sample inquiry','样品询价'), contact:t('Contact us','联系我们'), delivery:t('Delivery','包装交付'),
+    factory:t('Production','生产流程'), hardness:t('Hardness','硬度资料'), environment:t('Compliance','环保资料')
+  };
+  function updateInquiry() {
+    inquiry.href = (lang==='zh'?'/zh-cn':'')+'/tools/inquiry/'+(product?'?product='+encodeURIComponent(product):'');
+  }
+  function open() {
+    if (!modal.open) {
+      updateInquiry();
+      modal.showModal();
+      input.focus();
+    }
+  }
+  function append(role:string, text:string) {
+    const el = document.createElement('p');
+    el.className = role;
+    el.textContent = text;
+    conv.append(el);
+    return el;
+  }
+  async function ask(raw:string) {
+    const q = raw.trim().slice(0,400);
+    if(!q || submit.disabled) return;
+    submit.disabled = true;
+    input.value = '';
+    append('guide-user',q);
+    pending.hidden = false;
+    scroll.scrollTop = scroll.scrollHeight;
+    const answerLang = /[\u3400-\u9fff]/.test(q) ? 'zh' : /[a-z]{4}/i.test(q) ? 'en' : lang;
+    let result = answerSupport(q,answerLang,product);
+    // Only unresolved, non-sensitive questions need the optional Pages AI binding.
+    if (!result.sources.length && result.needsHuman && canUseModel(q) &&
+        location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      try {
+        const res = await fetch('/api/material-guide',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({question:sanitizedQuestion(q),language:answerLang,product}),
+          signal:AbortSignal.timeout(6500)
+        });
+        if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
+          const data = await res.json();
+          if (data.mode==='ai_assisted_retrieval' && Array.isArray(data.sources)) {
+            const verified = data.sources.filter((s:any) => KNOWLEDGE.some(k => k.id===s?.id));
+            if (verified.length && typeof data.answer==='string') result = {...data,sources:verified};
+          }
+        }
+      } catch { /* Keep the local response available offline. */ }
+    }
+    pending.hidden = true;
+    mode.textContent = result.mode==='ai_assisted_retrieval' ? t('Cloud AI · public catalogue','云端 AI · 公开资料')
+      : result.mode==='local_classifier' ? t('Local AI · public catalogue','本地 AI · 公开资料') : t('Product knowledge base','产品知识库');
+    product = KNOWLEDGE.find(k=>k.product && result.sources.some((s:{id:string})=>s.id===k.id))?.product || product;
+    updateInquiry();
+    const box = append('guide-answer', result.answer);
+    for (const source of result.sources) {
+      const entry = KNOWLEDGE.find(k => k.id === source.id);
+      if (!entry) continue;
+      const a = document.createElement('a');
+      a.href = entry.id === 'sample' ? inquiry.href : (lang==='zh'?'/zh-cn':'') + entry.path;
+      a.textContent = labels[entry.id]+' →';
+      box.append(document.createElement('br'),a);
+    }
+    scroll.scrollTop = scroll.scrollHeight;
+    submit.disabled = false;
+    if(modal.open) input.focus({preventScroll:true});
+  }
+  // Leave room for actions at the end of forms and product rows.
+  const trigger = document.querySelector<HTMLElement>('.material-assistant-trigger')!;
+  const nearby = new Set<Element>();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) nearby.add(entry.target);
+        else nearby.delete(entry.target);
+      }
+      schedule();
+    });
+    document.querySelectorAll('main a,main button,main input,main select,main textarea,footer a').forEach(el => observer.observe(el));
+    let frame = 0;
+    function schedule() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const right = innerWidth - (innerWidth <= 720 ? 14 : Math.min(56,Math.max(18,innerWidth*.03)));
+        const bottom = innerHeight - (innerWidth <= 720 ? 16 : 26);
+        const width = trigger.offsetWidth;
+        const boxes = [...nearby].map(el=>el.getBoundingClientRect());
+        const shift = [0,68,136].find(y => !boxes.some(b =>
+          b.width && b.left<right && b.right>right-width && b.top<bottom-y && b.bottom>bottom-y-54));
+        trigger.style.translate = '0 -'+(shift || 0)+'px';
+      });
+    }
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',schedule);
+  }
+  document.querySelectorAll('[data-guide-open]').forEach(b=>b.addEventListener('click',open));
+  modal.querySelector('[data-guide-close]')?.addEventListener('click',()=>modal.close());
+  modal.addEventListener('click',event=>{
+    if (event.target !== modal) return;
+    const r = modal.getBoundingClientRect();
+    if(event.clientX<r.left || event.clientY<r.top || event.clientX>r.right || event.clientY>r.bottom) modal.close();
+  });
+  modal.querySelectorAll<HTMLButtonElement>('[data-guide-question]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.guideQuestion!)));
+  form.addEventListener('submit',event=>{event.preventDefault();ask(input.value)});
 </script>
 <style>
-.material-assistant-trigger{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));right:22px;z-index:95;display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid #537869;background:#153f32;color:white;padding:10px 15px;border-radius:4px;font-size:14px;font-weight:650;cursor:pointer;box-shadow:0 4px 14px #173c3130}
-.material-assistant{padding:0;width:min(450px,calc(100% - 28px));max-height:min(750px,calc(100dvh - 32px));border:1px solid #d1ded5;border-radius:6px;box-shadow:0 12px 35px #152f2633;background:#fff;color:#20382d;overflow:auto}
-.material-assistant[open]{display:flex;flex-direction:column}.material-assistant::backdrop{background:#12312665}.guide-head{background:#163f32;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px;gap:8px}.guide-head h2{font-size:20px;margin:0 0 4px;color:#fff}.guide-head p{font-size:12px;margin:0;color:#e1eae2}.guide-head button{color:white;border:0;background:transparent;font-size:28px;width:44px;height:44px;cursor:pointer}.guide-scroll{padding:18px;overflow-y:auto;min-height:140px;flex:1}.guide-disclaimer{font-size:13px;line-height:1.7;color:#4b6256}.guide-suggestions{display:grid;gap:8px;margin-bottom:12px}.guide-suggestions button{border:1px solid #cfddd2;background:#edf4ef;color:#224a38;padding:10px;text-align:left;font-size:14px;cursor:pointer;min-height:44px}
-#guide-conversation{display:grid;gap:8px}.guide-user,.guide-answer{margin:0;padding:10px 12px;white-space:pre-wrap;font-size:14px;line-height:1.65;overflow-wrap:anywhere}.guide-user{background:#dfeee3;margin-left:30px}.guide-answer{border-left:2px solid #b1c6b5;background:#f5f8f5}.guide-source{font-weight:650;font-size:13px;display:inline-flex;padding-block:5px}
-#guide-form{display:flex;gap:7px;padding:12px;border-top:1px solid #d0ddd3}#guide-input{min-width:0;flex:1;padding:10px;border:1px solid #a8bdb0;font-size:16px;border-radius:3px}#guide-form .btn{min-height:44px;white-space:nowrap}.guide-human{font-weight:650;padding:5px 16px 14px;min-height:44px}.guide-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:700px){.material-assistant-trigger{right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:48px;height:48px;padding:0;justify-content:center}.material-assistant-trigger span{display:none}body{scroll-padding-bottom:64px}.material-assistant{max-height:calc(100dvh - 28px)}}
+  .material-assistant-trigger {
+    position:fixed;right:clamp(18px,3vw,56px);bottom:max(26px,env(safe-area-inset-bottom));z-index:95;
+    display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;
+    padding:0 22px;background:var(--ink);color:white;border:1px solid #ffffff52;
+    border-radius:50px;font-weight:600;font-size:15px;cursor:pointer;
+    box-shadow:0 6px 24px #08193335;transition:transform .25s,background .25s;
+  }
+  .material-assistant-trigger svg {color:#ff955a}
+  .material-assistant-trigger:hover {background:#123c68;transform:translateY(-3px)}
+  .material-assistant {position:fixed;inset:auto 24px 24px auto;padding:0;margin:0;width:min(440px,calc(100% - 48px));height:min(660px,calc(100dvh - 48px));border:0;box-shadow:0 15px 60px #06162e3d;background:white;color:var(--ink)}
+  .material-assistant[open] {display:flex;flex-direction:column}
+  .material-assistant::backdrop {background:#06162e50}
+  .guide-head {background:var(--ink);color:white;display:flex;justify-content:space-between;align-items:center;padding:20px 22px}
+  .guide-head h2 {font-size:21px;margin:0 0 4px}
+  .guide-head p {font-size:13px;margin:0;color:#c7d5ea}
+  .guide-head button {color:white;border:none;background:transparent;font-size:28px;width:44px;height:44px;cursor:pointer;line-height:1}
+  .guide-scroll {padding:22px;overflow:auto;overscroll-behavior:contain;min-height:110px;flex:1}
+  .hello {font-size:16px;line-height:1.55}
+  .guide-suggestions {display:grid;gap:8px;margin-bottom:18px}
+  .guide-suggestions button {display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer;background:#f5f8fc;border:1px solid #dbe5ef;padding:9px 13px;min-height:44px;color:var(--color-primary);text-align:left;font-size:14px}
+  .guide-disclaimer {padding:12px 20px 0;border-top:1px solid var(--color-border);font-size:12px;line-height:1.55;color:var(--color-text-soft);margin:0}
+  #guide-conversation {display:grid;gap:10px}
+  .pending {font-size:13px;margin:12px 0 0}
+  #guide-form {display:flex;gap:8px;padding:12px 18px}
+  #guide-input {min-width:0;flex:1;padding:10px;border:1px solid #a5b5c9;font-size:16px}
+  #guide-form .btn {white-space:nowrap}
+  .guide-links {display:flex;justify-content:space-between;padding:0 22px 14px;font-weight:650;font-size:14px}
+  .guide-links a {display:flex;align-items:center;min-height:40px}
+  #guide-conversation :global(p) {margin:0;padding:12px 15px;white-space:pre-wrap;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+  #guide-conversation :global(.guide-user) {background:#123c68;color:white;margin-left:30px;justify-self:end}
+  #guide-conversation :global(.guide-answer) {background:#f1f5fa;margin-right:10px}
+  #guide-conversation :global(a) {font-weight:650;font-size:14px;display:inline-block;margin-top:6px}
+  @media(max-width:720px) {
+    .material-assistant-trigger {right:14px;bottom:max(16px,env(safe-area-inset-bottom));height:54px;min-height:54px;width:54px;padding:0;flex-direction:column;gap:1px}
+    .material-assistant-trigger svg {width:21px;height:21px}
+    .material-assistant-trigger span {font-size:0;line-height:1}
+    .material-assistant-trigger span::after {content:'AI';font-size:11px}
+    .material-assistant {right:10px;bottom:10px;width:calc(100% - 20px);height:min(660px,calc(100dvh - 20px));max-width:none;max-height:none}
+  }
+  @media(max-height:520px) {
+    .guide-head {padding:6px 18px}
+    .guide-head p,.guide-disclaimer {display:none}
+    .guide-links {padding-bottom:0}
+    #guide-form {padding-block:6px}
+  }
 </style>

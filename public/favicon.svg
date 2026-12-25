@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="8" fill="#1f4d3a"/>
-  <text x="50%" y="56%" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#ffffff">湘</text>
-  <rect x="14" y="46" width="36" height="3" fill="#b08545"/>
+  <rect width="64" height="64" rx="12" fill="#091b33"/>
+  <g transform="translate(6 11)">
+    <path fill="white" d="M3 2h13l34 38H37zM21 2h7l8 9-4 4zM1 40l15-17 6 7-9 10z"/>
+    <path fill="#ff772f" d="M39 2h13L36 20l-6-7zM22 40h-5l7-8 3 3z"/>
+  </g>
 </svg>

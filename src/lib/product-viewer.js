@@ -106,13 +106,13 @@ function showPhoto(step=0) {
   counter.textContent=(index+1)+' / '+collection.length;
   if (!reduce.matches) image.animate([{opacity:.45},{opacity:1}],{duration:220});
 }
-function bindPhotos(group) {
-  group.forEach((link,i)=>link.addEventListener('click',event=>{
+function bindPhotos(group, getCollection = () => group) {
+  group.forEach(link=>link.addEventListener('click',event=>{
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
     event.preventDefault();
-    collection=group;
-    dialog.querySelectorAll('[data-prev],[data-next]').forEach(button=>button.hidden=group.length===1);
-    index=i;
+    collection=getCollection(link);
+    dialog.querySelectorAll('[data-prev],[data-next]').forEach(button=>button.hidden=collection.length===1);
+    index=collection.indexOf(link);
     origin=link;
     showPhoto();
     dialog.showModal();
@@ -145,20 +145,127 @@ close.addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{image.removeAttribute('src');origin?.focus({preventScroll:true})});
 document.querySelectorAll('[data-specimen]').forEach(setupSpecimen);
 document.querySelectorAll('[data-gallery]').forEach(gallery=>{
-  const photos = [...gallery.querySelectorAll('[data-photo]')];
-  const buttons = [...gallery.querySelectorAll('[data-view]')];
-  bindPhotos(photos);
-  buttons.forEach(button=>button.addEventListener('click',()=>{
+  const all = selector=>[...gallery.querySelectorAll(selector)];
+  const photos = all('.pigment, .tile');
+  const sources = all('[data-view]');
+  const colors = all('[data-color]');
+  const slides = all('.pigment');
+  const tiles = all('[data-group]');
+  const filters = all('[data-filter]');
+  const mosaic = gallery.querySelector('.mosaic');
+  const number = gallery.querySelector('[data-number]');
+  let current=0;
+  const pressed = (buttons,selected)=>buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+
+  // The full gallery stays in the viewer until a specific application is selected.
+  bindPhotos(photos,link=>link.dataset.group && mosaic.dataset.category!=='all'
+    ? tiles.filter(tile=>!tile.hidden) : photos);
+
+  const palette = gallery.querySelector('.palette');
+  const network = gallery.querySelector('.network');
+  const routes = all('.network g');
+  const examples = all('[data-example]');
+  bindPhotos(examples);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>palette.toggleAttribute('data-visible',entry.isIntersecting)).observe(palette);
+  }
+  function highlight(index) {
+    network.toggleAttribute('data-active',index>=0);
+    routes.forEach((route,i)=>route.toggleAttribute('data-lit',i===index));
+  }
+  examples.forEach((link,i)=>{
+    link.addEventListener('pointerenter',()=>highlight(i));
+    link.addEventListener('pointerleave',()=>highlight(-1));
+    link.addEventListener('focus',()=>highlight(i));
+    link.addEventListener('blur',()=>highlight(-1));
+  });
+  function pulse() {
+    if (!reduce.matches) network.getAnimations?.({subtree:true}).forEach(effect=>effect.currentTime=0);
+  }
+  gallery.querySelector('.showcase').addEventListener('pointerenter',pulse);
+  function connect(slide) {
+    const uses=JSON.parse(slide.dataset.uses);
+    palette.style.setProperty('--accent',slide.dataset.accent);
+    examples.forEach((link,i)=>{
+      const [file,name]=uses[i];
+      const sample=tiles.find(tile=>tile.dataset.studio.endsWith('/'+file));
+      const url=sample?.dataset.studio || '/images/products/examples/'+file;
+      link.href=url+'.webp';
+      link.dataset.photo=name+' · '+sources[0].textContent;
+      link.querySelector('img').src=url+'-480.webp';
+      link.querySelector('span').textContent=name;
+      if (!reduce.matches) link.animate([{opacity:.4,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],
+        {duration:320,delay:i*65,fill:'backwards'});
+    });
+    pulse();
+  }
+  function selectColor(index) {
+    const next=(index+slides.length)%slides.length;
+    if (current===next) return;
+    slides[current].hidden=true;
+    current=next;
+    const slide=slides[current];
+    slide.hidden=false;
+    connect(slide);
+    number.textContent=String(current+1).padStart(2,'0');
+    pressed(colors,colors[current]);
+    if (reduce.matches) return;
+    const timing={duration:500,easing:'cubic-bezier(.22,.75,.25,1)'};
+    slide.animate([{opacity:.5},{opacity:1}],timing);
+    slide.querySelector('.copy').animate([{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],timing);
+  }
+  colors.forEach((button,i)=>{
+    let preview;
+    button.addEventListener('pointerenter',event=>{
+      if (event.pointerType==='mouse' && fine.matches && !dialog.open) {
+        preview=setTimeout(()=>selectColor(i),130);
+      }
+    });
+    button.addEventListener('pointerleave',()=>clearTimeout(preview));
+    button.addEventListener('click',()=>selectColor(i));
+    button.addEventListener('keydown',event=>{
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key==='Home') selectColor(0);
+      else if (event.key==='End') selectColor(colors.length-1);
+      else selectColor(i+(event.key==='ArrowLeft'?-1:1));
+      colors[current].focus({preventScroll:true});
+    });
+  });
+  all('[data-step]').forEach(button=>button.addEventListener('click',()=>selectColor(current+Number(button.dataset.step))));
+  swipe(gallery.querySelector('.showcase'),step=>selectColor(current+step));
+
+  sources.forEach(button=>button.addEventListener('click',()=>{
     if (gallery.dataset.mode===button.dataset.view) return;
     gallery.dataset.mode=button.dataset.view;
-    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    pressed(sources,button);
     const studio=gallery.dataset.mode==='studio';
-    for (const link of photos) {
+    photos.forEach((link,i)=>{
       const img=link.querySelector('img');
       const data=link.dataset;
       link.href=studio ? data.studio+'.webp' : data.original;
-      img.src=studio ? data.studio+'-480.webp' : data.original;
-      img.alt=data.photo=data.name+' · '+button.textContent;
-    }
+      const thumb=studio ? data.studio+'-480.webp' : data.original;
+      data.photo=data.name+' · '+button.textContent;
+      if (data.group) {
+        img.src=thumb;
+        img.alt=data.photo;
+      } else {
+        img.src=link.href;
+        colors[i].querySelector('img').src=thumb;
+      }
+    });
   }));
+
+  filters.forEach(button=>button.addEventListener('click',()=>{
+    const category=button.dataset.filter;
+    if (category===mosaic.dataset.category) return;
+    pressed(filters,button);
+    mosaic.dataset.category=category;
+    for (const tile of tiles) tile.hidden=category!=='all' && tile.dataset.group!==category;
+    if (!reduce.matches) tiles.filter(tile=>!tile.hidden).forEach((tile,i)=>{
+      tile.animate([{opacity:.45,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+        {duration:330,delay:i*26,easing:'ease-out',fill:'backwards'});
+    });
+  }));
+  gallery.setAttribute('data-ready','');
 });

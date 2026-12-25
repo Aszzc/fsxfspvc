@@ -1,0 +1,75 @@
+/* Industrial motion and softened surfaces. Keep typography and full-width section bands intact. */
+:root {
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --motion-fast: 180ms;
+  --motion-normal: 340ms;
+  --motion-ease: cubic-bezier(.22,.75,.25,1);
+}
+body :is(.btn,.btn-phone,.hero-primary,.hero-secondary,.menu-toggle,.nav-guide,.lang-switch) {
+  border-radius: var(--radius-sm);
+}
+body :is(.btn,.btn-phone,.hero-primary,.hero-secondary,.menu-toggle,.nav-guide,.lang-switch) {
+  transition: background-color var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-fast), transform var(--motion-fast) var(--motion-ease);
+}
+body :is(.focus-item,.requirements,.industrial-feature-photos,.industrial-production-grid>img,.explorer-grid,.material-assistant) {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+body :is(.focus-image,.industrial-item img,.other-photo,.guide-suggestions button,.guide-user,.guide-answer,#guide-input) {
+  border-radius: var(--radius-sm);
+}
+body .focus-image {border-radius:0}
+body :is(.material-assistant-trigger,.industrial-hero .hero-caption) {border-radius:12px}
+body .material-assistant[open] {overflow:auto}
+body .focus-item {transition:border-color var(--motion-fast), box-shadow var(--motion-normal)}
+body .other-list li, body .industrial-item {border-radius:var(--radius-sm);transition:background-color var(--motion-fast)}
+body .explorer-tabs button {transition:background-color var(--motion-fast), color var(--motion-fast)}
+body .explorer-tabs button[aria-selected=true] {box-shadow:inset 3px 0 0 #acd2bb}
+body .explorer-panel:not([hidden]) .explorer-copy {animation: xfs-panel-in 320ms var(--motion-ease) both}
+body .explorer-panel:not([hidden])>img {animation: xfs-panel-in 280ms var(--motion-ease) both}
+body .site-header {transition:box-shadow var(--motion-normal)}
+body .site-header.xfs-scrolled {box-shadow:0 3px 18px rgba(19,53,42,.10)}
+body .material-assistant[open], body .xfs-photo-dialog[open] {animation:xfs-dialog-in 230ms var(--motion-ease) both}
+body :is(.industrial-feature-photos,.focus-image) img {transition:transform 350ms var(--motion-ease)}
+body .guide-suggestions button {transition:background-color var(--motion-fast),border-color var(--motion-fast)}
+body .hero-scroll span {position:relative;overflow:hidden}
+body .hero-scroll span::after {content:"";position:absolute;inset:0;background:#fff;animation:xfs-scroll-line 1.2s 450ms var(--motion-ease) 2 both}
+main :is(.value-grid.value-grid article,.company-facts.company-facts,.form-wrap.form-wrap form,.product-page-grid.product-page-grid>article,
+.flow-card.flow-card,.capability-card.capability-card,.contact-card.contact-card,.qr-card.qr-card,.info-card.info-card,.inquiry-list-box.inquiry-list-box,.topic-nav-card.topic-nav-card,.guide-block.guide-block,.faq-item.faq-item,.update-card.update-card,.empty-state.empty-state,
+.catalog-cta.catalog-cta,.faq-cta.faq-cta,.quality-cta.quality-cta,.cta-box.cta-box,.catalog-sidebar-inner.catalog-sidebar-inner,.catalog-sidebar-cta.catalog-sidebar-cta,.table-scroll.table-scroll){border-radius:var(--radius-md)}
+main .form-wrap.form-wrap :is(input,select,textarea){border-radius:var(--radius-sm);transition:border-color var(--motion-fast),box-shadow var(--motion-fast)}
+main :is(input,select,textarea):focus-visible{outline:2px solid #1e594e;outline-offset:2px}
+.xfs-photo-button{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.xfs-photo-button img{transition:transform 350ms var(--motion-ease)}
+.xfs-photo-button::after{content:"+";position:absolute;bottom:9px;right:9px;display:grid;place-items:center;width:30px;height:30px;border:1px solid #ffffff85;border-radius:8px;background:#173c31d9;color:#fff;font-size:23px;line-height:1;opacity:.9;transition:opacity 180ms,background-color 180ms}
+.xfs-photo-dialog{padding:14px;border:1px solid #d3ded7;border-radius:14px;background:#fff;color:#18372d;width:min(850px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.xfs-photo-dialog::backdrop{background:rgba(13,34,26,.76)}
+.xfs-photo-dialog[open]{display:grid;gap:10px}
+.xfs-photo-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+.xfs-photo-dialog .xfs-photo-title{font-weight:650;margin:0;line-height:1.4;overflow-wrap:anywhere}
+.xfs-photo-dialog .xfs-photo-main{display:block;width:100%;height:min(60dvh,570px);object-fit:contain;background:#f4f6f3;border-radius:10px}
+.xfs-photo-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.xfs-photo-controls button,.xfs-photo-close{display:grid;place-items:center;border:1px solid #bccfc1;background:#f0f4f0;color:#193c34;border-radius:8px;min-width:44px;min-height:44px;cursor:pointer;font-size:22px;line-height:1}
+.xfs-photo-controls button:hover,.xfs-photo-close:hover{background:#d7e6db}
+.xfs-photo-controls output{font-size:13px;color:#466356}
+@keyframes xfs-panel-in {from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes xfs-dialog-in {from{opacity:.35;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes xfs-scroll-line{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@media(max-width:1180px){body .primary-nav.is-open{border-radius:0 0 12px 12px;animation:xfs-panel-in 200ms var(--motion-ease) both}body .primary-nav.is-open a{border-radius:6px}}
+@media(hover:hover) and (pointer:fine){
+  body :is(.btn,.hero-primary,.hero-secondary):not(:disabled):hover{transform:translateY(-1px);box-shadow:0 4px 10px #173c3120}
+  body :is(.btn,.hero-primary,.hero-secondary):not(:disabled):active{transform:translateY(0);box-shadow:none}
+  body .focus-item:hover{border-color:#a4bdb0;border-top-color:var(--color-primary);box-shadow:0 5px 16px #173c310e}
+  body :is(.focus-image,.industrial-feature-photos):hover img,.xfs-photo-button:hover img{transform:scale(1.035)}
+  body :is(.other-list li,.industrial-item):hover{background:#f2f6f2}
+  body .explorer-tabs button:not([aria-selected=true]):hover{background:#e2f0e7}
+  body .guide-suggestions button:hover{background:#e0eee3;border-color:#9cbda8}
+  .xfs-photo-button:hover::after{background:#1e594e;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  body *,body *::before,body *::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  body :is(.btn,.hero-primary,.hero-secondary):hover,body :is(.focus-image,.industrial-feature-photos):hover img,.xfs-photo-button:hover img{transform:none}
+}

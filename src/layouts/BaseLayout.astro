@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MaterialAssistant from '../components/MaterialAssistant.astro';
@@ -112,5 +113,6 @@ const allJsonLd = [orgLd, ...(breadcrumbLd ? [breadcrumbLd] : []), ...jsonLdArra
     </main>
     <Footer locale={locale} /><MaterialAssistant locale={locale} />
     {allJsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <script>import '../lib/site-motion.js';</script>
   </body>
 </html>

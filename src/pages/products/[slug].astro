@@ -1,4 +1,5 @@
 ---
+import { samples } from '../../data/productMedia';
 import ProductMedia from '../../components/ProductMedia.astro';
 import FocusProductPage from '../../components/FocusProductPage.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -7,7 +8,7 @@ import { siteConfig } from '../../config/site';
 import EvidenceGallery from '../../components/EvidenceGallery.astro';
 export function getStaticPaths() { return products.en.map((product) => ({ params: { slug: product.slug }, props: { product } })); }
 const { product } = Astro.props;
-const sampleImage=['sheath','electronic','plug'].includes(product.slug);
+const sampleImage=Boolean(samples[product.slug]);
 ---
 <BaseLayout locale="en" title={product.name} description={product.summary} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: product.name, href: `/products/${product.slug}/` }]} jsonLd={{ '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: product.summary, brand: { '@type': 'Brand', name: 'Xiangfa Shun' }, manufacturer: { '@id': `${siteConfig.url}/#organization` }, ...(product.slug === 'transparent' ? { image: ['pellets-clear.jpg','pellets-amber.jpg'].map(file => `${siteConfig.url}/images/products/${file}`) } : {}), url: `${siteConfig.url}/products/${product.slug}/` }}>
   {['transparent','modified'].includes(product.slug) ? <FocusProductPage product={product} locale="en" /> : <>

@@ -48,7 +48,7 @@ const separator=en?', ':'、';
   </a>}<div><h3><a href={catalogue+p.slug+'/'}>{p.name}</a></h3><p>{p.applications.join(separator)}</p></div></div><div class="row-links"><a href={catalogue+p.slug+'/'} aria-label={(en?'Details: ':'详情：')+p.name}>{en?'Details':'详情'}</a><a href={inquiry+'?product='+p.slug} aria-label={(en?'Inquire: ':'询价：')+p.name}>{en?'Inquire →':'询价 →'}</a></div></li>)}
   </ul>
  </section>
- <details class="gallery-expand"><summary>{en?'View 21 pellet and application photos':'展开 21 张颗粒及应用实拍'}</summary><ProductPhotoGallery locale={locale}/></details>
+ <details class="gallery-expand" open><summary>{en?'Pellets and applications · 21 images':'颗粒与应用图库 · 21 张'}</summary><ProductPhotoGallery locale={locale}/></details>
  <div class="requirements"><div><h2>{en?'Specify your application':'提交选型需求'}</h2><p>{en?'Send your finished product, target standard, processing conditions and expected volume.':'提供成品用途、执行标准、加工条件及预计用量。'}</p></div><a class="btn btn-primary" href={inquiry}>{en?'Prepare inquiry':'填写询价'}</a></div>
 </div>
 </BaseLayout>

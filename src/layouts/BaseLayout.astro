@@ -39,7 +39,7 @@ const fullTitle = title.includes(siteName) || title.includes('Xiangfa Shun')
   : `${title} | ${brandShort}`;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).href;
 const path = Astro.url.pathname;
-const hasViewer = /^\/(zh-cn\/)?(products\/.*|contact\/)?$/.test(path);
+const hasViewer = /^\/(zh-cn\/)?(products\/.*|contact\/|about\/|manufacturing\/)?$/.test(path);
 const enHref = new URL(path.startsWith('/zh-cn/') ? path.replace(/^\/zh-cn/, '') : path, siteUrl).href;
 const zhHref = new URL(path.startsWith('/zh-cn/') ? path : '/zh-cn' + path, siteUrl).href;
 

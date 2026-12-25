@@ -1,4 +1,5 @@
 ---
+import FactoryMedia from './FactoryMedia.astro';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { evidencePhotos, type EvidenceArea } from '../data/evidence';
@@ -21,11 +22,13 @@ const photos = evidencePhotos.filter((item) =>
 {photos.length > 0 && (
   <section class="section evidence-section">
     <div class="container">
-      <h2>{isEn ? 'On-site photos' : '现场实拍'}</h2>
+      <h2>{area==='factory' ? (isEn?'Factory views':'厂区影像') : (isEn?'On-site photos':'现场实拍')}</h2>
       <div class="evidence-grid">
         {photos.map((photo) => (
           <figure>
-            <img src={`/images/${photo.file}`} alt={isEn ? photo.captionEn : photo.captionZh} loading="lazy" />
+            {area==="factory" && existsSync(join(process.cwd(), "public/images/factory", photo.file.replace(/\.jpg$/, ".webp"))) ?
+              <FactoryMedia file={photo.file} en={isEn} /> :
+              <img src={`/images/${photo.file}`} alt={isEn ? photo.captionEn : photo.captionZh} loading="lazy" />}
             <figcaption>
               <strong>{isEn ? photo.captionEn : photo.captionZh}</strong>
             </figcaption>

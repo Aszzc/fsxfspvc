@@ -7,82 +7,85 @@ const { locale = 'zh' } = Astro.props;
 const isEn = locale === 'en';
 
 const pellets = [
-  ['pellets-white.jpg', '白色外皮料', 'White PVC cable sheath compound'],
-  ['pellets-blue.jpg', '蓝色 PVC 胶粒', 'Blue PVC compound pellets'],
-  ['pellets-brown.jpg', '棕色 PVC 胶粒', 'Brown PVC compound pellets'],
-  ['pellets-clear.jpg', '透明 PVC 胶粒', 'Clear PVC compound pellets'],
-  ['pellets-yellow.jpg', '黄色 PVC 胶粒', 'Yellow PVC compound pellets'],
-  ['pellets-green.jpg', '绿色 PVC 胶粒', 'Green PVC compound pellets'],
-  ['pellets-amber.jpg', '透明金黄料', 'Transparent golden-yellow PVC compound'],
-  ['pellets-red.jpg', '红色电子料', 'Red electronic wire compound'],
-  ['pellets-black.jpg', '黑色插头料', 'Black PVC plug molding compound'],
+  ['pellets-white', '白色外皮料', 'White PVC cable sheath compound'],
+  ['pellets-blue', '蓝色 PVC 胶粒', 'Blue PVC compound pellets'],
+  ['pellets-brown', '棕色 PVC 胶粒', 'Brown PVC compound pellets'],
+  ['pellets-clear', '透明 PVC 胶粒', 'Clear PVC compound pellets'],
+  ['pellets-yellow', '黄色 PVC 胶粒', 'Yellow PVC compound pellets'],
+  ['pellets-green', '绿色 PVC 胶粒', 'Green PVC compound pellets'],
+  ['pellets-amber', '透明金黄料', 'Transparent golden-yellow PVC compound'],
+  ['pellets-red', '红色电子料', 'Red electronic wire compound'],
+  ['pellets-black', '黑色插头料', 'Black PVC plug molding compound'],
 ];
 
 const samples = [
-  ['flat-wire-white.jpg', '白色排线', 'White flat cable'],
-  ['flat-wire-black.jpg', '黑色排线', 'Black flat cable'],
-  ['corrugated-tube-gray.jpg', '灰色波纹管', 'Gray corrugated tube'],
-  ['corrugated-tube-white.jpg', '白色波纹管', 'White corrugated tube'],
-  ['plug-cord.jpg', '插头电源线', 'Plug power cord'],
-  ['appliance-cable.jpg', '家电连接线样品', 'Appliance cable sample'],
-  ['computer-power-cord.jpg', '电脑电源连接线', 'Computer power cord'],
-  ['wear-strip-coil.jpg', '耐磨胶条（卷材样品）', 'Abrasion-resistant strip, coil sample'],
-  ['wear-strip-profile.jpg', '耐磨胶条（型材样品）', 'Abrasion-resistant strip, profile sample'],
-  ['vacuum-hose-fitting.jpg', '吸尘器软管连接件样品', 'Vacuum hose fitting sample'],
-  ['luggage-seal-profile.jpg', '行李箱密封胶条样品', 'Luggage sealing strip sample'],
-  ['profile-sample-black.jpg', '黑色异型材样品', 'Black profile sample'],
+  ['flat-wire-white', '白色排线', 'White flat cable'],
+  ['flat-wire-black', '黑色排线', 'Black flat cable'],
+  ['corrugated-tube-gray', '灰色波纹管', 'Gray corrugated tube'],
+  ['corrugated-tube-white', '白色波纹管', 'White corrugated tube'],
+  ['plug-cord', '插头电源线', 'Plug power cord'],
+  ['appliance-cable', '家电连接线样品', 'Appliance cable sample'],
+  ['computer-power-cord', '电脑电源连接线', 'Computer power cord'],
+  ['wear-strip-coil', '耐磨胶条（卷材样品）', 'Abrasion-resistant strip, coil sample'],
+  ['wear-strip-profile', '耐磨胶条（型材样品）', 'Abrasion-resistant strip, profile sample'],
+  ['vacuum-hose-fitting', '吸尘器软管连接件样品', 'Vacuum hose fitting sample'],
+  ['luggage-seal-profile', '行李箱密封胶条样品', 'Luggage sealing strip sample'],
+  ['profile-sample-black', '黑色异型材样品', 'Black profile sample'],
 ];
----
 
-<section class="photo-gallery section-tight" aria-labelledby="product-photos-title">
+const groups = [
+  {title:isEn ? 'PVC compound pellets' : 'PVC 胶粒', items:pellets, grid:'pellet-grid'},
+  {title:isEn ? 'Application samples' : '下游制品样品', items:samples, grid:'sample-grid'},
+];
+const studio = isEn ? 'AI visuals' : 'AI 展示';
+const original = isEn ? 'Original photos' : '原始实拍';
+---
+<section class="photo-gallery" data-gallery data-mode="studio" aria-label={isEn?'Product gallery':'产品图库'}>
   <div class="gallery-heading">
-    <div>
-      <div class="section-eyebrow">{isEn ? 'PRODUCT GALLERY' : '产品实物照片'}</div>
-      <h2 id="product-photos-title">{isEn ? 'Pellet and application samples' : '胶粒与下游制品样品'}</h2>
-      <p>{isEn ? 'Explore our PVC pellets and application samples.' : '探索 PVC 胶粒与应用制品样品。'}</p>
+    <p>{isEn ? 'Use original photos to check sample colors and details.' : '展示图仅供参考，可切换原始实拍核对样品颜色与细节。'}</p>
+    <div role="group" aria-label={isEn?'Gallery images':'图库图片类型'}>
+      <button type="button" data-view="studio" aria-pressed="true">{studio}</button>
+      <button type="button" data-view="original" aria-pressed="false">{original}</button>
     </div>
   </div>
-
-  <h3>{isEn ? 'PVC compound pellets' : 'PVC 胶粒'}</h3>
-  <div class="photo-grid pellet-grid">
-    {pellets.map(([file, zh, en]) => (
-      <figure>
-        <a class="xfs-photo-button" href={'/images/products/'+file} data-photo={(isEn ? en : zh)+(isEn?' · Sample photo':' · 实拍')} aria-label={(isEn?'Enlarge ':'放大查看')+(isEn ? en : zh)}>
-          <img src={`/images/products/${file}`} alt={isEn ? en : zh} loading="lazy" decoding="async" />
-        </a>
-        <figcaption>{isEn ? en : zh}</figcaption>
-      </figure>
-    ))}
-  </div>
-
-  <h3 class="sample-title">{isEn ? 'Downstream product samples' : '下游制品样品'}</h3>
-  <div class="photo-grid sample-grid">
-    {samples.map(([file, zh, en]) => (
-      <figure>
-        <a class="xfs-photo-button" href={'/images/products/'+file} data-photo={(isEn ? en : zh)+(isEn?' · Sample photo':' · 实拍')} aria-label={(isEn?'Enlarge ':'放大查看')+(isEn ? en : zh)}>
-          <img src={`/images/products/${file}`} alt={isEn ? en : zh} loading="lazy" decoding="async" />
-        </a>
-        <figcaption>{isEn ? en : zh}</figcaption>
-      </figure>
-    ))}
-  </div>
+  {groups.map(({title,items,grid}) => <>
+    <h3>{title}</h3>
+    <div class={'photo-grid '+grid}>
+      {items.map(([key,zh,en]) => {
+        const name = isEn ? en : zh;
+        const url = '/images/products/studio/'+key;
+        const caption = name+' · '+studio;
+        return <figure>
+          <a class="xfs-photo-button" href={url+'.webp'} data-photo={caption}
+             data-name={name} data-studio={url} data-original={'/images/products/'+key+'.jpg'}>
+            <img src={url+'-480.webp'} alt={caption} loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{name}</figcaption>
+        </figure>
+      })}
+    </div>
+  </>)}
 </section>
-
 <style>
-  .photo-gallery { margin-top: var(--sp-7); }
-  .gallery-heading { max-width: 760px; margin-bottom: var(--sp-5); }
-  .gallery-heading h2 { margin: var(--sp-2) 0; }
-  .gallery-heading p { text-wrap: pretty; color: var(--color-text-soft); margin: 0; line-height: 1.7; }
-  .photo-gallery h3 { margin: var(--sp-5) 0 var(--sp-3); font-size: var(--fs-lg); }
-  .photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
-  @media (min-width: 1600px) { .sample-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-  @media (min-width: 2300px) { .pellet-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
-  figure { margin: 0; min-width: 0; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); }
-  figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-surface-alt); }
-  figcaption { padding: 10px 12px; color: var(--color-text); font-size: var(--fs-sm); line-height: 1.5; }
-  .sample-title { margin-top: var(--sp-6) !important; }
-  @media (max-width: 760px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-
-  figure { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-xs); }
-  figcaption { background: #fff; }
+  .photo-gallery {padding:14px 0 24px}
+  .gallery-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  p {margin:0;font-size:14px;color:var(--color-text-soft)}
+  [role=group] {display:flex;background:#eaf1fa;padding:4px;border-radius:32px}
+  button {border:0;border-radius:30px;background:transparent;padding:9px 16px;cursor:pointer;color:#223d5c;font-size:14px;font-weight:600}
+  button[aria-pressed=true] {background:#0c284c;color:white}
+  button:focus-visible {outline:2px solid var(--orange)}
+  h3 {margin:24px 0 14px;font-size:var(--fs-lg);color:var(--color-primary-dark)}
+  .photo-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
+  .sample-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  figure {margin:0;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--color-border);border-radius:16px}
+  img {display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ebf0f5}
+  .pellet-grid img {aspect-ratio:1.42}
+  [data-mode=studio] a::before {content:'AI';position:absolute;top:10px;left:10px;z-index:1;font:600 11px/1.8 system-ui;color:#fff;border-radius:6px;background:#05172ac9;padding:0 7px;pointer-events:none}
+  figcaption {padding:11px 14px;color:var(--color-primary-dark);font-size:var(--fs-sm);line-height:1.5;font-weight:600}
+  @media(max-width:760px) {
+    .photo-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .pellet-grid img {aspect-ratio:1}
+    figcaption {padding:9px;font-size:13px}
+    button {padding:9px 12px;font-size:13px}
+  }
 </style>

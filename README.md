@@ -40,7 +40,9 @@ public/
 
 ## 产品展示图与实拍
 
-首页选材区、产品目录和详情页通过 `src/components/ProductMedia.astro` 展示不同颜色及来源。七张 AI 示意图使用 `public/images/products/studio/` 下的 WebP 文件，宽度为 1254 和 480 像素。原始 JPG 文件仍用于样品实拍、实拍图库和既有产品结构化数据。颜色及图片对应关系在 `src/data/productMedia.ts` 中维护。外观、颜色和适用性以实际样品及试料结果为准。
+产品目录默认展开 21 张胶粒及应用图片，可整组切换原始实拍。展示图保存在 `public/images/products/studio/`，每张有 480 和 1254 像素两种宽度。另有四类缺少对应实拍的产品，仅提供 AI 示意图。对应关系在 `src/data/productMedia.ts` 中维护。外观、颜色和适用性以实际样品及试料结果为准。
+
+车间与厂区的 AI 优化图在 `public/images/factory/`，可切换至 `public/images/` 下的原始 JPG 核对设备与标牌。图片切换和查看大图使用 `MediaSwitcher.astro` 和 `src/lib/product-viewer.js`。
 
 ## 选材客服
 

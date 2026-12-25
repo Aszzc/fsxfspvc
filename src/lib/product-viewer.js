@@ -74,8 +74,8 @@ function setupSpecimen(root) {
   }
   kinds.forEach((b,i)=>b.addEventListener('click',()=>choose(tone,i)));
   tones.forEach((b,i)=>b.addEventListener('click',()=>choose(i,kind)));
-  if (kinds.length) {
-    frames.forEach(magnifier);
+  if (!root.classList.contains('thumb')) frames.forEach(magnifier);
+  if (kinds.length>1) {
     swipe(root.querySelector('.frames'),step=>{
       if (tones.length>1) choose((tone+step+tones.length)%tones.length,kind);
       else choose(tone,1-kind);
@@ -84,7 +84,7 @@ function setupSpecimen(root) {
   bindPhotos(frames);
 }
 
-// One accessible dialog for the current product or all original gallery photos.
+// One accessible dialog for the current product or the gallery.
 const dialog = document.querySelector('.xfs-photo-dialog');
 const title = dialog.querySelector('.xfs-photo-title');
 const close = dialog.querySelector('.xfs-photo-close');
@@ -111,6 +111,7 @@ function bindPhotos(group) {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
     event.preventDefault();
     collection=group;
+    dialog.querySelectorAll('[data-prev],[data-next]').forEach(button=>button.hidden=group.length===1);
     index=i;
     origin=link;
     showPhoto();
@@ -126,11 +127,11 @@ stage.addEventListener('click',event=>{
 stage.addEventListener('pointermove',event=>{
   if (stage.getAttribute('aria-pressed')==='true') point(stage,event);
 });
-swipe(stage,showPhoto,()=>stage.getAttribute('aria-pressed')!=='true');
+swipe(stage,showPhoto,()=>collection.length>1 && stage.getAttribute('aria-pressed')!=='true');
 dialog.querySelector('[data-prev]').addEventListener('click',()=>showPhoto(-1));
 dialog.querySelector('[data-next]').addEventListener('click',()=>showPhoto(1));
 dialog.addEventListener('keydown',event=>{
-  if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
+  if (collection.length>1 && (event.key==='ArrowLeft' || event.key==='ArrowRight')) {
     event.preventDefault();
     showPhoto(event.key==='ArrowLeft'?-1:1);
   }
@@ -143,4 +144,21 @@ dialog.addEventListener('click',event=>{
 close.addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{image.removeAttribute('src');origin?.focus({preventScroll:true})});
 document.querySelectorAll('[data-specimen]').forEach(setupSpecimen);
-bindPhotos([...document.querySelectorAll('.photo-grid [data-photo]')]);
+document.querySelectorAll('[data-gallery]').forEach(gallery=>{
+  const photos = [...gallery.querySelectorAll('[data-photo]')];
+  const buttons = [...gallery.querySelectorAll('[data-view]')];
+  bindPhotos(photos);
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    if (gallery.dataset.mode===button.dataset.view) return;
+    gallery.dataset.mode=button.dataset.view;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const studio=gallery.dataset.mode==='studio';
+    for (const link of photos) {
+      const img=link.querySelector('img');
+      const data=link.dataset;
+      link.href=studio ? data.studio+'.webp' : data.original;
+      img.src=studio ? data.studio+'-480.webp' : data.original;
+      img.alt=data.photo=data.name+' · '+button.textContent;
+    }
+  }));
+});

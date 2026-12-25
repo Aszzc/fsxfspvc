@@ -1,0 +1,18 @@
+---
+import MediaSwitcher from './MediaSwitcher.astro';
+import { evidencePhotos } from '../data/evidence';
+interface Props { file:string; en:boolean }
+const {file,en} = Astro.props;
+const photo = evidencePhotos.find(p => p.published && p.area==='factory' && p.file===file)!;
+const workshop = file==='factory-pelletizing-workshop.jpg';
+const stem = '/images/factory/'+file.replace(/\.jpg$/, '');
+const modes = en ? ['AI retouch','Original'] : ['AI 优化','现场原图'];
+const variants = [{
+  name: en ? photo.captionEn : photo.captionZh,
+  full: stem+'.webp',
+  thumbnail: stem+'-760.webp',
+  original: '/images/'+file,
+  width: workshop ? 1672 : 1086, thumbWidth:760,
+}];
+---
+<MediaSwitcher {variants} {modes} {en} layout={workshop?'workshop-view':'exterior'} />

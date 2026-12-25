@@ -1,4 +1,5 @@
 ---
+import FactoryMedia from '../components/FactoryMedia.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { aboutContent } from '../data/about';
 import { siteConfig } from '../config/site';
@@ -16,7 +17,7 @@ const t = aboutContent.en;
     <div class="container about-hero"><div>
       <div class="section-eyebrow page-eyebrow">ABOUT</div>
       <h1>{t.title}</h1>
-      <p class="page-header-sub">{t.summary}</p></div><figure><img src="/images/factory-pelletizing-workshop.jpg" alt="Actual Xiangfa Shun workshop" width="1319" height="742" /><figcaption>Actual Xiangfa Shun workshop</figcaption></figure>
+      <p class="page-header-sub">{t.summary}</p></div><FactoryMedia file="factory-pelletizing-workshop.jpg" en={true} />
     </div>
   </section>
   <section class="section">
@@ -60,4 +61,4 @@ const t = aboutContent.en;
   .company-facts dt { font-weight: 700; }
   .company-facts dd { margin: 0; overflow-wrap: anywhere; }
   @media(max-width:600px) { .company-facts dl div { grid-template-columns: 1fr; gap: 2px; } }
-.about-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:46px}.about-hero figure{margin:0}.about-hero img{width:100%;aspect-ratio:16/9;object-fit:cover}.about-hero figcaption{font-size:12px;margin-top:8px;color:var(--color-text-soft)}@media(max-width:720px){.about-hero{grid-template-columns:1fr;gap:18px}}</style>
+.about-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:46px}@media(max-width:720px){.about-hero{grid-template-columns:1fr;gap:18px}}</style>
